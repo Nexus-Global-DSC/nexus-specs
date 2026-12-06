@@ -1,10 +1,9 @@
 ## Qué cambia
 
-<!-- Una o dos frases. Por ejemplo: «PRD de Abrir una cuenta, célula Wave» o «Mi presentación». -->
+<!-- Una o dos frases. Por ejemplo: «PRD de Abrir una cuenta, célula Wave». -->
 
 ## Tipo de cambio
 
-- [ ] Mi presentación (`participantes/`)
 - [ ] PRD de mi célula (`prd/quantum/` o `prd/vertex/`)
 - [ ] Otro: <!-- cuál -->
 

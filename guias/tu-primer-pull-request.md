@@ -20,17 +20,6 @@ rama           ●──── ● ──── ● ─────
 
 `main` está protegida: **nadie puede cambiarla directamente**. Todo cambio entra por un pull request que otra persona aprueba.
 
-## Paso a paso: tu presentación
-
-1. Abre `nexus-specs` y entra a la carpeta [`participantes`](../participantes).
-2. Pulsa **Add file → Create new file** y nombra el archivo `tu-usuario.md`, con tu usuario de GitHub.
-3. Copia el contenido de [`participantes/_plantilla.md`](../participantes/_plantilla.md), pégalo y llénalo con tus datos.
-4. Pulsa **Commit changes**:
-   - **Commit message:** `Agrega mi presentación`.
-   - Elige **Create a new branch for this commit and start a pull request**.
-   - **Nombre de la rama:** `presentacion/tu-usuario`.
-5. Pulsa **Propose changes** y luego **Create pull request**.
-
 ## Paso a paso: el PRD de tu célula
 
 ### Turno 1 · quien teclea abre el pull request

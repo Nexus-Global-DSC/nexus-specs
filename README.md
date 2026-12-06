@@ -21,8 +21,6 @@ nexus-specs/
 │   ├── ejemplo-transferir-entre-cuentas.md Un PRD completo de referencia
 │   ├── quantum/                            Los 8 PRD de Quantum
 │   └── vertex/                             Los 8 PRD de Vertex
-├── participantes/                          Tu presentación: tu primer pull request
-│   └── _plantilla.md
 └── guias/                                  Cómo se trabaja en este repositorio
     ├── como-escribir-un-prd.md
     ├── tu-primer-pull-request.md
@@ -44,7 +42,7 @@ nexus-specs/
 | Fecha | Sesión | Tema | Resultado |
 |---|---|---|---|
 | 28 de noviembre | F0·1 | Kickoff e inmersión en el problema | Mapa del dominio del banco |
-| 5 de diciembre | F0·2 | Git, docs-as-code y tu primer PRD | PRD por célula y primer pull request de cada persona |
+| 5 de diciembre | F0·2 | Git, docs-as-code y tu primer PRD | PRD por célula, cada uno en su pull request |
 | 12 de diciembre | F0·3 | Revisión cruzada y decisiones escritas | PRD revisados y primeros ADR |
 | 19 de diciembre | F0·4 | Release map y acuerdos de trabajo | Sprint 1 planeado y nivelación lanzada |
 
@@ -53,7 +51,7 @@ El sprint 1 empieza el 9 de enero de 2027.
 ## Reglas del repositorio
 
 - **Nadie escribe directamente en `main`.** Trabaja en una rama y abre un pull request.
-- **Un pull request por tema:** tu presentación, o el PRD de tu célula. No mezcles.
-- **Nombres de rama:** `presentacion/<tu-usuario>` para tu presentación y `prd/<equipo>-<célula>` para el PRD de tu célula, por ejemplo `prd/quantum-wave`.
+- **Un pull request por PRD.** Cada célula trabaja su PRD en una sola rama y un solo pull request.
+- **Nombre de rama:** `prd/<equipo>-<célula>`, por ejemplo `prd/quantum-wave`.
 - **Integrar exige** una aprobación y todas las conversaciones resueltas.
 - **Este repositorio es público.** No escribas correos, teléfonos, documentos de identidad, direcciones ni contraseñas.
