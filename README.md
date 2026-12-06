@@ -53,6 +53,6 @@ El sprint 1 empieza el 9 de enero de 2027.
 - **Nadie escribe directamente en `main`.** Trabaja en una rama y abre un pull request.
 - **Un pull request por PRD.** Cada célula trabaja su PRD en una sola rama y un solo pull request.
 - **Nombre de rama:** `prd/<team>-<cell>`, por ejemplo `prd/quantum-wave`.
-- **Carpetas, archivos y ramas van en inglés y en minúsculas.** El contenido de los documentos va en español.
+- **Carpetas, archivos, ramas, mensajes de commit y títulos de pull request van en inglés.** El contenido de los documentos va en español. El formato de los commits está en [`guides/git-and-pull-requests.md`](guides/git-and-pull-requests.md#mensajes-de-commit).
 - **Integrar exige** una aprobación y todas las conversaciones resueltas.
 - **Este repositorio es público.** No escribas correos, teléfonos, documentos de identidad, direcciones ni contraseñas.
