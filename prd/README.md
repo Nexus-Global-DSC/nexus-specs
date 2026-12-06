@@ -12,9 +12,9 @@ En Nexus, un PRD:
 
 | Archivo | Para qué sirve |
 |---|---|
-| [`_plantilla.md`](_plantilla.md) | La plantilla. Todos los PRD tienen las mismas ocho secciones, en el mismo orden. |
-| [`ejemplo-transferir-entre-cuentas.md`](ejemplo-transferir-entre-cuentas.md) | Un PRD completo de referencia, escrito en la sesión F0·2. |
-| [`../guides/como-escribir-un-prd.md`](../guides/como-escribir-un-prd.md) | Cómo llenar cada sección y cómo pasar del tablero al documento. |
+| [`_template.md`](_template.md) | La plantilla. Todos los PRD tienen las mismas ocho secciones, en el mismo orden. |
+| [`example-transfer-between-accounts.md`](example-transfer-between-accounts.md) | Un PRD completo de referencia, escrito en la sesión F0·2. |
+| [`../guides/how-to-write-a-prd.md`](../guides/how-to-write-a-prd.md) | Cómo llenar cada sección y cómo pasar del tablero al documento. |
 
 ## Las ocho funcionalidades de la entrega E1
 
@@ -37,16 +37,16 @@ Cada PRD vive en la carpeta de su equipo, con el número y el nombre de la funci
 
 | # | Quantum | Vertex |
 |---|---|---|
-| 01 | `prd/quantum/01-ingresar-a-la-plataforma.md` | `prd/vertex/01-ingresar-a-la-plataforma.md` |
-| 02 | `prd/quantum/02-registrar-un-cliente.md` | `prd/vertex/02-registrar-un-cliente.md` |
-| 03 | `prd/quantum/03-abrir-una-cuenta.md` | `prd/vertex/03-abrir-una-cuenta.md` |
-| 04 | `prd/quantum/04-bloquear-reactivar-y-cerrar-una-cuenta.md` | `prd/vertex/04-bloquear-reactivar-y-cerrar-una-cuenta.md` |
-| 05 | `prd/quantum/05-registrar-un-deposito.md` | `prd/vertex/05-registrar-un-deposito.md` |
-| 06 | `prd/quantum/06-registrar-un-retiro.md` | `prd/vertex/06-registrar-un-retiro.md` |
-| 07 | `prd/quantum/07-consultar-saldo-y-movimientos.md` | `prd/vertex/07-consultar-saldo-y-movimientos.md` |
-| 08 | `prd/quantum/08-reversar-una-operacion.md` | `prd/vertex/08-reversar-una-operacion.md` |
+| 01 | `prd/quantum/01-sign-in.md` | `prd/vertex/01-sign-in.md` |
+| 02 | `prd/quantum/02-register-a-customer.md` | `prd/vertex/02-register-a-customer.md` |
+| 03 | `prd/quantum/03-open-an-account.md` | `prd/vertex/03-open-an-account.md` |
+| 04 | `prd/quantum/04-block-reactivate-and-close-an-account.md` | `prd/vertex/04-block-reactivate-and-close-an-account.md` |
+| 05 | `prd/quantum/05-record-a-deposit.md` | `prd/vertex/05-record-a-deposit.md` |
+| 06 | `prd/quantum/06-record-a-withdrawal.md` | `prd/vertex/06-record-a-withdrawal.md` |
+| 07 | `prd/quantum/07-view-balance-and-transactions.md` | `prd/vertex/07-view-balance-and-transactions.md` |
+| 08 | `prd/quantum/08-reverse-a-transaction.md` | `prd/vertex/08-reverse-a-transaction.md` |
 
-La rama de la célula se llama `prd/<equipo>-<célula>`, en minúsculas. Por ejemplo: `prd/quantum-wave` o `prd/vertex-route`.
+La rama de la célula se llama `prd/<team>-<cell>`, en minúsculas. Por ejemplo: `prd/quantum-wave` o `prd/vertex-route`.
 
 ## Cómo se trabaja
 
@@ -58,9 +58,9 @@ El taller de la sesión F0·2 se hace en tres turnos, y en cada turno teclea una
 | 2 | Criterios de aceptación: el camino principal y al menos dos escenarios de falla | Commit en la misma rama. |
 | 3 | Reglas de negocio, fuera de alcance y preguntas abiertas | Commit en la misma rama. |
 
-Recarga la página antes de empezar tu turno. Si la célula tiene cuatro personas, la cuarta revisa con la [lista de revisión](../guides/revision-de-un-prd.md) y hace el commit de los ajustes.
+Recarga la página antes de empezar tu turno. Si la célula tiene cuatro personas, la cuarta revisa con la [lista de revisión](../guides/prd-review.md) y hace el commit de los ajustes.
 
-El paso a paso en GitHub está en [`../guides/git-y-pull-requests.md`](../guides/git-y-pull-requests.md).
+El paso a paso en GitHub está en [`../guides/git-and-pull-requests.md`](../guides/git-and-pull-requests.md).
 
 ## Fechas
 

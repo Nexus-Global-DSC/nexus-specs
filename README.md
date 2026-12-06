@@ -15,27 +15,27 @@ Los documentos del banco se tratan como el código: viven en un repositorio, cam
 ```text
 nexus-specs/
 ├── README.md
-├── prd/                                    Los PRD del banco
-│   ├── README.md                           Las ocho funcionalidades, células y archivos
-│   ├── _plantilla.md                       La plantilla de todo PRD
-│   ├── ejemplo-transferir-entre-cuentas.md Un PRD completo de referencia
-│   ├── quantum/                            Los 8 PRD de Quantum
-│   └── vertex/                             Los 8 PRD de Vertex
-└── guides/                                 Cómo se trabaja en este repositorio
-    ├── como-escribir-un-prd.md
-    ├── git-y-pull-requests.md
-    └── revision-de-un-prd.md
+├── prd/                                      Los PRD del banco
+│   ├── README.md                             Las ocho funcionalidades, células y archivos
+│   ├── _template.md                          La plantilla de todo PRD
+│   ├── example-transfer-between-accounts.md  Un PRD completo de referencia
+│   ├── quantum/                              Los 8 PRD de Quantum
+│   └── vertex/                               Los 8 PRD de Vertex
+└── guides/                                   Cómo se trabaja en este repositorio
+    ├── how-to-write-a-prd.md
+    ├── git-and-pull-requests.md
+    └── prd-review.md
 ```
 
 ## Empieza aquí
 
 | Si quieres… | Lee |
 |---|---|
-| Trabajar con ramas y pull requests en GitHub | [`guides/git-y-pull-requests.md`](guides/git-y-pull-requests.md) |
+| Trabajar con ramas y pull requests en GitHub | [`guides/git-and-pull-requests.md`](guides/git-and-pull-requests.md) |
 | Saber qué PRD escribe tu célula y dónde va | [`prd/README.md`](prd/README.md) |
-| Escribir un PRD | [`guides/como-escribir-un-prd.md`](guides/como-escribir-un-prd.md) y la [plantilla](prd/_plantilla.md) |
-| Ver un PRD terminado | [`prd/ejemplo-transferir-entre-cuentas.md`](prd/ejemplo-transferir-entre-cuentas.md) |
-| Revisar el PRD de otra célula | [`guides/revision-de-un-prd.md`](guides/revision-de-un-prd.md) |
+| Escribir un PRD | [`guides/how-to-write-a-prd.md`](guides/how-to-write-a-prd.md) y la [plantilla](prd/_template.md) |
+| Ver un PRD terminado | [`prd/example-transfer-between-accounts.md`](prd/example-transfer-between-accounts.md) |
+| Revisar el PRD de otra célula | [`guides/prd-review.md`](guides/prd-review.md) |
 
 ## Fase 0 · Antes de escribir código
 
@@ -52,6 +52,7 @@ El sprint 1 empieza el 9 de enero de 2027.
 
 - **Nadie escribe directamente en `main`.** Trabaja en una rama y abre un pull request.
 - **Un pull request por PRD.** Cada célula trabaja su PRD en una sola rama y un solo pull request.
-- **Nombre de rama:** `prd/<equipo>-<célula>`, por ejemplo `prd/quantum-wave`.
+- **Nombre de rama:** `prd/<team>-<cell>`, por ejemplo `prd/quantum-wave`.
+- **Carpetas, archivos y ramas van en inglés y en minúsculas.** El contenido de los documentos va en español.
 - **Integrar exige** una aprobación y todas las conversaciones resueltas.
 - **Este repositorio es público.** No escribas correos, teléfonos, documentos de identidad, direcciones ni contraseñas.

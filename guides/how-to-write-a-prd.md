@@ -25,7 +25,7 @@ Si nadie responde las dudas por escrito, cada quien programa su propia respuesta
 
 ## Las ocho secciones
 
-Todos los PRD del banco tienen las mismas secciones, en el mismo orden. La plantilla está en [`prd/_plantilla.md`](../prd/_plantilla.md) y el ejemplo completo en [`prd/ejemplo-transferir-entre-cuentas.md`](../prd/ejemplo-transferir-entre-cuentas.md).
+Todos los PRD del banco tienen las mismas secciones, en el mismo orden. La plantilla está en [`prd/_template.md`](../prd/_template.md) y el ejemplo completo en [`prd/example-transfer-between-accounts.md`](../prd/example-transfer-between-accounts.md).
 
 | # | Sección | Qué responde |
 |---|---|---|
@@ -95,4 +95,4 @@ Los de la izquierda no dicen con qué dato, qué resultado ni cómo se comprueba
 
 ## Antes de pedir revisión
 
-Pasa la [lista de revisión](revision-de-un-prd.md).
+Pasa la [lista de revisión](prd-review.md).

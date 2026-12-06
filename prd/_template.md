@@ -2,10 +2,10 @@
 
 <!--
 Cómo usar esta plantilla
-1. Copia todo este archivo en prd/<equipo>/<número>-<funcionalidad>.md. Por ejemplo: prd/quantum/03-abrir-una-cuenta.md.
+1. Copia todo este archivo en prd/<team>/<number>-<feature>.md. Por ejemplo: prd/quantum/03-open-an-account.md.
 2. Reemplaza todo lo que está entre corchetes [ ].
 3. Borra estos comentarios cuando termines. No se ven en GitHub, pero ocupan espacio.
-4. Mira prd/ejemplo-transferir-entre-cuentas.md para ver cada sección llena.
+4. Mira prd/example-transfer-between-accounts.md para ver cada sección llena.
 
 Un PRD dice qué se construye, para quién y cómo sabremos que quedó bien.
 Nunca dice pantallas, tablas, clases ni tecnologías.

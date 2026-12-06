@@ -25,9 +25,9 @@ rama           ●──── ● ──── ● ─────
 ### Turno 1 · quien teclea abre el pull request
 
 1. Entra a la carpeta de tu equipo: [`prd/quantum`](../prd/quantum) o [`prd/vertex`](../prd/vertex).
-2. Pulsa **Add file → Create new file** y usa el nombre de archivo que aparece en la tabla de [`prd/README.md`](../prd/README.md). Por ejemplo: `03-abrir-una-cuenta.md`.
-3. Copia el contenido de [`prd/_plantilla.md`](../prd/_plantilla.md), pégalo y escribe las secciones 1, 2 y 3.
-4. Pulsa **Commit changes**, elige **Create a new branch…** y nombra la rama `prd/<equipo>-<célula>`. Por ejemplo: `prd/quantum-wave`.
+2. Pulsa **Add file → Create new file** y usa el nombre de archivo que aparece en la tabla de [`prd/README.md`](../prd/README.md). Por ejemplo: `03-open-an-account.md`.
+3. Copia el contenido de [`prd/_template.md`](../prd/_template.md), pégalo y escribe las secciones 1, 2 y 3.
+4. Pulsa **Commit changes**, elige **Create a new branch…** y nombra la rama `prd/<team>-<cell>`. Por ejemplo: `prd/quantum-wave`.
 5. Pulsa **Propose changes** y luego **Create pull request**. El título del pull request es `PRD · <Funcionalidad> · <Célula>`.
 
 ### Turnos 2 y 3 · commit en la misma rama
@@ -35,7 +35,7 @@ rama           ●──── ● ──── ● ─────
 1. **Recarga la página** antes de empezar tu turno.
 2. Abre el pull request de tu célula, ve a la pestaña **Files changed** y, en el archivo, pulsa **⋯ → Edit file**. También puedes cambiar a la rama de la célula en la página principal y abrir el archivo.
 3. Escribe tus secciones.
-4. Pulsa **Commit changes** y elige **Commit directly to the `prd/<equipo>-<célula>` branch**. Nunca crees otra rama ni otro pull request para el mismo PRD.
+4. Pulsa **Commit changes** y elige **Commit directly to the `prd/<team>-<cell>` branch**. Nunca crees otra rama ni otro pull request para el mismo PRD.
 
 ## Mensajes de commit
 
