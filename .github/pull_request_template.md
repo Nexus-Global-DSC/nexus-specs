@@ -9,7 +9,7 @@
 
 ## Lista de revisión del PRD
 
-<!-- Solo si es un PRD. Marca con una x cuando se cumpla. Detalle en guias/revision-de-un-prd.md -->
+<!-- Solo si es un PRD. Marca con una x cuando se cumpla. Detalle en guides/revision-de-un-prd.md -->
 
 - [ ] El problema se entiende sin haber estado en clase.
 - [ ] Cada escenario tiene datos concretos y un solo **Cuando**.

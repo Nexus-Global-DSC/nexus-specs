@@ -21,7 +21,7 @@ nexus-specs/
 │   ├── ejemplo-transferir-entre-cuentas.md Un PRD completo de referencia
 │   ├── quantum/                            Los 8 PRD de Quantum
 │   └── vertex/                             Los 8 PRD de Vertex
-└── guias/                                  Cómo se trabaja en este repositorio
+└── guides/                                 Cómo se trabaja en este repositorio
     ├── como-escribir-un-prd.md
     ├── git-y-pull-requests.md
     └── revision-de-un-prd.md
@@ -31,11 +31,11 @@ nexus-specs/
 
 | Si quieres… | Lee |
 |---|---|
-| Trabajar con ramas y pull requests en GitHub | [`guias/git-y-pull-requests.md`](guias/git-y-pull-requests.md) |
+| Trabajar con ramas y pull requests en GitHub | [`guides/git-y-pull-requests.md`](guides/git-y-pull-requests.md) |
 | Saber qué PRD escribe tu célula y dónde va | [`prd/README.md`](prd/README.md) |
-| Escribir un PRD | [`guias/como-escribir-un-prd.md`](guias/como-escribir-un-prd.md) y la [plantilla](prd/_plantilla.md) |
+| Escribir un PRD | [`guides/como-escribir-un-prd.md`](guides/como-escribir-un-prd.md) y la [plantilla](prd/_plantilla.md) |
 | Ver un PRD terminado | [`prd/ejemplo-transferir-entre-cuentas.md`](prd/ejemplo-transferir-entre-cuentas.md) |
-| Revisar el PRD de otra célula | [`guias/revision-de-un-prd.md`](guias/revision-de-un-prd.md) |
+| Revisar el PRD de otra célula | [`guides/revision-de-un-prd.md`](guides/revision-de-un-prd.md) |
 
 ## Fase 0 · Antes de escribir código
 

@@ -14,7 +14,7 @@ En Nexus, un PRD:
 |---|---|
 | [`_plantilla.md`](_plantilla.md) | La plantilla. Todos los PRD tienen las mismas ocho secciones, en el mismo orden. |
 | [`ejemplo-transferir-entre-cuentas.md`](ejemplo-transferir-entre-cuentas.md) | Un PRD completo de referencia, escrito en la sesión F0·2. |
-| [`../guias/como-escribir-un-prd.md`](../guias/como-escribir-un-prd.md) | Cómo llenar cada sección y cómo pasar del tablero al documento. |
+| [`../guides/como-escribir-un-prd.md`](../guides/como-escribir-un-prd.md) | Cómo llenar cada sección y cómo pasar del tablero al documento. |
 
 ## Las ocho funcionalidades de la entrega E1
 
@@ -58,9 +58,9 @@ El taller de la sesión F0·2 se hace en tres turnos, y en cada turno teclea una
 | 2 | Criterios de aceptación: el camino principal y al menos dos escenarios de falla | Commit en la misma rama. |
 | 3 | Reglas de negocio, fuera de alcance y preguntas abiertas | Commit en la misma rama. |
 
-Recarga la página antes de empezar tu turno. Si la célula tiene cuatro personas, la cuarta revisa con la [lista de revisión](../guias/revision-de-un-prd.md) y hace el commit de los ajustes.
+Recarga la página antes de empezar tu turno. Si la célula tiene cuatro personas, la cuarta revisa con la [lista de revisión](../guides/revision-de-un-prd.md) y hace el commit de los ajustes.
 
-El paso a paso en GitHub está en [`../guias/git-y-pull-requests.md`](../guias/git-y-pull-requests.md).
+El paso a paso en GitHub está en [`../guides/git-y-pull-requests.md`](../guides/git-y-pull-requests.md).
 
 ## Fechas
 
