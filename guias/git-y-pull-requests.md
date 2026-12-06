@@ -1,4 +1,4 @@
-# Tu primer pull request
+# Git y pull requests
 
 Todo se hace desde github.com, sin instalar nada.
 
