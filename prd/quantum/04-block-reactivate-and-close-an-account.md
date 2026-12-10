@@ -28,35 +28,19 @@ Si un campo no aplica, escribe «No aplica». No lo borres.
 
 ## 1. Problema
 
-<!--
-Qué necesita el banco y qué pasa si esto no existe.
-Dos a cuatro frases. Alguien que no estuvo en clase debe entenderlo.
--->
-
-[Qué necesita el banco. Qué sale mal hoy, o qué saldría mal, si esta funcionalidad no existe.]
+El banco necesita decidir cuándo una cuenta puede operar: detenerla de forma temporal (bloquear), volver a habilitarla (reactivar) o terminarla para siempre (cerrar). Si esto no existe, una cuenta que no debe operar sigue moviendo dinero, o una cuenta se cierra con saldo o con operaciones en curso y deja dinero sin dueño. El banco también necesita que cada cambio de estado deje rastro de quién lo hizo y cuándo, y que lo que se rechaza no altere ningún saldo.
 
 ## 2. Usuarios
 
-<!--
-Quién usa la funcionalidad. Son los actores del tablero del Event Storming.
-Siempre una persona del negocio. Nunca «el sistema».
--->
-
-- **[Actor].** [Qué hace con esta funcionalidad.]
-- **[Actor].** [Qué hace con esta funcionalidad.]
+- **Administrador financiero.** Bloquea, reactiva y cierra las cuentas de los clientes.
+- **Cliente.** Consulta su cuenta y su estado. Si la cuenta está bloqueada, la sigue viendo, pero no puede operar.
 
 ## 3. Historias de usuario
 
-<!--
-Como [quién], quiero [qué quiere lograr], para [por qué le importa].
-- Como: una persona del negocio. Nunca «el sistema».
-- Quiero: lo que quiere lograr. No un botón ni una pantalla.
-- Para: por qué importa. Si no puedes escribirlo, quizá la historia sobra.
-Así no: «Como sistema, quiero una tabla de transferencias».
--->
-
-- **H1.** Como [actor], quiero [lo que quiere lograr], para [por qué le importa].
-- **H2.** Como [actor], quiero [lo que quiere lograr], para [por qué le importa].
+- **H1.** Como administrador financiero, quiero bloquear una cuenta, para impedir que opere mientras el banco aclara la situación.
+- **H2.** Como administrador financiero, quiero reactivar una cuenta bloqueada, para que el cliente vuelva a operar cuando ya no hay motivo para el bloqueo.
+- **H3.** Como administrador financiero, quiero cerrar una cuenta que ya no se usa, para dejarla fuera de operación de forma definitiva sin perder su historial.
+- **H4.** Como cliente, quiero consultar mi cuenta aunque esté bloqueada, para saber cuánto tengo y en qué estado está.
 
 ## 4. Criterios de aceptación
 
