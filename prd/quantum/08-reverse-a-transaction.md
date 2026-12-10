@@ -25,3 +25,19 @@ garantizando la consistencia del saldo y auditoria en Quantum Orbit.
 ### Escenarios de falla
 - **Operación ya reversada:** **Dado** la operación `TX-9001` ya en estado `REVERSED`, **cuando** se solicita una segunda reversión, **entonces** se rechaza la solicitud sin crear un segundo asiento compensatorio.
 - **Operación inexistente:** **Dado** el ID `TX-9999` inexistente, **cuando** se solicita su reversión, **entonces** se rechaza la solicitud y no se altera ningún saldo ni registro contable.
+
+
+## Reglas de negocio
+- Solo pueden reversarse operaciones en estado `SETTLED` dentro de la ventana operativa permitida.
+- Toda reversión genera un asiento compensatorio por el mismo monto y conserva el vínculo con la operación original (`TX-9001`).
+- Una operación ya reversada (`REVERSED`) no admite una segunda reversión.
+
+## Fuera de alcance
+- Reversiones parciales o cambio de moneda en la operación original.
+- Reembolsos en efectivo por ventanilla o conciliación manual fuera del flujo registrado.
+- Rediseño de pantallas o selección de motores de base de datos.
+
+## Preguntas abiertas
+- ¿Cuál es el plazo máximo en horas o días para solicitar la reversión de una operación liquidada?
+- ¿Qué roles requieren doble aprobación antes de confirmar una reversión de alto monto?
+- ¿Cómo debe notificarse el resultado al sistema de conciliación cuando el evento queda en reintento?
