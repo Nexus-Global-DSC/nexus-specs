@@ -55,26 +55,83 @@ Por cada regla de negocio, pregúntate: ¿qué pasa si no se cumple? Ahí hay un
 Si dos personas lo leen y esperan lo mismo, está bien escrito.
 -->
 
-### Escenario 1 · [Camino principal]
+### Escenario 1 · RN-005 · [Camino principal operar sobre una cuenta activa]
 
-- **Dado** que [estado inicial con datos concretos]
-- **Y** [otra condición, si hace falta]
-- **Cuando** [actor] [una sola acción]
-- **Entonces** [resultado que se puede comprobar]
-- **Y** [otro resultado, si hace falta]
+- **Dado** que la cuenta del cliente está ACTIVA y tiene USD 100
+- **Cuando** el administrador financiero confirma un depósito de USD 50
+- **Entonces** el saldo de la cuenta es USD 150
+- **Y** el movimiento queda registrado con su referencia, responsable y fecha
 
-### Escenario 2 · [Falla: qué regla no se cumple]
+### Escenario 2 · RN-005 · [Falla: retiro desde una cuenta bloqueada]
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [la operación queda rechazada, o lo que corresponda]
-- **Y** [lo que no debe cambiar]
+- **Dado** que la cuenta del cliente está BLOQUEADA y tiene USD 200
+- **Cuando** el cliente intenta retirar USD 80
+- **Entonces** la operación queda rechazada
+- **Y** el saldo sigue en USD 200
+- **Y** el intento queda auditado con su código
 
-### Escenario 3 · [Falla: qué regla no se cumple]
+### Escenario 3 · RN-005 · [Falla: transferencia hacia una cuenta bloqueada]
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [resultado]
+- **Dado** que la cuenta A está ACTIVA con USD 500 y la cuenta B está BLOQUEADA
+- **Cuando** el titular de A intenta transferir USD 200 a B
+- **Entonces** la transferencia queda rechazada completa
+- **Y** ninguna de las dos cuentas cambia de saldo
+
+### Escenario 4 · RN-005 · [Camino alterno: consultar una cuenta bloqueada]
+
+- **Dado** que la cuenta del cliente está BLOQUEADA, tiene USD 200 y tres movimientos
+- **Cuando** su titular la consulta
+- **Entonces** ve el estado BLOQUEADA, el saldo de USD 200 y los tres movimientos
+- **Y** no se le ofrece ninguna operación
+
+### Escenario 5 · RN-005 · [Falla: reabrir una cuenta cerrada]
+
+- **Dado** que la cuenta del cliente está CERRADA
+- **Cuando** el administrador financiero intenta activarla
+- **Entonces** el cambio queda rechazado y la cuenta sigue CERRADA
+- **Y** el intento queda auditado con su código
+
+
+### Escenario 1 · RN-014 · [Camino principal retiro con saldo insuficiente]
+
+- **Dado** que la cuenta del cliente está ACTIVA y tiene USD 50
+- **Cuando** el cliente intenta retirar USD 100
+- **Entonces** la operación queda RECHAZADA y el saldo sigue en USD 50
+- **Y** se registra el rechazo con su código, motivo, responsable y fecha
+
+
+### Escenario 2 · RN-014 · [Falla: importe en cero o negativo]
+
+- **Dado** que la cuenta del cliente está ACTIVA y tiene USD 100
+- **Cuando** el administrador financiero intenta depositar USD 0
+- **Entonces** la operación queda rechazada por importe no válido
+- **Y** el saldo sigue en USD 100
+- **Y** el rechazo queda auditado con su código
+
+### Escenario 3 · RN-014 · [Falla: transferencia entre monedas sin tasa vigente]
+
+- **Dado** que la cuenta A está en USD con USD 500, la cuenta B está en otra moneda y no existe una tasa vigente
+- **Cuando** el cliente intenta transferir USD 100 de A a B
+- **Entonces** la transferencia queda rechazada y el código indica que no hay tasa
+- **Y** ninguna cuenta cambia de saldo
+- **Y** no se registra ninguna comisión
+
+### Escenario 4 · RN-014 · [Falla: una parte de la transferencia no se puede aplicar]
+
+- **Dado** que la cuenta A está ACTIVA con USD 500 y el crédito en la cuenta B no se puede aplicar
+- **Cuando** el sistema procesa una transferencia de USD 200 de A a B
+- **Entonces** no se aplica nada: ni débito, ni crédito, ni comisión
+- **Y** A sigue en USD 500 y B no cambia
+- **Y** el rechazo queda auditado
+
+### Escenario 5 · RN-014 · [Falla: solicitud rechazada que llega de nuevo]
+
+- **Dado** que una solicitud de retiro ya fue rechazada y auditada
+- **Cuando** el cliente envía la misma solicitud otra vez (doble clic o reintento)
+- **Entonces** el sistema devuelve el resultado original
+- **Y** no se genera un segundo rechazo ni cambia ningún saldo
+
+
 
 ## 5. Reglas de negocio
 
@@ -117,3 +174,4 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 |---|---|---|
 | 2026-12-07 | Encabezado del PRD | Santiago Orozco |
 | 2026-12-10 | Problema, usuarios e historias de usuario | Santiago Orozco |
+| 2026-12-10 | Criterios de aceptación | Santiago Aguilera |
