@@ -115,4 +115,5 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 
 | Fecha | Cambio | Autor |
 |---|---|---|
-| [AAAA-MM-DD] | Primera versión, escrita en la sesión F0·2 | [Nombres] |
+| 2026-12-07 | Encabezado del PRD | Santiago Orozco |
+| 2026-12-10 | Problema, usuarios e historias de usuario | Santiago Orozco |
