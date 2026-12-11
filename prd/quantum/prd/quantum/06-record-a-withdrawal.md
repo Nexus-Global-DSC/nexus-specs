@@ -43,4 +43,43 @@ H6. Como cliente bancario, quiero consultar el estado y comprobante de mis retir
 H7. Como administrador del banco, quiero consultar y monitorear los retiros realizados por los clientes, para identificar operaciones inusuales y prevenir
 posibles fraudes.
 
-[AAAA-MM-DD]	Primera versión, escrita en la sesión F0·2	[Nombres]
+[2026-12-10]	Primera versión, escrita en la sesión F0·2	[Simon Cardona, Deimer Herrera]
+
+4. Criterios de aceptación
+
+CA-001. Autenticación del cliente: El sistema debe solicitar las credenciales del cliente antes de permitir el acceso a la opción de retiros. Si los datos son incorrectos, debe impedir el acceso a la operación.
+
+CA-002. Consulta de saldo: El sistema debe mostrar el saldo disponible de la cuenta antes de que el cliente realice una solicitud de retiro.
+
+CA-003. Validación del monto: El sistema debe permitir ingresar el valor que el cliente desea retirar y verificar que sea un monto válido y mayor que cero.
+
+CA-004. Validación de fondos: El sistema debe comprobar que el saldo disponible sea igual o superior al monto solicitado. Si no hay fondos suficientes, debe rechazar la operación.
+
+CA-005. Confirmación del retiro: Antes de procesar la operación, el sistema debe mostrar el valor solicitado y permitir que el cliente confirme o cancele el retiro.
+
+CA-006. Actualización del saldo: Cuando el retiro sea aprobado y procesado correctamente, el sistema debe descontar el valor correspondiente y actualizar el saldo disponible de la cuenta.
+
+CA-007. Código de autorización: Cuando el retiro sea aprobado, el sistema debe generar un código único de autorización para identificar la operación.
+
+CA-008. Comprobante de la operación: El sistema debe generar un comprobante con información del retiro, incluyendo fecha, monto, estado y código de autorización.
+
+CA-009. Registro y monitoreo: El sistema debe guardar cada operación realizada para que el administrador autorizado pueda consultar los movimientos e identificar posibles actividades inusuales.
+
+5. Error
+
+E-001. Credenciales incorrectas: Si el cliente ingresa datos de autenticación incorrectos, el sistema debe impedir el acceso a la operación y mostrar un mensaje indicando que debe verificar sus credenciales.
+
+E-002. Saldo insuficiente: Si el cliente solicita un retiro superior al saldo disponible, el sistema debe rechazar la operación e informar que no cuenta con fondos suficientes.
+
+E-003. Monto inválido: Si el cliente ingresa un valor igual a cero, negativo o con un formato incorrecto, el sistema debe impedir que continúe con la solicitud.
+
+E-004. Cuenta inactiva o bloqueada: Si la cuenta del cliente se encuentra bloqueada o inactiva, el sistema debe impedir la operación e informar que no es posible realizar el retiro.
+
+E-005. Error de conexión: Si ocurre una interrupción en la comunicación con el sistema bancario, el retiro no debe procesarse hasta verificar el resultado de la operación.
+
+E-006. Error al actualizar el saldo: Si ocurre un problema durante la actualización del saldo, el sistema debe evitar que la operación quede registrada de manera inconsistente y permitir verificar su estado.
+
+E-007. Operación sospechosa: Si el sistema de seguridad identifica una actividad inusual, debe detener temporalmente la operación y solicitar las validaciones correspondientes antes de autorizar el retiro.
+
+E-008. Código de autorización no generado: Si el retiro no puede generar un código de autorización, el sistema debe informar que la operación no ha sido completada y evitar entregar una confirmación de retiro exitosa.
+   
