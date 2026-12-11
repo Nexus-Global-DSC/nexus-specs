@@ -131,4 +131,5 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 
 | Fecha | Cambio | Autor |
 |---|---|---|
-| 2026-12-10 | Primera versión, escrita en la sesión F0·2 | Andres Felipe Posada Valencia, Edison Norvey Luis Sanchez|
+| 2026-12-10 | Primera versión, escrita en la sesión F0·2 | Andres Felipe Posada Valencia |
+| 2026-12-10 | Criterios de aceptación y escenarios de falla | Edison Norvey Luis Sanchez |
