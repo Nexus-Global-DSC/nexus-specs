@@ -1,4 +1,4 @@
-# PRD · [Nombre de la funcionalidad]
+# PRD · Ingreso a la plataforma
 
 <!--
 Cómo usar esta plantilla
@@ -13,13 +13,13 @@ Nunca dice pantallas, tablas, clases ni tecnologías.
 
 | Campo | Valor |
 |---|---|
-| Equipo · squad · célula | [Quantum · Spin · Wave] |
-| Autores | [Nombres de quienes lo escribieron] |
+| Equipo · squad · célula | Vertex · Node · Graph] |
+| Autores | Cristian Quesada Cossio · Adriano Figueroa Albarracin · Nelson Andres Montaño Panameño|
 | Estado | Borrador |
-| Caso de uso | [CU-000 Nombre del caso de uso] |
-| Requerimientos | [RF-000, RF-000] |
-| Reglas de negocio | [RN-000, RN-000] |
-| Criterios del cliente | [CA-000, CA-000] |
+| Caso de uso | CU-001 Autenticarse cualquier usuario |
+| Requerimientos | RF-002, RF-094 |
+| Reglas de negocio | RN-049, RN-050, RN-051, RN-053 |
+| Criterios del cliente | CA-019 |
 
 <!--
 Estado: Borrador → En revisión (cuando la célula espejo empieza a revisar) → Aprobado (cuando lo aprueba el Engineering Lead).
@@ -33,7 +33,11 @@ Qué necesita el banco y qué pasa si esto no existe.
 Dos a cuatro frases. Alguien que no estuvo en clase debe entenderlo.
 -->
 
-[Qué necesita el banco. Qué sale mal hoy, o qué saldría mal, si esta funcionalidad no existe.]
+<!--[Qué necesita el banco. Qué sale mal hoy, o qué saldría mal, si esta funcionalidad no existe.] -->
+El objetivo de la funcionalidad es permitir que los usuarios ingresen a NEXUS GLOBAL DSC mediante usuario y contraseña. Para ello, la plataforma debe validar las credenciales y el estado de la cuenta, permitir o rechazar el acceso según el resultado y gestionar la sesión, incluyendo el cierre manual y automático por inactividad.
+
+Si esta funcionalidad no existe habrían diferentes riesgos como exposición de datos sensibles, suplantación de identidad,
+fraude y falta de trazabilidad.
 
 ## 2. Usuarios
 
@@ -42,8 +46,7 @@ Quién usa la funcionalidad. Son los actores del tablero del Event Storming.
 Siempre una persona del negocio. Nunca «el sistema».
 -->
 
-- **[Actor].** [Qué hace con esta funcionalidad.]
-- **[Actor].** [Qué hace con esta funcionalidad.]
+- **Cualquier usuario.** Ingresar a NEXUS GLOBAL DSC
 
 ## 3. Historias de usuario
 
@@ -55,8 +58,13 @@ Como [quién], quiero [qué quiere lograr], para [por qué le importa].
 Así no: «Como sistema, quiero una tabla de transferencias».
 -->
 
-- **H1.** Como [actor], quiero [lo que quiere lograr], para [por qué le importa].
-- **H2.** Como [actor], quiero [lo que quiere lograr], para [por qué le importa].
+- **H1.** Como **usuario registrado de NEXUS GLOBAL DSC**, quiero **ingresar** a la plataforma mediante mi usuario y contraseña, para acceder de manera segura a las funcionalidades disponibles según mi perfil.
+- **H2.** Como **usuario autenticado de NEXUS GLOBAL DSC**, quiero poder **cerrar** mi sesión cuando lo desee y que esta finalice automáticamente después de un período de inactividad, para **proteger** el acceso a mi cuenta.
+- **H3.** Como **usuario registrado de NEXUS GLOBAL DSC**, quiero que la plataforma **rechace** el ingreso cuando mis credenciales sean incorrectas, para **proteger** mi cuenta frente a intentos de acceso no autorizados.
+- **H4.** Como **usuario registrado de NEXUS GLOBAL DSC**, quiero que mi cuenta se **bloquee** temporalmente después de cinco intentos fallidos de autenticación, para **protegerla** frente a intentos de acceso no autorizados.
+- **H5.** Como **usuario autenticado de NEXUS GLOBAL DSC**, quiero poder **cerrar** mi sesión cuando lo desee, para **proteger** el acceso a mi cuenta y a la información bancaria.
+- **H6.** Como **usuario autenticado de NEXUS GLOBAL DSC**, quiero poder **finalizar** todas mis sesiones activas desde un dispositivo, para **evitar** que otras personas puedan acceder a mi cuenta desde sesiones que hayan quedado abiertas. **(Por revisar)**
+- **H7.** Como **usuario autenticado de NEXUS GLOBAL DSC**, quiero que mi sesión se **cierre** automáticamente después de un período de inactividad, para **evitar** que personas no autorizadas accedan a mi cuenta y a mi información bancaria.
 
 ## 4. Criterios de aceptación
 
