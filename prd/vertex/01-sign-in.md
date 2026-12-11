@@ -65,6 +65,8 @@ Así no: «Como sistema, quiero una tabla de transferencias».
 - **H5.** Como **usuario autenticado de NEXUS GLOBAL DSC**, quiero poder **cerrar** mi sesión cuando lo desee, para **proteger** el acceso a mi cuenta y a la información bancaria.
 - **H6.** Como **usuario autenticado de NEXUS GLOBAL DSC**, quiero poder **finalizar** todas mis sesiones activas desde un dispositivo, para **evitar** que otras personas puedan acceder a mi cuenta desde sesiones que hayan quedado abiertas. **(Por revisar)**
 - **H7.** Como **usuario autenticado de NEXUS GLOBAL DSC**, quiero que mi sesión se **cierre** automáticamente después de un período de inactividad, para **evitar** que personas no autorizadas accedan a mi cuenta y a mi información bancaria.
+- **H8.** Como **usuario no autenticado de NEXUS GLOBAL DSC**, quiero que la plataforma **impida** el acceso a las funcionalidades internas sin una autenticación válida, para **evitar** que personas no autorizadas puedan acceder a información bancaria o realizar operaciones sin identificarse.
+- **H9.** Como usuario **registrado de NEXUS GLOBAL DSC**, quiero que la plataforma no permita **continuar** intentando iniciar sesión después de cinco intentos fallidos de autenticación, para **evitar** que mi cuenta quede expuesta a intentos de acceso no autorizados.
 
 ## 4. Criterios de aceptación
 
