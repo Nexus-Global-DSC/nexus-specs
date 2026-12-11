@@ -153,7 +153,7 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 
 - ## 6. Fuera de alcance
 
-\<!-- Funcionalidades relacionadas con la gestión de cuentas, pero que no se desarrollan en este PRD. Se indica dónde se atienden para evitar duplicar responsabilidades. -->
+<!-- Funcionalidades relacionadas con la gestión de cuentas, pero que no se desarrollan en este PRD. Se indica dónde se atienden para evitar duplicar responsabilidades. -->
 
 - **Apertura y creación de cuentas.** Registrar nuevas cuentas para los clientes. Corresponde al requerimiento RF-007 y al caso de uso CU-004, dentro del proceso de gestión de cuentas. Se desarrolla en otro PRD.
 
