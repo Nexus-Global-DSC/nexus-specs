@@ -58,26 +58,77 @@ Por cada regla de negocio, pregúntate: ¿qué pasa si no se cumple? Ahí hay un
 Si dos personas lo leen y esperan lo mismo, está bien escrito.
 -->
 
-### Escenario 1 · [Camino principal]
+### Escenario 1 · Camino principal: depósito exitoso
 
-- **Dado** que [estado inicial con datos concretos]
-- **Y** [otra condición, si hace falta]
-- **Cuando** [actor] [una sola acción]
-- **Entonces** [resultado que se puede comprobar]
-- **Y** [otro resultado, si hace falta]
+- **Dado** que existe un cliente activo con una cuenta activa en USD con saldo de USD 100.00
+- **Cuando** el administrador financiero registra un depósito de USD 50.00 en esa cuenta
+- **Entonces** el depósito queda confirmado y el saldo de la cuenta pasa a USD 150.00
+- **Y** el depósito recibe una referencia única que indica su tipo y su fecha, por ejemplo `DEP-20270327-000123`
+- **Y** el movimiento aparece de primero en el historial de la cuenta, con tipo, fecha, valor, moneda, estado y referencia
+- **Y** el evento queda registrado con quién, qué, cuándo y con qué resultado
 
-### Escenario 2 · [Falla: qué regla no se cumple]
+### Escenario 2 · Falla: valor en cero
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [la operación queda rechazada, o lo que corresponda]
-- **Y** [lo que no debe cambiar]
+- **Dado** que existe una cuenta activa en USD con saldo de USD 100.00
+- **Cuando** el administrador financiero intenta registrar un depósito de USD 0.00
+- **Entonces** el depósito se rechaza con un mensaje que indica que el valor debe ser mayor que cero
+- **Y** el saldo sigue en USD 100.00 y el intento queda registrado con su código de rechazo
 
-### Escenario 3 · [Falla: qué regla no se cumple]
+### Escenario 3 · Falla: valor negativo
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [resultado]
+- **Dado** que existe una cuenta activa en USD con saldo de USD 100.00
+- **Cuando** el administrador financiero intenta registrar un depósito de USD -20.00
+- **Entonces** el depósito se rechaza con un mensaje que indica que el valor debe ser mayor que cero
+- **Y** el saldo sigue en USD 100.00 y el intento queda registrado
+
+### Escenario 4 · Falla: más decimales de los permitidos
+
+- **Dado** que existe una cuenta activa en USD
+- **Cuando** el administrador financiero intenta registrar un depósito de USD 10.505
+- **Entonces** el depósito se rechaza con un mensaje que indica que el USD admite 2 decimales
+- **Y** el saldo no cambia
+
+### Escenario 5 · Falla: valor por encima del límite
+
+- **Dado** que existe una cuenta activa en USD y un límite de depósito definido para USD (monto pendiente, ver preguntas abiertas)
+- **Cuando** el administrador financiero intenta registrar un depósito mayor a ese límite
+- **Entonces** el depósito se rechaza con un mensaje que indica el límite permitido
+- **Y** el saldo no cambia
+
+### Escenario 6 · Falla: cuenta bloqueada o cerrada
+
+- **Dado** que existe una cuenta en USD con estado bloqueada y saldo de USD 100.00
+- **Cuando** el administrador financiero intenta registrar un depósito de USD 50.00
+- **Entonces** el depósito se rechaza con un mensaje que indica que la cuenta no puede operar
+- **Y** el saldo sigue en USD 100.00, la cuenta se puede seguir consultando y el rechazo queda registrado
+
+### Escenario 7 · Falla: cliente inactivo o bloqueado
+
+- **Dado** que existe un cliente con estado inactivo y una cuenta activa en USD con saldo de USD 100.00
+- **Cuando** el administrador financiero intenta registrar un depósito de USD 50.00 en esa cuenta
+- **Entonces** el depósito se rechaza porque el cliente no puede operar
+- **Y** el saldo sigue en USD 100.00
+
+### Escenario 8 · Falla: moneda distinta a la de la cuenta
+
+- **Dado** que existe una cuenta activa en USD
+- **Cuando** el administrador financiero intenta registrar un depósito de COP 100,000.00
+- **Entonces** el depósito se rechaza con un mensaje que indica que el depósito debe hacerse en la moneda de la cuenta
+- **Y** no se hace ninguna conversión y el saldo no cambia
+
+### Escenario 9 · Falla: solicitud repetida
+
+- **Dado** que un depósito de USD 50.00 ya fue confirmado y la cuenta tiene saldo de USD 150.00
+- **Cuando** llega otra vez la misma solicitud, por ejemplo por un doble clic o un reintento
+- **Entonces** el depósito no se aplica por segunda vez y se devuelve el resultado original con la misma referencia
+- **Y** el saldo sigue en USD 150.00
+
+### Escenario 10 · Falla: rol sin permiso
+
+- **Dado** que un analista financiero tiene sesión iniciada y existe una cuenta activa en USD con saldo de USD 100.00
+- **Cuando** el analista intenta registrar un depósito de USD 50.00
+- **Entonces** se le niega el acceso
+- **Y** el saldo sigue en USD 100.00 y el intento denegado queda registrado
 
 ## 5. Reglas de negocio
 
