@@ -9,8 +9,8 @@
 | Estado | Borrador |
 | Caso de uso | CU-006 Registrar un déposito |
 | Requerimientos | RF-013, RF-016, RF-018, RF-019, RF-020 |
-| Reglas de negocio | RN-000, RN-000 PENDIENTE TURNO 2|
-| Criterios del cliente | [CA-000, CA-000] PENDIENTE TURNO 3|
+| Reglas de negocio | RN-002, RN-003, RN-005, RN-009, RN-010, RN-011, RN-012, RN-013, RN-014, RN-016, RN-024, RN-028, RN-046, RN-048, RN-049, RN-055 |
+| Criterios del cliente | CA-002 |
 
 <!--
 Estado: Borrador → En revisión (cuando la célula espejo empieza a revisar) → Aprobado (cuando lo aprueba el Engineering Lead).
@@ -139,8 +139,22 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 
 | Regla | Qué exige |
 |---|---|
-| RN-000 | [Lo que la regla exige, en una frase.] |
-| RN-000 | [Lo que la regla exige, en una frase.] |
+| RN-002 | Solo un cliente activo puede abrir cuentas u operar. (Escenario 7) |
+| RN-003 | Un cliente inactivo o bloqueado no puede operar. (Escenario 7) |
+| RN-005 | Solo una cuenta activa opera; una bloqueada solo se consulta y una cerrada no vuelve a abrirse. (Escenario 6) |
+| RN-009 | El valor debe ser estrictamente positivo y estar en una moneda habilitada. (Escenarios 2 y 3) |
+| RN-010 | Un valor no puede tener más decimales de los que admite su moneda. Propuesta. (Escenario 4) |
+| RN-011 | Cada tipo de operación tiene un límite por moneda que el negocio puede ajustar. Propuesta. (Escenario 5) |
+| RN-012 | Toda operación lleva una referencia única que indica su tipo y su fecha. (Escenario 1) |
+| RN-013 | Si la misma solicitud llega dos veces, se aplica una sola vez y se responde con el resultado original. (Escenario 9) |
+| RN-014 | Una operación rechazada no altera saldos y queda registrada con su código de rechazo. (Escenarios 2 a 10) |
+| RN-016 | El saldo es la suma de los movimientos confirmados. (Escenario 1) |
+| RN-024 | Las monedas iniciales son USD, COP, MXN y PEN, con 2 decimales. (Escenarios 4 y 8) |
+| RN-028 | Los depósitos van en la moneda de la cuenta; la conversión solo ocurre en transferencias entre monedas distintas. Propuesta. (Escenario 8) |
+| RN-046 | Cada rol accede solo a lo que necesita. (Escenario 10) |
+| RN-048 | El permiso se verifica siempre al ejecutar la acción, aunque la opción esté oculta. (Escenario 10) |
+| RN-049 | Toda operación queda registrada con quién, qué, cuándo y con qué resultado, también las rechazadas. (Escenarios 1 a 10) |
+| RN-055 | Si una operación incumple varias reglas, se informa solo la primera según un orden fijo. Propuesta. (Ver pregunta abierta 5) |
 
 ## 6. Fuera de alcance
 
@@ -149,7 +163,13 @@ Lo que este PRD no cubre, y por qué o dónde va.
 Decir que no también es diseñar: evita que alguien lo construya por su cuenta.
 -->
 
-- [Lo que no entra. Dónde va: otro PRD, otra entrega o ninguna.]
+- Retiros y transferencias entre cuentas. Dónde va: otros PRD de la lista de funcionalidades.
+- Conversión de monedas en un depósito. Dónde va: PRD de transferencias entre monedas (RN-028).
+- Reversar un depósito ya confirmado (RF-021, CU-016). Dónde va: otro PRD.
+- Aviso al cliente por cada depósito (RF-091). Dónde va: entrega E3.
+- Pantallas y flujo del portal para depositar (RF-070). Dónde va: entrega E2.
+- Pagos de obligaciones por proveedor y su conciliación (CU-010, CU-012). Dónde va: otros PRD.
+- Mover dinero real o conectarse a proveedores reales. Dónde va: ninguna, en esta etapa todo es simulado.
 
 ## 7. Preguntas abiertas
 
@@ -159,7 +179,11 @@ Lo que no se sabe se pregunta; no se inventa.
 Indica quién lo decide: el banco, el Engineering Lead, otra célula.
 -->
 
-- [¿Pregunta?] Lo decide [quién].
+- ¿Cuál es el límite máximo por depósito en USD, COP, MXN y PEN? Lo decide el banco (DP-003, antes del 19 dic 2026).
+- ¿Qué prefijo y formato tiene la referencia de un depósito? El análisis solo muestra `TRF-20270327-000123`; los escenarios asumen `DEP-`. Lo decide el Engineering Lead.
+- ¿Puede el cliente registrar su propio depósito o solo el administrador financiero? La historia H1 dice cliente y los escenarios asumen administrador financiero. Lo decide el banco (DP-010, antes del 19 dic 2026).
+- ¿El depósito queda confirmado de inmediato o pasa antes por pendiente (RF-020)? El Escenario 1 asume confirmación inmediata. Lo deciden el Engineering Lead y el banco.
+- Si un depósito incumple varias reglas a la vez, ¿en qué orden se informan? Propuesta: permiso, estado del cliente, estado de la cuenta, moneda, valor mayor que cero, decimales, límite (RN-055). Lo decide el banco.
 
 ## 8. Historial
 
@@ -169,4 +193,5 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 
 | Fecha | Cambio | Autor |
 |---|---|---|
-| [AAAA-MM-DD] | Primera versión, escrita en la sesión F0·2 | [Nombres] |
+| 2026-12-07 | Primera versión: problema, usuarios e historias | Mariana Ospinal Burbano |
+| 2026-12-11 | Criterios de aceptación, reglas de negocio, fuera de alcance y preguntas abiertas | Natalia Rodríguez Villamil|
