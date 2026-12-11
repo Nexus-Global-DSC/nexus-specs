@@ -151,14 +151,26 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 | RN-045 | [Cada cambio de estado guarda responsable y fecha; el historial no se borra.] |
 | RN-049 | [Lo importante queda registrado: quién, qué, cuándo, desde dónde y con qué resultado, también los intentos rechazados.] |
 
-## 6. Fuera de alcance
+- ## 6. Fuera de alcance
 
-<!--
-Lo que este PRD no cubre, y por qué o dónde va.
-Decir que no también es diseñar: evita que alguien lo construya por su cuenta.
--->
+\<!-- Funcionalidades relacionadas con la gestión de cuentas, pero que no se desarrollan en este PRD. Se indica dónde se atienden para evitar duplicar responsabilidades. -->
 
-- [Lo que no entra. Dónde va: otro PRD, otra entrega o ninguna.]
+- **Apertura y creación de cuentas.** Registrar nuevas cuentas para los clientes. Corresponde al requerimiento RF-007 y al caso de uso CU-004, dentro del proceso de gestión de cuentas. Se desarrolla en otro PRD.
+
+- **Depósitos o consignaciones.** Registrar ingresos de dinero en las cuentas. Corresponde al RF-013 y al módulo de depósitos, retiros y transferencias. Se desarrolla en otro PRD.
+
+- **Retiros.** Registrar salidas de dinero de las cuentas y validar la disponibilidad del saldo. Corresponde al RF-014 y al módulo de operaciones. Se desarrolla en otro PRD.
+
+- **Transferencias.** Mover dinero entre dos cuentas activas, incluso cuando manejan monedas diferentes. Corresponde al RF-015 y al módulo de operaciones. Se desarrolla en otro PRD.
+
+- **Gestión del estado del cliente.** Activar, inactivar o bloquear clientes. Corresponde al RF-006 y al proceso de administración de clientes, no al estado individual de sus cuentas. Se desarrolla en otro PRD.
+
+- **Notificaciones al cliente.** Enviar avisos relacionados con los cambios de estado de las cuentas. Corresponde al RF-092 y está contemplado para la entrega E3. Se desarrolla en otra entrega.
+
+- **Gestión de obligaciones y pagos.** Registrar obligaciones, procesar pagos y administrar su relación con los clientes. Corresponde al módulo de obligaciones y pagos. Se desarrolla en otro PRD.
+
+- **Conciliación financiera.** Comparar las operaciones registradas con la información recibida de los proveedores de pago. Corresponde al módulo de conciliación. Se desarrolla en otro PRD.
+
 
 ## 7. Preguntas abiertas
 
@@ -199,4 +211,5 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | 2026-12-11 | Eliminación de escenario (No se relaciona con ninguna historia) | Santiago Aguilera |
 | 2026-12-11 | Correción en las reglas RN-005 y RN-049 | Javier Arrieta |
 | 2026-12-11 | Adición RN-006 y RN-45 a reglas de negocio| Javier Arrieta |
+| 2026-12-11 | Fuera de alcance | Javier Arrieta |
 
