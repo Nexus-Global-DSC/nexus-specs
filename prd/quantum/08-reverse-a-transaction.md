@@ -41,3 +41,5 @@ garantizando la consistencia del saldo y auditoria en Quantum Orbit.
 - ¿Cuál es el plazo máximo en horas o días para solicitar la reversión de una operación liquidada?
 - ¿Qué roles requieren doble aprobación antes de confirmar una reversión de alto monto?
 - ¿Cómo debe notificarse el resultado al sistema de conciliación cuando el evento queda en reintento?
+- ¿ quéhace que una transacción se deba reversar?
+- ¿Se requiere una autorización  (y de quién) para hacer una reversión)?
