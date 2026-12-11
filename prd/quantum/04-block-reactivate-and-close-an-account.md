@@ -26,7 +26,7 @@ El banco necesita decidir cuándo una cuenta puede operar: detenerla de forma te
 - **H2.** Como administrador financiero, quiero reactivar una cuenta bloqueada, para que el cliente vuelva a operar cuando ya no hay motivo para el bloqueo.
 - **H3.** Como administrador financiero, quiero cerrar una cuenta que ya no se usa, para dejarla fuera de operación de forma definitiva sin perder su historial.
 - **H4.** Como cliente, quiero consultar mi cuenta aunque esté bloqueada, para saber cuánto tengo y en qué estado está.
-- **H5.** Como administrador de plataforma, quiero ver el historial de cambios de estado, para tener información de los clientes.
+- **H5.** Como administrador de plataforma, quiero ver el historial de cambios de estado, para saber quién cambió el estado de una cuenta y cuándo.
 
 ## 4. Criterios de aceptación
 
@@ -41,16 +41,11 @@ Por cada regla de negocio, pregúntate: ¿qué pasa si no se cumple? Ahí hay un
 Si dos personas lo leen y esperan lo mismo, está bien escrito.
 -->
 
-### RN-005 · Solo una cuenta activa opera
+### H1 · Bloquear una cuenta
 
-#### Escenario 1 · Camino principal: operar sobre una cuenta activa
+<!-- Por escribir: camino principal (bloquear una cuenta activa) · bloquear una cuenta que ya está bloqueada -->
 
-- **Dado** que la cuenta del cliente está ACTIVA y tiene USD 100
-- **Cuando** el administrador financiero confirma un depósito de USD 50
-- **Entonces** el saldo de la cuenta es USD 150
-- **Y** el movimiento queda registrado con su referencia, responsable y fecha
-
-#### Escenario 2 · Falla: retiro desde una cuenta bloqueada
+#### Escenario 1 · RN-005 · Falla: retiro desde una cuenta bloqueada
 
 - **Dado** que la cuenta del cliente está BLOQUEADA y tiene USD 200
 - **Cuando** el cliente intenta retirar USD 80
@@ -58,26 +53,51 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 - **Y** el saldo sigue en USD 200
 - **Y** el intento queda auditado con su código
 
-#### Escenario 3 · Falla: transferencia hacia una cuenta bloqueada
+#### Escenario 2 · RN-005 · Falla: transferencia hacia una cuenta bloqueada
 
 - **Dado** que la cuenta A está ACTIVA con USD 500 y la cuenta B está BLOQUEADA
 - **Cuando** el titular de A intenta transferir USD 200 a B
 - **Entonces** la transferencia queda rechazada completa
 - **Y** ninguna de las dos cuentas cambia de saldo
 
-#### Escenario 4 · Camino alterno: consultar una cuenta bloqueada
+### H2 · Reactivar una cuenta
+
+<!-- Por escribir: camino principal (reactivar una cuenta bloqueada) -->
+
+#### Escenario 1 · RN-005 · Falla: reabrir una cuenta cerrada
+
+- **Dado** que la cuenta del cliente está CERRADA
+- **Cuando** el administrador financiero intenta reactivarla
+- **Entonces** el cambio queda rechazado y la cuenta sigue CERRADA
+- **Y** el intento queda auditado con su código
+
+### H3 · Cerrar una cuenta
+
+<!-- Por escribir: camino principal (cerrar con saldo cero) · falla por saldo mayor que cero (CA-020, RN-006) · falla por operaciones pendientes (RN-006) · un cambio de estado rechazado queda registrado con su motivo (RN-049) -->
+
+### H4 · Consultar una cuenta bloqueada
+
+#### Escenario 1 · RN-005 · Camino alterno: consultar una cuenta bloqueada
 
 - **Dado** que la cuenta del cliente está BLOQUEADA, tiene USD 200 y tres movimientos
 - **Cuando** su titular la consulta
 - **Entonces** ve el estado BLOQUEADA, el saldo de USD 200 y los tres movimientos
 - **Y** no puede iniciar ninguna operación
 
-#### Escenario 5 · Falla: reabrir una cuenta cerrada
+### H5 · Consultar el historial de cambios de estado
 
-- **Dado** que la cuenta del cliente está CERRADA
-- **Cuando** el administrador financiero intenta reactivarla
-- **Entonces** el cambio queda rechazado y la cuenta sigue CERRADA
-- **Y** el intento queda auditado con su código
+<!-- Por escribir: camino principal (RN-045) · borrar una entrada del historial (RN-045) -->
+
+### Por ubicar
+
+<!-- Este escenario no pertenece a ninguna historia. Decidir: borrarlo o reescribirlo para H1, H2 o H3 -->
+
+#### Escenario 1 · RN-005 · Camino principal: operar sobre una cuenta activa
+
+- **Dado** que la cuenta del cliente está ACTIVA y tiene USD 100
+- **Cuando** el administrador financiero confirma un depósito de USD 50
+- **Entonces** el saldo de la cuenta es USD 150
+- **Y** el movimiento queda registrado con su referencia, responsable y fecha
 
 ## 5. Reglas de negocio
 
@@ -124,3 +144,4 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | 2026-12-10 | Orden y formato de los criterios de aceptación | Santiago Orozco |
 | 2026-12-10 | Se quita RN-014 por no aplicar a este PRD | Santiago Orozco |
 | 2026-12-10 | Encabezado, administrador de plataforma en usuarios e historia H5 | Santiago Orozco |
+| 2026-12-10 | Criterios de aceptación agrupados por historia y ajuste del para de H5 | Santiago Orozco |
