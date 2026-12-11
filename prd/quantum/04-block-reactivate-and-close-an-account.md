@@ -1,30 +1,14 @@
 # PRD · Bloquear, reactivar y cerrar una cuenta
 
-<!--
-Cómo usar esta plantilla
-1. Copia todo este archivo en prd/<team>/<number>-<feature>.md. Por ejemplo: prd/quantum/03-open-an-account.md.
-2. Reemplaza todo lo que está entre corchetes [ ].
-3. Borra estos comentarios cuando termines. No se ven en GitHub, pero ocupan espacio.
-4. Mira prd/example-transfer-between-accounts.md para ver cada sección llena.
-
-Un PRD dice qué se construye, para quién y cómo sabremos que quedó bien.
-Nunca dice pantallas, tablas, clases ni tecnologías.
--->
-
 | Campo | Valor |
 |---|---|
 | Equipo · squad · célula | Quantum · Spin · Pulse |
 | Autores | Santiago Orozco, Javier Stiven Arrieta Alvear, Santiago Aguilera Ardila |
 | Estado | Borrador |
 | Caso de uso | Pendiente: crear los CU de bloquear, reactivar y cerrar una cuenta |
-| Requerimientos | RF-009, RF-012 |
+| Requerimientos | RF-009, RF-012, RF-085, RF-086, RF-092 |
 | Reglas de negocio | RN-005, RN-006 (propuesta, pendiente de aprobación del banco), RN-045, RN-049 |
 | Criterios del cliente | CA-020 |
-
-<!--
-Estado: Borrador → En revisión (cuando la célula espejo empieza a revisar) → Aprobado (cuando lo aprueba el Engineering Lead).
-Si un campo no aplica, escribe «No aplica». No lo borres.
--->
 
 ## 1. Problema
 
@@ -34,6 +18,7 @@ El banco necesita decidir cuándo una cuenta puede operar: detenerla de forma te
 
 - **Administrador financiero.** Bloquea, reactiva y cierra las cuentas de los clientes.
 - **Cliente.** Consulta su cuenta y su estado. Si la cuenta está bloqueada, la sigue viendo, pero no puede operar.
+- **Administrador de plataforma.** Consulta el registro de cada cambio de estado: quién lo hizo, cuándo y con qué resultado.
 
 ## 3. Historias de usuario
 
@@ -41,6 +26,7 @@ El banco necesita decidir cuándo una cuenta puede operar: detenerla de forma te
 - **H2.** Como administrador financiero, quiero reactivar una cuenta bloqueada, para que el cliente vuelva a operar cuando ya no hay motivo para el bloqueo.
 - **H3.** Como administrador financiero, quiero cerrar una cuenta que ya no se usa, para dejarla fuera de operación de forma definitiva sin perder su historial.
 - **H4.** Como cliente, quiero consultar mi cuenta aunque esté bloqueada, para saber cuánto tengo y en qué estado está.
+- **H5.** Como administrador de plataforma, quiero ver el historial de cambios de estado, para tener información de los clientes.
 
 ## 4. Criterios de aceptación
 
@@ -137,3 +123,4 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | 2026-12-10 | Criterios de aceptación | Santiago Aguilera |
 | 2026-12-10 | Orden y formato de los criterios de aceptación | Santiago Orozco |
 | 2026-12-10 | Se quita RN-014 por no aplicar a este PRD | Santiago Orozco |
+| 2026-12-10 | Encabezado, administrador de plataforma en usuarios e historia H5 | Santiago Orozco |
