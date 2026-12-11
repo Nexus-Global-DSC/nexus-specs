@@ -28,7 +28,7 @@ Si un campo no aplica, escribe «No aplica». No lo borres.
 
 ## 1. Problema
 
-El banco necesita decidir cuándo una cuenta puede operar: detenerla de forma temporal (bloquear), volver a habilitarla (reactivar) o terminarla para siempre (cerrar). Si esto no existe, una cuenta que no debe operar sigue moviendo dinero, o una cuenta se cierra con saldo o con operaciones en curso y deja dinero sin dueño. El banco también necesita que cada cambio de estado deje rastro de quién lo hizo y cuándo, y que lo que se rechaza no altere ningún saldo.
+El banco necesita decidir cuándo una cuenta puede operar: detenerla de forma temporal (bloquear), volver a habilitarla (reactivar) o terminarla para siempre (cerrar). Si esto no existe, una cuenta que no debe operar sigue moviendo dinero, o una cuenta se cierra con saldo o con operaciones en curso y deja dinero sin dueño. El banco también necesita que cada cambio de estado deje rastro de quién lo hizo y cuándo.
 
 ## 2. Usuarios
 
