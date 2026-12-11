@@ -32,39 +32,65 @@ El banco necesita verificar la identidad de cada cliente y de cada empleado ante
 
 ## 4. Criterios de aceptación
 
-<!--
-Dado: el estado inicial, con datos concretos (cuentas, montos, estados).
-Cuando: una sola acción. Es el comando del tablero.
-Entonces: el resultado que cualquiera puede comprobar. Son los eventos del tablero.
-Y: agrega condiciones al Dado o resultados al Entonces. Las políticas del tablero suelen ir aquí.
+### Escenario 1 · Ingreso correcto
 
-Escribe el camino principal y al menos dos escenarios de falla.
-Por cada regla de negocio, pregúntate: ¿qué pasa si no se cumple? Ahí hay un escenario.
-Si dos personas lo leen y esperan lo mismo, está bien escrito.
--->
+- **Dado** que el usuario `cliente01` está activo y no tiene intentos fallidos
+- **Cuando** `cliente01` ingresa con su usuario y su contraseña correctos
+- **Entonces** `cliente01` entra a la plataforma con una sesión abierta
+- **Y** solo puede ver y hacer lo que permite su rol
+- **Y** el ingreso queda registrado con el usuario, la fecha y el resultado
 
+### Escenario 2 · Contraseña incorrecta
 
+- **Dado** que el usuario `cliente01` está activo y no tiene intentos fallidos
+- **Cuando** `cliente01` intenta ingresar con una contraseña incorrecta
+- **Entonces** el ingreso queda rechazado
+- **Y** el mensaje dice que el usuario o la contraseña son incorrectos, sin decir cuál de los dos falló
+- **Y** `cliente01` queda con 1 intento fallido
+- **Y** el intento queda registrado con su resultado, sin guardar la contraseña
 
-### Escenario 1 · [Camino principal]
+### Escenario 3 · Usuario que no existe
 
-- **Dado** que [estado inicial con datos concretos]
-- **Y** [otra condición, si hace falta]
-- **Cuando** [actor] [una sola acción]
-- **Entonces** [resultado que se puede comprobar]
-- **Y** [otro resultado, si hace falta]
+- **Dado** que no existe ningún usuario `cliente99`
+- **Cuando** alguien intenta ingresar como `cliente99`
+- **Entonces** el ingreso queda rechazado
+- **Y** el mensaje es el mismo del escenario 2, para no revelar si el usuario existe
 
-### Escenario 2 · [Falla: qué regla no se cumple]
+### Escenario 4 · Quinto intento fallido
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [la operación queda rechazada, o lo que corresponda]
-- **Y** [lo que no debe cambiar]
+- **Dado** que el usuario `cliente01` está activo y tiene 4 intentos fallidos seguidos
+- **Cuando** `cliente01` intenta ingresar otra vez con una contraseña incorrecta
+- **Entonces** el ingreso queda rechazado
+- **Y** `cliente01` queda bloqueado durante 15 minutos
+- **Y** el bloqueo queda registrado con su motivo
 
-### Escenario 3 · [Falla: qué regla no se cumple]
+### Escenario 5 · Usuario bloqueado por intentos
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [resultado]
+- **Dado** que el usuario `cliente01` fue bloqueado por intentos fallidos hace 5 minutos
+- **Cuando** `cliente01` intenta ingresar con su usuario y su contraseña correctos
+- **Entonces** el ingreso queda rechazado
+- **Y** el mensaje explica que el usuario está bloqueado temporalmente, sin mostrar información interna
+
+### Escenario 6 · Usuario bloqueado por el administrador
+
+- **Dado** que el usuario `ejecutivo01` tiene estado bloqueado
+- **Cuando** `ejecutivo01` intenta ingresar con su usuario y su contraseña correctos
+- **Entonces** el ingreso queda rechazado
+
+### Escenario 7 · Cierre de sesión
+
+- **Dado** que el usuario `cliente01` tiene una sesión abierta
+- **Cuando** `cliente01` cierra su sesión
+- **Entonces** la sesión queda cerrada
+- **Y** para volver a consultar u operar, `cliente01` tiene que ingresar de nuevo
+
+### Escenario 8 · Sesión vencida por falta de uso
+
+- **Dado** que el usuario `cliente01` tiene una sesión abierta
+- **Y** lleva sin usar la plataforma más del tiempo máximo permitido
+- **Cuando** `cliente01` intenta consultar el saldo de una de sus cuentas
+- **Entonces** la consulta queda rechazada porque la sesión venció
+- **Y** `cliente01` tiene que ingresar de nuevo
 
 ## 5. Reglas de negocio
 
