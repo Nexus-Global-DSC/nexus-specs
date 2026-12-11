@@ -28,32 +28,34 @@ El banco necesita registrar la información básica de una persona antes de que 
 
 ### Escenario 1 · Registro exitoso de un cliente
 
-- **Dado** que no existe ningún cliente registrado con tipo de documento `DOC-A` y número ficticio `ID-000101`
-- **Y** el solicitante cumple las condiciones de vinculación y aporta todos los datos obligatorios válidos
-- **Cuando** el asesor comercial registra al cliente con tipo de documento `DOC-A`, número `ID-000101` y nombre completo `Persona Ejemplo Uno`
-- **Entonces** el cliente queda registrado en estado activo con un identificador único de cliente, por ejemplo `CLI-20261209-000101`
-- **Y** la combinación de tipo y número de documento queda asociada a ese único cliente
+- **Dado** que no existe un cliente con el documento de tipo `DOC-A` y número `ID-000101`
+- **Y** que la solicitud para `Persona Ejemplo Uno` cumple las condiciones de vinculación y contiene todos los datos obligatorios válidos
+- **Cuando** el asesor comercial presenta la solicitud de registro
+- **Entonces** el banco confirma el registro e informa el identificador único asignado al cliente
+- **Y** el documento `DOC-A` / `ID-000101` queda asociado a un único registro de cliente con ese identificador
 
 ### Escenario 2 · Falla: documento ya registrado
 
-- **Dado** que ya existe un cliente registrado con tipo de documento `DOC-A` y número ficticio `ID-000101`
-- **Cuando** el asesor comercial intenta registrar un nuevo cliente con tipo de documento `DOC-A` y número `ID-000101`
-- **Entonces** el registro queda rechazado por duplicidad de documento
-- **Y** no se crea un segundo cliente ni se modifica el registro existente
+- **Dado** que el documento `DOC-A` / `ID-000202` ya está asociado al cliente `CLI-000202`
+- **Y** que hay una solicitud nueva para ese documento que cumple las demás condiciones de registro
+- **Cuando** el asesor comercial presenta la nueva solicitud
+- **Entonces** el banco rechaza la solicitud por documento duplicado
+- **Y** el documento sigue asociado únicamente a `CLI-000202` y los datos de ese cliente permanecen intactos
 
 ### Escenario 3 · Falla: datos obligatorios incompletos
 
-- **Dado** que no existe ningún cliente registrado con tipo de documento `DOC-A` y número ficticio `ID-000202`
-- **Cuando** el asesor comercial intenta registrar al cliente sin nombre completo
-- **Entonces** el registro queda rechazado indicando que faltan datos obligatorios
-- **Y** no se crea ningún registro de cliente
+- **Dado** que no existe un cliente con el documento `DOC-A` / `ID-000303`
+- **Y** que la solicitud cumple las demás condiciones de registro, pero el nombre completo está vacío
+- **Cuando** el asesor comercial presenta la solicitud de registro
+- **Entonces** el banco rechaza la solicitud e indica que falta el nombre completo
+- **Y** el documento `DOC-A` / `ID-000303` sigue sin estar asociado a un registro de cliente
 
 ### Escenario 4 · Falla: solicitud repetida
 
-- **Dado** que una solicitud de registro para tipo de documento `DOC-A` y número ficticio `ID-000303` ya fue confirmada
-- **Cuando** la misma solicitud llega por segunda vez debido a un reintento
-- **Entonces** no se crea un cliente duplicado
-- **Y** se responde con el resultado del registro original
+- **Dado** que la solicitud `SOL-000404` para el documento `DOC-A` / `ID-000404` ya fue confirmada y creó al cliente `CLI-000404`
+- **Cuando** el banco recibe un reintento de esa misma solicitud con los mismos datos
+- **Entonces** el banco devuelve la confirmación original con el identificador `CLI-000404`
+- **Y** el documento sigue asociado a un único registro de cliente con ese identificador
 
 ## 5. Reglas de negocio
 
@@ -82,4 +84,5 @@ El banco necesita registrar la información básica de una persona antes de que 
 
 | Fecha | Cambio | Autor |
 |---|---|---|
-| 2026-12-09 | Primera versión (borrador base), escrita en la sesión F0·2 | Jhon Freder Estupiñán Rodríguez, Abrahan Jussep Badel Palmett, Kevin Javier Leon Alvarado |
+| 2026-12-09 | Primera versión (borrador base), escrita en la sesión F0·2 | Jhon Freder Estupiñán Rodríguez|
+| 2026-12-10 | Implementación de los 4 escenarios de los criterios de aceptación: registro exitoso, documento ya registrado, datos obligatorios incompletos y solicitud repetida | Kevin Javier Leon Alvarado |
