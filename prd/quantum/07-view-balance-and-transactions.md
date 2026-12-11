@@ -3,11 +3,11 @@
 | Campo | Valor |
 |---|---|
 | Equipo · Squad · Célula | Quantum · Orbital · Core |
-| Autores | Turno 1 · Quantum Core |
+| Autores | Turno 1 · Quantum Core - David Alejandro Diaz Cruz - Wilmer Hinestroza palacios - Jose Ignacio Ocampo Medina - Rafael Hernandez Valle|
 | Estado | Borrador |
 | Caso de uso | CU-005 · Consultar cuentas, saldos y movimientos |
 | Requerimientos | RF-008, RF-010, RF-011 |
-| Reglas de negocio | Pendiente · Turno 3 |
+| Reglas de negocio | RN-001, RN-002, RN-003, RN-004, RN-005, RN-006. |
 | Criterios de aceptación | Pendiente · Turno 2 |
 
 ---
@@ -46,18 +46,37 @@ Pendiente de desarrollo · Turno 2.
 
 ## 5. Reglas de negocio
 
-Pendiente de desarrollo · Turno 3.
+| Regla | Qué exige |
+|---|---|
+| RN-001 | Cada cliente podrá consultar únicamente las cuentas asociadas a su titularidad. El sistema deberá impedir el acceso a cuentas pertenecientes a otros clientes. |
+| RN-002 | La información mostrada deberá incluir titular, tipo de cuenta, moneda, estado y saldo correspondiente. |
+| RN-003 | El saldo deberá calcularse mediante la suma de los movimientos confirmados asociados a la cuenta. |
+| RN-004 | El saldo no podrá modificarse manualmente. Cualquier variación deberá estar respaldada por movimientos financieros registrados y confirmados. |
+| RN-005 | El sistema deberá validar los permisos del usuario antes de permitir la consulta de cuentas y movimientos. |
+| RN-006 | Los movimientos deberán conservar su información y trazabilidad dentro del historial de la cuenta. |
 
 ## 6. Fuera de alcance
 
-Pendiente de definición.
+La funcionalidad "Consultar cuentas, saldos y movimientos" no contempla lo siguiente:
+- Realizar transferencias, depósitos, retiros ni pagos desde las cuentas consultadas. Estas operaciones corresponden a los módulos de Depósitos, retiros y transferencias (RF-013 a RF-015, CU-006 a CU-008) y Obligaciones y pagos (RF-028 a RF-030, CU-010).
+- Editar, eliminar, cancelar o revertir movimientos financieros. La reversión de operaciones corresponde al caso de uso CU-016 (RF-020 y RF-021).
+- Crear, modificar, activar, bloquear ni cerrar cuentas financieras. Estas operaciones corresponden al módulo de Cuentas (RF-007, RF-009 y RF-086).
+- Modificar la titularidad de las cuentas ni asociar cuentas a nuevos clientes.
+- Generar ni descargar extractos bancarios oficiales.
 
 ## 7. Preguntas abiertas
 
-Pendiente de definición.
+- ¿Qué roles, además del cliente, tendrán permiso para consultar los saldos y movimientos de las cuentas, y qué alcance tendrá su acceso? Lo decide el banco.
+
+- ¿El historial de movimientos permitirá aplicar filtros por fecha, tipo de operación, moneda o estado? Lo decide el banco, con apoyo del Engineering Lead para evaluar su implementación.
+
+- ¿Las fechas y horas de los movimientos deberán mostrarse según la zona horaria local de cada usuario? Lo decide el banco.
+
+- ¿Cómo deberán visualizarse los movimientos reversados en el historial? ¿Se mostrarán tanto la operación original como su reverso? Lo decide el banco, con apoyo del Engineering Lead para definir su implementación.
 
 ## 8. Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
-| 2026-12-10 | Primera versión: problema, usuarios e historias de usuario (Turno 1). | Quantum · Core |
+| 2026-12-10 | Primera versión: problema, usuarios e historias de usuario (Turno 1). | Quantum · Core Wilmer Hinestroza palacios|
+| 2026-12-11 | Se añadieron: Reglas de negocio, Fuera de alcance, y Preguntas abiertas (Turno 3). | Quantum · Core Jose Ignacio Ocampo Medina|
