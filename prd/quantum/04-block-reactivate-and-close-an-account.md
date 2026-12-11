@@ -171,3 +171,4 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | 2026-12-07 | Encabezado del PRD | Santiago Orozco |
 | 2026-12-10 | Problema, usuarios e historias de usuario | Santiago Orozco |
 | 2026-12-10 | Criterios de aceptación | Santiago Aguilera |
+| 2026-12-10 | Orden y formato de los criterios de aceptación | Santiago Orozco |
