@@ -93,46 +93,6 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 - **Entonces** el cambio queda rechazado y la cuenta sigue CERRADA
 - **Y** el intento queda auditado con su código
 
-### RN-014 · Una operación rechazada no altera saldos
-
-#### Escenario 1 · Camino principal: retiro con saldo insuficiente
-
-- **Dado** que la cuenta del cliente está ACTIVA y tiene USD 50
-- **Cuando** el cliente intenta retirar USD 100
-- **Entonces** la operación queda rechazada y el saldo sigue en USD 50
-- **Y** se registra el rechazo con su código, motivo, responsable y fecha
-
-#### Escenario 2 · Falla: importe en cero o negativo
-
-- **Dado** que la cuenta del cliente está ACTIVA y tiene USD 100
-- **Cuando** el administrador financiero intenta depositar USD 0
-- **Entonces** la operación queda rechazada por importe no válido
-- **Y** el saldo sigue en USD 100
-- **Y** el rechazo queda auditado con su código
-
-#### Escenario 3 · Falla: transferencia entre monedas sin tasa vigente
-
-- **Dado** que la cuenta A está en USD con USD 500, la cuenta B está en otra moneda y no existe una tasa vigente
-- **Cuando** el cliente intenta transferir USD 100 de A a B
-- **Entonces** la transferencia queda rechazada y el código indica que no hay tasa
-- **Y** ninguna cuenta cambia de saldo
-- **Y** no se registra ninguna comisión
-
-#### Escenario 4 · Falla: una parte de la transferencia no se puede aplicar
-
-- **Dado** que la cuenta A está ACTIVA con USD 500 y el crédito en la cuenta B no se puede aplicar
-- **Cuando** el sistema procesa una transferencia de USD 200 de A a B
-- **Entonces** no se aplica nada: ni débito, ni crédito, ni comisión
-- **Y** A sigue en USD 500 y B no cambia
-- **Y** el rechazo queda auditado
-
-#### Escenario 5 · Falla: solicitud rechazada que llega de nuevo
-
-- **Dado** que una solicitud de retiro ya fue rechazada y auditada
-- **Cuando** el cliente envía la misma solicitud otra vez (doble clic o reintento)
-- **Entonces** el sistema devuelve el resultado original
-- **Y** no se genera un segundo rechazo ni cambia ningún saldo
-
 ## 5. Reglas de negocio
 
 <!--
