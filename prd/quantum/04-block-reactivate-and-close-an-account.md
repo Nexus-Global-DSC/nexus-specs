@@ -74,6 +74,34 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 ### H3 · Cerrar una cuenta
 
 <!-- Por escribir: camino principal (cerrar con saldo cero) · falla por saldo mayor que cero (CA-020, RN-006) · falla por operaciones pendientes (RN-006) · un cambio de estado rechazado queda registrado con su motivo (RN-049) -->
+### Escenario 1 · Camino principal: cerrar una cuenta con saldo cero
+
+- **Dado** que la cuenta del cliente está ACTIVA, con saldo cero y sin operaciones pendientes
+- **Cuando** el administrador financiero la cierra
+- **Entonces** la cuenta pasa a CERRADA de forma definitiva
+- **Y** el cambio queda registrado con responsable y fecha
+- **Y** el historial de movimientos se conserva completo
+
+### Escenario 2 · RN-006, CA-020 · Falla: cerrar con saldo mayor que cero 
+
+- **Dado** que la cuenta del cliente está ACTIVA y tiene USD 10
+- **Cuando** el administrador financiero intenta cerrarla
+- **Entonces** el cierre queda rechazado y la cuenta sigue ACTIVA
+- **Y** el saldo sigue en USD 10
+
+### Escenario 3 · RN-006 · Falla: cerrar con operaciones pendientes 
+
+- **Dado** que la cuenta del cliente tiene saldo cero y una operación PENDIENTE
+- **Cuando** el administrador financiero intenta cerrarla
+- **Entonces** el cierre queda rechazado y la cuenta conserva su estado
+- **Y** el motivo indica que hay una operación pendiente
+
+### Escenario 4 · RN-049 · Falla: un cambio de estado rechazado queda registrado 
+
+- **Dado** que la cuenta del cliente está ACTIVA y tiene USD 10
+- **Cuando** el administrador financiero intenta cerrarla y el cierre es rechazado
+- **Entonces** el intento queda registrado con quién, qué, cuándo, desde dónde, el resultado y el motivo del rechazo
+- **Y** el estado de la cuenta no cambia
 
 ### H4 · Consultar una cuenta bloqueada
 
@@ -108,17 +136,6 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 - **Entonces** la operación queda rechazada
 - **Y** la fecha del cambio sigue siendo el 10 de diciembre de 2026
 - **Y** el responsable sigue siendo Juan
-
-### Por ubicar
-
-<!-- Este escenario no pertenece a ninguna historia. Decidir: borrarlo o reescribirlo para H1, H2 o H3 -->
-
-#### Escenario 1 · RN-005 · Camino principal: operar sobre una cuenta activa
-
-- **Dado** que la cuenta del cliente está ACTIVA y tiene USD 100
-- **Cuando** el administrador financiero confirma un depósito de USD 50
-- **Entonces** el saldo de la cuenta es USD 150
-- **Y** el movimiento queda registrado con su referencia, responsable y fecha
 
 ## 5. Reglas de negocio
 
@@ -176,3 +193,5 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | 2026-12-11 | Cambio de RN-014 por RN-049| Javier Arrieta |
 | 2026-12-11 | Preguntas abiertas | Santiago Orozco |
 | 2026-12-11 | Escenarios de las historias H4 y H5 | Santiago Orozco |
+| 2026-12-11 | Escenarios de la historia H3 | Santiago Aguilera |
+| 2026-12-11 | Eliminación de escenario (No se relaciona con ninguna historia) | Santiago Aguilera |
