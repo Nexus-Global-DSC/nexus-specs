@@ -197,7 +197,6 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | 2026-12-11 | Escenarios de las historias H4 y H5 | Santiago Orozco |
 | 2026-12-11 | Escenarios de la historia H3 | Santiago Aguilera |
 | 2026-12-11 | Eliminación de escenario (No se relaciona con ninguna historia) | Santiago Aguilera |
-| 2026-12-11 | 	Eliminación de escenario (No se relaciona con ninguna historia) | Santiago Aguilera |
 | 2026-12-11 | Correción en las reglas RN-005 y RN-049 | Javier Arrieta |
 | 2026-12-11 | Adición RN-006 y RN-45 a reglas de negocio| Javier Arrieta |
 
