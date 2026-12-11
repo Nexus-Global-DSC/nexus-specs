@@ -7,7 +7,7 @@
 | Estado | Borrador |
 | Caso de uso | [CU-000 Registrar un cliente · confirmar código] |
 | Requerimientos | RF-004 |
-| Reglas de negocio | [RN-000 · confirmar códigos del documento de requerimientos] |
+| Reglas de negocio | Códigos RN pendientes de confirmar en el documento de requerimientos |
 | Criterios del cliente | [CA-000 · confirmar códigos] |
 
 ## 1. Problema
@@ -59,30 +59,33 @@ El banco necesita registrar la información básica de una persona antes de que 
 
 ## 5. Reglas de negocio
 
-| Regla | Qué exige |
+| Código | Regla |
 |---|---|
-| [RN-000] | Un cliente se identifica de forma única por su tipo y número de documento; no se permiten duplicados. |
-| [RN-000] | Todos los datos obligatorios definidos por el banco deben estar completos y ser válidos antes de confirmar el registro. |
-| [RN-000] | Una solicitud rechazada no crea registros parciales y deja constancia del motivo de rechazo. |
-| [RN-000] | Si la misma solicitud de registro llega más de una vez, se aplica una sola vez y devuelve el resultado original. |
+| Pendiente de confirmar | **Identidad única.** La combinación de tipo y número de documento identifica como máximo a un cliente. Si ya está registrada, se rechaza la nueva solicitud y se conserva intacto el cliente existente (escenario 2). |
+| Pendiente de confirmar | **Datos completos y válidos.** El registro se confirma solo si contiene todos los datos obligatorios y válidos definidos por el banco. Si falta alguno, se rechaza la solicitud y se indica qué dato falta (escenario 3). |
+| Pendiente de confirmar | **Sin registros parciales.** Una solicitud rechazada no crea un cliente ni modifica los datos de un cliente existente. |
+| Pendiente de confirmar | **Reintento seguro.** Recibir de nuevo una solicitud ya confirmada no crea otro cliente y devuelve el resultado original, incluido el identificador asignado (escenario 4). |
 
 ## 6. Fuera de alcance
 
-- Apertura de una cuenta bancaria para el cliente registrado (corresponde al PRD `03-open-an-account.md`, `RF-007`).
-- Ingreso o autenticación del cliente en la plataforma (corresponde al PRD `01-sign-in.md`, `RF-002`).
-- Bloqueo, reactivación o cierre de cuentas (corresponde al PRD `04-block-reactivate-and-close-an-account.md`, `RF-009`, `RF-012`).
-- Actualización posterior de datos o verificación con entidades externas (por confirmar si entra en otra entrega).
+- Abrir una cuenta para el cliente registrado. Va en el PRD `03-open-an-account.md` (RF-007, RF-087).
+- Ingresar a la plataforma. Va en el PRD `01-sign-in.md` (RF-002, RF-094).
+- Bloquear, reactivar o cerrar una cuenta. Va en el PRD `04-block-reactivate-and-close-an-account.md` (RF-009, RF-012).
+- Modificar los datos de un cliente que ya está registrado. Ninguna funcionalidad de la entrega E1 lo cubre.
+- Comprobar la identidad del solicitante contra una entidad externa al banco. No forma parte de RF-004; si el banco lo exige, corresponde a otra entrega.
+- Avisar al solicitante que su registro quedó confirmado. No forma parte de RF-004 ni de la entrega E1.
 
 ## 7. Preguntas abiertas
 
-- ¿Cuáles son exactamente los datos obligatorios, formatos válidos y tipos de documento aceptados para `RF-004`? Lo confirma el documento de requerimientos / el banco.
-- ¿Existe una edad mínima o restricción legal específica para registrar a un cliente? Lo decide el banco.
-- ¿Todo cliente recién registrado queda activo de inmediato o puede quedar en estado pendiente de verificación? Lo decide el Engineering Lead con el banco.
-- ¿Cuáles son los códigos exactos de `CU`, `RN` y `CA` asignados a `RF-004`? Los completa la célula con base en el documento de requerimientos.
+- ¿Cuáles son los datos obligatorios, los formatos válidos y los tipos de documento que acepta RF-004? Lo decide el banco, en el documento de requerimientos.
+- ¿Qué condiciones de vinculación exige el banco además del documento único y de los datos obligatorios, por ejemplo una edad mínima? Lo decide el banco.
+- ¿Una misma persona con dos documentos distintos puede quedar registrada como dos clientes? Lo decide el banco.
+- El escenario 1 deja al cliente en estado activo. ¿Ese es el estado que exige el banco al registrar, o el cliente puede quedar pendiente de verificación? Lo decide el banco con el Engineering Lead.
 
 ## 8. Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
-| 2026-12-09 | Primera versión (borrador base), escrita en la sesión F0·2 | Jhon Freder Estupiñán Rodríguez|
+| 2026-12-09 | Primera versión (borrador base), escrita en la sesión F0·2 | Jhon Freder Estupiñán Rodríguez, Abrahan Jussep Badel Palmett, Kevin Javier Leon Alvarado |
 | 2026-12-10 | Implementación de los 4 escenarios de los criterios de aceptación: registro exitoso, documento ya registrado, datos obligatorios incompletos y solicitud repetida | Kevin Javier Leon Alvarado |
+| 2026-12-10 | Se agregaron las reglas de negocio, el fuera de alcance y las preguntas abiertas | Abraham Badel Palmett |
