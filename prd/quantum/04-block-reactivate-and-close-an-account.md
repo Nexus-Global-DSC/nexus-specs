@@ -84,12 +84,12 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 - **Dado** que la cuenta del cliente está BLOQUEADA, tiene USD 200 y tres movimientos
 - **Cuando** su titular la consulta
 - **Entonces** ve el estado BLOQUEADA, el saldo de USD 200 y los tres movimientos
-- **Y** no se le ofrece ninguna operación
+- **Y** no puede iniciar ninguna operación
 
 #### Escenario 5 · Falla: reabrir una cuenta cerrada
 
 - **Dado** que la cuenta del cliente está CERRADA
-- **Cuando** el administrador financiero intenta activarla
+- **Cuando** el administrador financiero intenta reactivarla
 - **Entonces** el cambio queda rechazado y la cuenta sigue CERRADA
 - **Y** el intento queda auditado con su código
 
@@ -99,7 +99,7 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 
 - **Dado** que la cuenta del cliente está ACTIVA y tiene USD 50
 - **Cuando** el cliente intenta retirar USD 100
-- **Entonces** la operación queda RECHAZADA y el saldo sigue en USD 50
+- **Entonces** la operación queda rechazada y el saldo sigue en USD 50
 - **Y** se registra el rechazo con su código, motivo, responsable y fecha
 
 #### Escenario 2 · Falla: importe en cero o negativo
