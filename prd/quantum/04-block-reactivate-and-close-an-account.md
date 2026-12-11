@@ -12,7 +12,7 @@
 
 ## 1. Problema
 
-El banco necesita decidir cuándo una cuenta puede operar: detenerla de forma temporal (bloquear), volver a habilitarla (reactivar) o terminarla para siempre (cerrar). Si esto no existe, una cuenta que no debe operar sigue moviendo dinero, o una cuenta se cierra con saldo o con operaciones en curso y deja dinero sin dueño. El banco también necesita que cada cambio de estado deje rastro de quién lo hizo y cuándo.
+El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTIVA, BLOQUEADA o CERRADA: se puede detener de forma temporal (bloquear), volver a habilitar (reactivar) o terminar para siempre (cerrar). Si esto no existe, una cuenta que no debe operar sigue moviendo dinero, o una cuenta se cierra con saldo o con operaciones en curso y deja dinero sin dueño. El banco también necesita que cada cambio de estado deje rastro de quién lo hizo y cuándo.
 
 ## 2. Usuarios
 
@@ -77,16 +77,37 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 
 ### H4 · Consultar una cuenta bloqueada
 
-#### Escenario 1 · RN-005 · Camino alterno: consultar una cuenta bloqueada
+#### Escenario 1 · RN-005 · Camino principal: consultar una cuenta bloqueada
 
 - **Dado** que la cuenta del cliente está BLOQUEADA, tiene USD 200 y tres movimientos
 - **Cuando** su titular la consulta
 - **Entonces** ve el estado BLOQUEADA, el saldo de USD 200 y los tres movimientos
 - **Y** no puede iniciar ninguna operación
 
+#### Escenario 2 · RN-005 · Camino alterno: consultar una cuenta cerrada
+
+- **Dado** que la cuenta del cliente está CERRADA, tiene USD 0 y tres movimientos
+- **Cuando** su titular la consulta
+- **Entonces** ve el estado CERRADA, el saldo en USD 0 y los tres movimientos
+- **Y** no puede iniciar ninguna operación
+
 ### H5 · Consultar el historial de cambios de estado
 
-<!-- Por escribir: camino principal (RN-045) · borrar una entrada del historial (RN-045) -->
+#### Escenario 1 · RN-045 · Camino principal: consultar quién reactivó una cuenta
+
+- **Dado** que Juan, administrador financiero, reactivó la cuenta A del cliente Pedro, que estaba BLOQUEADA, el 10 de diciembre de 2026
+- **Cuando** un administrador de plataforma consulta el historial de la cuenta A
+- **Entonces** ve que el estado cambió de BLOQUEADA a ACTIVA
+- **Y** ve que el cambio lo hizo Juan
+- **Y** ve que ocurrió el 10 de diciembre de 2026
+
+#### Escenario 2 · RN-045 · Falla: editar la fecha de una entrada del historial
+
+- **Dado** que la cuenta A, que estaba BLOQUEADA, fue reactivada por Juan, administrador financiero, el 10 de diciembre de 2026
+- **Cuando** Santiago, administrador de plataforma, intenta editar la fecha del cambio de estado
+- **Entonces** la operación queda rechazada
+- **Y** la fecha del cambio sigue siendo el 10 de diciembre de 2026
+- **Y** el responsable sigue siendo Juan
 
 ### Por ubicar
 
@@ -128,7 +149,13 @@ Lo que no se sabe se pregunta; no se inventa.
 Indica quién lo decide: el banco, el Engineering Lead, otra célula.
 -->
 
-- [¿Pregunta?] Lo decide [quién].
+- ¿Se crea un caso de uso nuevo para bloquear, reactivar y cerrar una cuenta, o se amplía uno existente? Lo decide el Engineering Lead.
+- ¿Existe el estado INACTIVA para las cuentas, o RF-086 («bloquear, activar o inactivar clientes y cuentas») se refiere solo a los clientes? Lo decide el banco.
+- ¿Quién autoriza un cambio de estado de una cuenta? RF-086 dice «con autorización», pero no dice quién. Lo decide el banco.
+- ¿Bloquear o cerrar una cuenta exige registrar un motivo? Lo decide el banco.
+- ¿Se puede bloquear una cuenta que tiene operaciones pendientes, y qué pasa con ellas? RN-006 las menciona solo para cerrar. Lo decide el banco.
+- ¿Una cuenta BLOQUEADA se puede cerrar directamente, o primero hay que reactivarla? Lo decide el banco.
+- ¿Cuándo confirma el banco la regla RN-006 (cerrar solo con saldo cero y sin operaciones pendientes), que hoy es una propuesta? Lo decide el banco.
 
 ## 8. Historial
 
@@ -145,8 +172,7 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | 2026-12-10 | Se quita RN-014 por no aplicar a este PRD | Santiago Orozco |
 | 2026-12-10 | Encabezado, administrador de plataforma en usuarios e historia H5 | Santiago Orozco |
 | 2026-12-10 | Criterios de aceptación agrupados por historia y ajuste del para de H5 | Santiago Orozco |
-| 2026-12-10 | Orden y formato de los criterios de aceptación | Santiago Orozco |
-| 2026-12-10 | Criterios de aceptación agrupados por historia y ajuste del para de H5 | Santiago Orozco |
 | 2026-12-11 | Reglas de negocio | Javier Arrieta |
 | 2026-12-11 | Cambio de RN-014 por RN-049| Javier Arrieta |
-
+| 2026-12-11 | Preguntas abiertas | Santiago Orozco |
+| 2026-12-11 | Escenarios de las historias H4 y H5 | Santiago Orozco |
