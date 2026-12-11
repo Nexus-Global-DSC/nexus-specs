@@ -18,7 +18,7 @@ Nunca dice pantallas, tablas, clases ni tecnologías.
 | Estado | Borrador |
 | Caso de uso | Pendiente: crear los CU de bloquear, reactivar y cerrar una cuenta |
 | Requerimientos | RF-009, RF-012 |
-| Reglas de negocio | RN-005, RN-006 (propuesta, pendiente de aprobación del banco), RN-014, RN-045, RN-049 |
+| Reglas de negocio | RN-005, RN-006 (propuesta, pendiente de aprobación del banco), RN-045, RN-049 |
 | Criterios del cliente | CA-020 |
 
 <!--
