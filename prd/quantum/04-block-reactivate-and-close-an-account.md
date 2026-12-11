@@ -108,8 +108,8 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 
 | Regla | Qué exige |
 |---|---|
-| RN-000 | [Lo que la regla exige, en una frase.] |
-| RN-000 | [Lo que la regla exige, en una frase.] |
+| RN-005 | [Solo una cuenta activa opera; una cuenta bloqueada solo se consulta y una cuenta cerrada no vuelve a abrirse.] |
+| RN-049 | [Lo importante queda registrado: quién, qué, cuándo, desde dónde y con qué resultado, también los intentos rechazados.] |
 
 ## 6. Fuera de alcance
 
@@ -145,3 +145,8 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | 2026-12-10 | Se quita RN-014 por no aplicar a este PRD | Santiago Orozco |
 | 2026-12-10 | Encabezado, administrador de plataforma en usuarios e historia H5 | Santiago Orozco |
 | 2026-12-10 | Criterios de aceptación agrupados por historia y ajuste del para de H5 | Santiago Orozco |
+| 2026-12-10 | Orden y formato de los criterios de aceptación | Santiago Orozco |
+| 2026-12-10 | Criterios de aceptación agrupados por historia y ajuste del para de H5 | Santiago Orozco |
+| 2026-12-11 | Reglas de negocio | Javier Arrieta |
+| 2026-12-11 | Cambio de RN-014 por RN-049| Javier Arrieta |
+
