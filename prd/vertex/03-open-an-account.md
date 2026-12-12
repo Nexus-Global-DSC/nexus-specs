@@ -9,7 +9,7 @@ Abrir una cuenta es una de las primeras funcionalidades a entregar, originada co
 | Estado | Borrador |
 | Caso de uso | CU-004 Abrir una cuenta |
 | Requerimientos | RF-007, RF-087 |
-| Reglas de negocio | RN-004, RN-005, RN-006, RN-007, RN-008, RN-009 |
+| Reglas de negocio | RN-004, RN-005, RN-006, RN-007, RN-008 |
 | Criterios del cliente | CA-001, CA-020 |
 
 ## 1. Problema
@@ -59,15 +59,13 @@ El banco Nexus Global DSC necesita crear cuentas asociadas a sus clientes en la 
 
 ## 5. Reglas de negocio
 
-<!--
-Lo que no se puede romper. Usa los códigos RN del documento de requerimientos.
-Cada regla debería tener al menos un escenario de falla en la sección 4.
--->
-
 | Regla | Qué exige |
 |---|---|
-| RN-000 | [Lo que la regla exige, en una frase.] |
-| RN-000 | [Lo que la regla exige, en una frase.] |
+| RN-004 | Una cuenta tiene un único titular y una sola moneda, que no cambia. |
+| RN-005 | Sólo una cuenta activa opera. Una bloqueada se puede consultar; una cerrada no vuelve a abrirse.|
+| RN-006 | Una cuenta se cierra solo con saldo cero y sin operaciones pendientes |
+| RN-007 | El número de cuenta es único y nunca se reutiliza. |
+| RN-008 | Una cuenta nace con saldo cero; su saldo solo cambia por movimientos. |
 
 ## 6. Fuera de alcance
 
@@ -98,3 +96,4 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 |---|---|---|
 | 2026-12-11 | Primera versión, agregando problema, usuarios e historias | Francisco Pérez |
 | 2026-12-11 | Agregando criterios de aceptación, escenarios fallidos | Erika Bernal |
+| 2026-12-11 | Agregando reglas de negocio | Erika Bernal |
