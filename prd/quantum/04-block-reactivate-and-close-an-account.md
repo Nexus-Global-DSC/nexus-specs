@@ -4,9 +4,9 @@
 |---|---|
 | Equipo · squad · célula | Quantum · Spin · Pulse |
 | Autores | Santiago Orozco, Javier Stiven Arrieta Alvear, Santiago Aguilera Ardila |
-| Estado | Borrador |
+| Estado | En revisión |
 | Caso de uso | Pendiente: crear los CU de bloquear, reactivar y cerrar una cuenta |
-| Requerimientos | RF-009, RF-012, RF-085, RF-086, RF-092 |
+| Requerimientos | RF-009, RF-012, RF-083, RF-084, RF-085, RF-086 · fuera de alcance: RF-092 (entrega E3) |
 | Reglas de negocio | RN-005, RN-006 (propuesta, pendiente de aprobación del banco), RN-045, RN-049 |
 | Criterios del cliente | CA-020 |
 
@@ -29,17 +29,6 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 - **H5.** Como administrador de plataforma, quiero ver el historial de cambios de estado, para saber quién cambió el estado de una cuenta y cuándo.
 
 ## 4. Criterios de aceptación
-
-<!--
-Dado: el estado inicial, con datos concretos (cuentas, montos, estados).
-Cuando: una sola acción. Es el comando del tablero.
-Entonces: el resultado que cualquiera puede comprobar. Son los eventos del tablero.
-Y: agrega condiciones al Dado o resultados al Entonces. Las políticas del tablero suelen ir aquí.
-
-Escribe el camino principal y al menos dos escenarios de falla.
-Por cada regla de negocio, pregúntate: ¿qué pasa si no se cumple? Ahí hay un escenario.
-Si dos personas lo leen y esperan lo mismo, está bien escrito.
--->
 
 ### H1 · Bloquear una cuenta
 
@@ -73,8 +62,7 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 
 ### H3 · Cerrar una cuenta
 
-<!-- Por escribir: camino principal (cerrar con saldo cero) · falla por saldo mayor que cero (CA-020, RN-006) · falla por operaciones pendientes (RN-006) · un cambio de estado rechazado queda registrado con su motivo (RN-049) -->
-### Escenario 1 · Camino principal: cerrar una cuenta con saldo cero
+#### Escenario 1 · RN-006 · Camino principal: cerrar una cuenta con saldo cero
 
 - **Dado** que la cuenta del cliente está ACTIVA, con saldo cero y sin operaciones pendientes
 - **Cuando** el administrador financiero la cierra
@@ -82,21 +70,21 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 - **Y** el cambio queda registrado con responsable y fecha
 - **Y** el historial de movimientos se conserva completo
 
-### Escenario 2 · RN-006, CA-020 · Falla: cerrar con saldo mayor que cero 
+#### Escenario 2 · RN-006, CA-020 · Falla: cerrar con saldo mayor que cero
 
 - **Dado** que la cuenta del cliente está ACTIVA y tiene USD 10
 - **Cuando** el administrador financiero intenta cerrarla
 - **Entonces** el cierre queda rechazado y la cuenta sigue ACTIVA
 - **Y** el saldo sigue en USD 10
 
-### Escenario 3 · RN-006 · Falla: cerrar con operaciones pendientes 
+#### Escenario 3 · RN-006 · Falla: cerrar con operaciones pendientes
 
 - **Dado** que la cuenta del cliente tiene saldo cero y una operación PENDIENTE
 - **Cuando** el administrador financiero intenta cerrarla
 - **Entonces** el cierre queda rechazado y la cuenta conserva su estado
 - **Y** el motivo indica que hay una operación pendiente
 
-### Escenario 4 · RN-049 · Falla: un cambio de estado rechazado queda registrado 
+#### Escenario 4 · RN-049 · Falla: un cambio de estado rechazado queda registrado
 
 - **Dado** que la cuenta del cliente está ACTIVA y tiene USD 10
 - **Cuando** el administrador financiero intenta cerrarla y el cierre es rechazado
@@ -139,21 +127,14 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 
 ## 5. Reglas de negocio
 
-<!--
-Lo que no se puede romper. Usa los códigos RN del documento de requerimientos.
-Cada regla debería tener al menos un escenario de falla en la sección 4.
--->
-
 | Regla | Qué exige |
 |---|---|
-| RN-005 | [Solo una cuenta activa opera; una cuenta bloqueada solo se consulta y una cuenta cerrada no vuelve a abrirse.] |
-| RN-006 | [Una cuenta se cierra solo con saldo cero y sin operaciones pendientes. Está propuesta y pendiente de aprobación del banco.] |
-| RN-045 | [Cada cambio de estado guarda responsable y fecha; el historial no se borra.] |
-| RN-049 | [Lo importante queda registrado: quién, qué, cuándo, desde dónde y con qué resultado, también los intentos rechazados.] |
+| RN-005 | Solo una cuenta activa opera; una cuenta bloqueada solo se consulta y una cuenta cerrada no vuelve a abrirse. |
+| RN-006 | Una cuenta se cierra solo con saldo cero y sin operaciones pendientes. Está propuesta y pendiente de aprobación del banco. |
+| RN-045 | Cada cambio de estado guarda responsable y fecha; el historial no se borra. |
+| RN-049 | Lo importante queda registrado: quién, qué, cuándo, desde dónde y con qué resultado, también los intentos rechazados. |
 
-- ## 6. Fuera de alcance
-
-<!-- Funcionalidades relacionadas con la gestión de cuentas, pero que no se desarrollan en este PRD. Se indica dónde se atienden para evitar duplicar responsabilidades. -->
+## 6. Fuera de alcance
 
 - **Apertura y creación de cuentas.** Registrar nuevas cuentas para los clientes. Corresponde al requerimiento RF-007 y al caso de uso CU-004, dentro del proceso de gestión de cuentas. Se desarrolla en otro PRD.
 
@@ -163,6 +144,10 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 
 - **Transferencias.** Mover dinero entre dos cuentas activas, incluso cuando manejan monedas diferentes. Corresponde al RF-015 y al módulo de operaciones. Se desarrolla en otro PRD.
 
+- **Consulta general de saldo y movimientos.** Ver el saldo y el historial de movimientos de una cuenta. Corresponde al RF-008, RF-010 y RF-011 y al caso de uso CU-005. Este PRD solo cubre que una cuenta BLOQUEADA o CERRADA se puede seguir consultando (RF-012, RN-005). Se desarrolla en el PRD 07 · Consultar saldo y movimientos.
+
+- **Búsqueda general en la auditoría.** Buscar cualquier evento en el registro de auditoría. Corresponde al RF-083 y al caso de uso CU-015. Este PRD solo cubre el historial de los cambios de estado de una cuenta (RN-045). Hoy no tiene un PRD asignado.
+
 - **Gestión del estado del cliente.** Activar, inactivar o bloquear clientes. Corresponde al RF-006 y al proceso de administración de clientes, no al estado individual de sus cuentas. Se desarrolla en otro PRD.
 
 - **Notificaciones al cliente.** Enviar avisos relacionados con los cambios de estado de las cuentas. Corresponde al RF-092 y está contemplado para la entrega E3. Se desarrolla en otra entrega.
@@ -171,14 +156,7 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 
 - **Conciliación financiera.** Comparar las operaciones registradas con la información recibida de los proveedores de pago. Corresponde al módulo de conciliación. Se desarrolla en otro PRD.
 
-
 ## 7. Preguntas abiertas
-
-<!--
-Lo que nadie ha decidido. Son las dudas del tablero.
-Lo que no se sabe se pregunta; no se inventa.
-Indica quién lo decide: el banco, el Engineering Lead, otra célula.
--->
 
 - ¿Se crea un caso de uso nuevo para bloquear, reactivar y cerrar una cuenta, o se amplía uno existente? Lo decide el Engineering Lead.
 - ¿Existe el estado INACTIVA para las cuentas, o RF-086 («bloquear, activar o inactivar clientes y cuentas») se refiere solo a los clientes? Lo decide el banco.
@@ -190,10 +168,6 @@ Indica quién lo decide: el banco, el Engineering Lead, otra célula.
 
 ## 8. Historial
 
-<!--
-Agrega una fila por cada cambio importante. La más reciente al final.
--->
-
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-07 | Encabezado del PRD | Santiago Orozco |
@@ -204,12 +178,14 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | 2026-12-10 | Encabezado, administrador de plataforma en usuarios e historia H5 | Santiago Orozco |
 | 2026-12-10 | Criterios de aceptación agrupados por historia y ajuste del para de H5 | Santiago Orozco |
 | 2026-12-11 | Reglas de negocio | Javier Arrieta |
-| 2026-12-11 | Cambio de RN-014 por RN-049| Javier Arrieta |
+| 2026-12-11 | Cambio de RN-014 por RN-049 | Javier Arrieta |
 | 2026-12-11 | Preguntas abiertas | Santiago Orozco |
 | 2026-12-11 | Escenarios de las historias H4 y H5 | Santiago Orozco |
 | 2026-12-11 | Escenarios de la historia H3 | Santiago Aguilera |
 | 2026-12-11 | Eliminación de escenario (No se relaciona con ninguna historia) | Santiago Aguilera |
-| 2026-12-11 | Correción en las reglas RN-005 y RN-049 | Javier Arrieta |
-| 2026-12-11 | Adición RN-006 y RN-45 a reglas de negocio| Javier Arrieta |
+| 2026-12-11 | Corrección en las reglas RN-005 y RN-049 | Javier Arrieta |
+| 2026-12-11 | Adición RN-006 y RN-045 a reglas de negocio | Javier Arrieta |
 | 2026-12-11 | Fuera de alcance | Javier Arrieta |
-
+| 2026-12-11 | Formato de H3, secciones 5 y 6, y se quitan los comentarios de la plantilla | Santiago Orozco |
+| 2026-12-11 | Encabezado: RF-083 y RF-084, RF-092 como fuera de alcance y estado En revisión | Santiago Orozco |
+| 2026-12-11 | Fuera de alcance: consulta general de saldo y búsqueda general en la auditoría | Santiago Orozco |
