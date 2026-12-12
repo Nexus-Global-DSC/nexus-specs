@@ -11,10 +11,6 @@
 | Reglas de negocio | RN-002, RN-003, RN-005, RN-009, RN-010, RN-011, RN-012, RN-014, RN-016, RN-024, RN-028, RN-046, RN-048, RN-049, RN-055 |
 | Criterios del cliente | CA-002 |
 
-<!--
-Estado: Borrador → En revisión (cuando la célula espejo empieza a revisar) → Aprobado (cuando lo aprueba el Engineering Lead).
-Si un campo no aplica, escribe «No aplica». No lo borres.
--->
 
 ## 1. Problema
 
@@ -23,39 +19,16 @@ La plataforma necesita registrar depósitos en cuentas habilitadas de forma conf
 
 ## 2. Usuarios
 
-<!--
-Quién usa la funcionalidad. Son los actores del tablero del Event Storming.
-Siempre una persona del negocio. Nunca «el sistema».
--->
-
 - **Cliente** Solicita o realiza un depósito hacia una cuenta para incrementar su saldo disponible.
 - **Administrador Financiero** Registra o valida un depósito para atender una solicitud del cliente o gestionar el ingreso de fondos.
 
 ## 3. Historias de usuario
 
-<!--
-Como [quién], quiero [qué quiere lograr], para [por qué le importa].
-- Como: una persona del negocio. Nunca «el sistema».
-- Quiero: lo que quiere lograr. No un botón ni una pantalla.
-- Para: por qué importa. Si no puedes escribirlo, quizá la historia sobra.
-Así no: «Como sistema, quiero una tabla de transferencias».
--->
 
 - **H1.** Como cliente, quiero depositar fondos en una cuenta habilitada, para aumentar el saldo disponible de forma clara y trazable.
 - **H2.** Como Administrador financiero, quiero registrar un depósito en una cuenta válida, para dejar asentado el ingreso con su referencia correspondiente.
 
 ## 4. Criterios de aceptación
-
-<!--
-Dado: el estado inicial, con datos concretos (cuentas, montos, estados).
-Cuando: una sola acción. Es el comando del tablero.
-Entonces: el resultado que cualquiera puede comprobar. Son los eventos del tablero.
-Y: agrega condiciones al Dado o resultados al Entonces. Las políticas del tablero suelen ir aquí.
-
-Escribe el camino principal y al menos dos escenarios de falla.
-Por cada regla de negocio, pregúntate: ¿qué pasa si no se cumple? Ahí hay un escenario.
-Si dos personas lo leen y esperan lo mismo, está bien escrito.
--->
 
 ### Escenario 1 · Camino principal: depósito exitoso
 
@@ -124,10 +97,6 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 
 ## 5. Reglas de negocio
 
-<!--
-Lo que no se puede romper. Usa los códigos RN del documento de requerimientos.
-Cada regla debería tener al menos un escenario de falla en la sección 4.
--->
 
 | Regla | Qué exige |
 |---|---|
@@ -149,10 +118,6 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 
 ## 6. Fuera de alcance
 
-<!--
-Lo que este PRD no cubre, y por qué o dónde va.
-Decir que no también es diseñar: evita que alguien lo construya por su cuenta.
--->
 
 - Retiros y transferencias entre cuentas. Dónde va: otros PRD de la lista de funcionalidades.
 - Conversión de monedas en un depósito. Dónde va: PRD de transferencias entre monedas (RN-028).
@@ -164,11 +129,6 @@ Decir que no también es diseñar: evita que alguien lo construya por su cuenta.
 
 ## 7. Preguntas abiertas
 
-<!--
-Lo que nadie ha decidido. Son las dudas del tablero.
-Lo que no se sabe se pregunta; no se inventa.
-Indica quién lo decide: el banco, el Engineering Lead, otra célula.
--->
 
 - ¿Cuál es el límite máximo por depósito en USD, COP, MXN y PEN? Lo decide el banco (DP-003, antes del 19 dic 2026).
 - ¿Qué prefijo y formato tiene la referencia de un depósito? El análisis solo muestra `TRF-20270327-000123`; los escenarios asumen `DEP-`. Lo decide el Engineering Lead.
@@ -177,10 +137,6 @@ Indica quién lo decide: el banco, el Engineering Lead, otra célula.
 - Si un depósito incumple varias reglas a la vez, ¿en qué orden se informan? Propuesta: permiso, estado del cliente, estado de la cuenta, moneda, valor mayor que cero, decimales, límite (RN-055). Lo decide el banco.
 
 ## 8. Historial
-
-<!--
-Agrega una fila por cada cambio importante. La más reciente al final.
--->
 
 | Fecha | Cambio | Autor |
 |---|---|---|
