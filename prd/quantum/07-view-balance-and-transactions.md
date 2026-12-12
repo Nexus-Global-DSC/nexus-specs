@@ -103,6 +103,6 @@ La funcionalidad "Consultar cuentas, saldos y movimientos" no contempla lo sigui
 
 | Fecha | Cambio | Autor |
 |---|---|---|
-| 2026-12-10 | Primera versión: problema, usuarios e historias de usuario (Turno 1). | Quantum · Core Wilmer Hinestroza palacios|
+| 2026-12-10 | Primera versión: problema, usuarios e historias de usuario (Turno 1). | Wilmer Hinestroza palacios |
 | 2026-12-11 | Se añadieron: Reglas de negocio, Fuera de alcance, y Preguntas abiertas (Turno 3). | Quantum · Core Jose Ignacio Ocampo Medina|
 | 2026-12-12 | Se añadieron los criterios de aceptación y los escenarios de falla (Turno 2). | David Alejandro Diaz Cruz |
