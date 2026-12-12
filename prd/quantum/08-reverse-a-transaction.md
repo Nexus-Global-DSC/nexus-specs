@@ -1,5 +1,15 @@
 # PRD 08 · Reversar una operación (RF-020 · RF-021)
 
+| Campo | Valor |
+| --- | --- |
+| Equipo · squad · célula | Quantum · Orbit |
+| Autores | Edison Alberto Noreña |
+| Estado | Borrador |
+| Caso de uso | CU-08 Reversar una operación |
+| Requerimientos | RF-020, RF-021 |
+| Reglas de negocio | RN01–RN14 |
+| Criterios del cliente | CA-01, CA-02 |
+
 ## Problema
 
 Los usuarios y comerciales necesitan poder anular o reversar transacciones fallidas, duplicadas o erróneas  de forma segura y consistente,
