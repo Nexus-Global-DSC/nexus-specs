@@ -44,26 +44,48 @@ Por cada regla de negocio, pregúntate: ¿qué pasa si no se cumple? Ahí hay un
 Si dos personas lo leen y esperan lo mismo, está bien escrito.
 -->
 
-### Escenario 1 · [Camino principal]
+### Escenario 1 · Camino principal: consultar saldo y movimientos
 
-- **Dado** que [estado inicial con datos concretos]
-- **Y** [otra condición, si hace falta]
-- **Cuando** [actor] [una sola acción]
-- **Entonces** [resultado que se puede comprobar]
-- **Y** [otro resultado, si hace falta]
+- **Dado** que el cliente tiene la sesión iniciada
+- **Y** tiene una cuenta de ahorros activa con saldo de $1.500.000 COP y 3 movimientos registrados
+- **Cuando** el cliente abre el detalle de su cuenta
+- **Entonces** ve el saldo disponible de $1.500.000 COP con la fecha y hora de su última actualización
+- **Y** ve sus 3 movimientos ordenados del más reciente al más antiguo, cada uno con fecha, descripción, monto y tipo (débito o crédito)
 
-### Escenario 2 · [Falla: qué regla no se cumple]
+### Escenario 2 · Filtrar movimientos por rango de fechas
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [la operación queda rechazada, o lo que corresponda]
-- **Y** [lo que no debe cambiar]
+- **Dado** que el cliente está viendo una cuenta con 10 movimientos, de los cuales 4 son del mes actual
+- **Cuando** el cliente filtra los movimientos por el rango del primero al último día del mes actual
+- **Entonces** la lista muestra solo los 4 movimientos de ese rango
+- **Y** el saldo mostrado no cambia
 
-### Escenario 3 · [Falla: qué regla no se cumple]
+### Escenario 3 · Falla: cuenta sin movimientos
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [resultado]
+- **Dado** que el cliente tiene una cuenta recién abierta con saldo de $0 COP y ningún movimiento
+- **Cuando** el cliente abre el detalle de la cuenta
+- **Entonces** ve el saldo de $0 COP y el mensaje "Aún no tienes movimientos"
+- **Y** no se muestra ningún error
+
+### Escenario 4 · Falla: servicio de consulta no disponible
+
+- **Dado** que el cliente tiene la sesión iniciada y el servicio que entrega los saldos no responde
+- **Cuando** el cliente intenta consultar el saldo de su cuenta
+- **Entonces** ve el mensaje "No pudimos consultar tu saldo, intenta de nuevo" y un botón para reintentar
+- **Y** no se muestra un saldo anterior como si fuera el saldo actual
+
+### Escenario 5 · Falla: sesión expirada
+
+- **Dado** que la sesión del cliente venció por inactividad
+- **Cuando** el cliente intenta abrir el saldo o los movimientos de su cuenta
+- **Entonces** el sistema lo envía a iniciar sesión
+- **Y** no se muestra ningún dato de la cuenta hasta que se autentique
+
+### Escenario 6 · Falla: rango de fechas inválido
+
+- **Dado** que el cliente está viendo los movimientos de una cuenta
+- **Cuando** el cliente intenta filtrar con fecha inicial 15 de diciembre y fecha final 1 de diciembre
+- **Entonces** ve el mensaje "El rango de fechas no es válido"
+- **Y** la lista anterior se conserva sin cambios
 
 ## 5. Reglas de negocio
 
@@ -101,3 +123,4 @@ Indica quién lo decide: el banco, el Engineering Lead, otra célula.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | [2026-12-10] | Desarrollo de la Fase 01 | Jhon Romero |
+| [2026-12-10] | Criterios De Aceptación (Fase 02) | Mohammad Omais|
