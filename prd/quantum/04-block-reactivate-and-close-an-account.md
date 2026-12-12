@@ -140,7 +140,7 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 #### Escenario 2 · RN-045 · Falla: editar la fecha de una entrada del historial
 
 - **Dado** que la cuenta AH-000501, que estaba BLOQUEADA, fue reactivada por Juan, administrador financiero, el 10 de diciembre de 2026
-- **Cuando** Santiago, administrador de plataforma, intenta editar la fecha del cambio de estado
+- **Cuando** Laura, administradora de plataforma, intenta editar la fecha del cambio de estado
 - **Entonces** la operación queda rechazada
 - **Y** la fecha del cambio sigue siendo el 10 de diciembre de 2026
 - **Y** el responsable sigue siendo Juan
@@ -220,3 +220,4 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 | 2026-12-11 | Fuera de alcance: PRD exacto de cada ítem y bloqueo del usuario por intentos fallidos | Santiago Orozco |
 | 2026-12-11 | Escenario de falla de H1: bloquear una cuenta cerrada; corrección de una fila del historial | Santiago Orozco |
 | 2026-12-11 | Pregunta abierta sobre acciones que no cambian el estado | Santiago Orozco |
+| 2026-12-11 | Nombre neutro para el administrador de plataforma en H5 | Santiago Orozco |
