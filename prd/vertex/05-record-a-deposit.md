@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Equipo · squad · célula | Vertex · Axis · Vector |
-| Autores | Mariana Ospinal Burbano · Natalia Rodríguez Villamil · Eder Valero · Ángel David Díaz Pinilla |
+| Autores | Mariana Ospinal Burbano · Natalia Rodríguez Villamil |
 | Estado | Borrador |
 | Caso de uso | CU-006 Registrar un déposito |
 | Requerimientos | RF-013, RF-016, RF-018, RF-019, RF-020 |
