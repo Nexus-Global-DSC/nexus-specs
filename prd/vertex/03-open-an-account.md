@@ -79,8 +79,6 @@ Este PRD no cubre las siguientes opciones:
 Por otro lado, en esta etapa no están cubiertas las siguientes funcionalidades:
 - Manejar fondos reales, gestionar tarjetas, créditos ni inversiones; es una característica que requiere licencia bancaria y permisos de operación para cada país integrado. A incluir en futuras versiones al cubrir las dependencias indicadas.
 
-- [Lo que no entra. Dónde va: otro PRD, otra entrega o ninguna.]
-
 ## 7. Preguntas abiertas
 
 - ¿Qué tipos de cuenta serán soportados? Lo decide la dirección de Nexus Global DSC.
