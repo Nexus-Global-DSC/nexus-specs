@@ -1,8 +1,8 @@
-# PRD · Módulo: 08 · Reverse a transaction - (RF-020 · RF-021)
+# PRD · Reversar una operación
 
 | Campo | Valor |
 |---|---|
-| Equipo · squad · célula | Vertex · Prism · Axis |
+| Equipo · squad · célula | Vertex · Axis . Prism |
 | Autores | Eduardo Rivera Sumano, José Carlos López , Juan Camilo Franco Araujo  |
 | Estado | Borrador |
 | Caso de uso | CU-016 |
@@ -11,26 +11,23 @@
 | Criterios del cliente | CA-014 |
 
 ## 1. Problema
-<p align="justify">
+
 La ausencia de una funcionalidad para revertir transacciones confirmadas impide corregir oportunamente operaciones que presentan errores técnicos, inconsistencias en la autorización bancaria, falta de fondos o indicios de fraude. Esta limitación puede generar cargos indebidos, discrepancias financieras y dificultades en la conciliación de pagos, afectando la integridad, trazabilidad y confiabilidad de las operaciones. Por ello, se requiere implementar un mecanismo de reverso que permita gestionar estas situaciones de forma segura, controlada y auditable.
-</p>
+
 
 ## 2. Usuarios
-<p align="justify">
 
 - **Administrador financiero.** *Registra y administra el manejo de los clientes, las obligaciones y pagos referentes a las cuentas, supervisando todo el flujo de transacción como la reversa de movimientos.*
 
 - **Cliente.** *Persona o empresa con cuentas en NEXUS; opera desde su país y en su moneda.*
-</p>
+
 
 ## 3. Historias de usuario
-
-<p align="justify">
 
 - **H1.** Como Cliente, quiero solicitar la reversión de una operación realizada desde mi cuenta, cuando no haya sido autorizada por mí, contenga información incorrecta o haya sido enviada a un usuario equivocado, para recuperar el control de mis recursos y corregir operaciones no reconocidas o realizadas incorrectamente.
 
 - **H2.** Como Administrador Financiero, quiero ejecutar la reversión de una operación cuando presente inconsistencias, errores o fallas técnicas, así como atender solicitudes de reversión realizadas por los clientes que hayan sido justificadas y autorizadas, para garantizar la integridad de las operaciones y brindar una solución adecuada a las incidencias reportadas.
-</p>
+
 
 ## 4. Criterios de aceptación
 
@@ -121,5 +118,6 @@ Define el ciclo de vida exacto de los estados de la transacción utilizados en l
 
 | Fecha | Cambio | Autor |
 |---|---|---|
-| [2026-12-11] | Primera versión, escrita en la sesión F0·2 | Eduardo Rivera, José Carlos López, Juan Camilo Franco Araujo |
+| 2026-12-11 | Primera versión, escrita en la sesión F0·2 | Eduardo Rivera, José Carlos López, Juan Camilo Franco Araujo |
+| 2026-12-12 | Segunda versión, corrección ajustes de forma | Eduardo Rivera |
 
