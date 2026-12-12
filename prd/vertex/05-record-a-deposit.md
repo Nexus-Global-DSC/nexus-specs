@@ -5,7 +5,7 @@
 |---|---|
 | Equipo · squad · célula | Vertex · Axis · Vector |
 | Autores | Mariana Ospinal Burbano · Natalia Rodríguez Villamil |
-| Estado | Borrador |
+| Estado | En revisión |
 | Caso de uso | CU-006 Registrar un depósito |
 | Requerimientos | RF-013, RF-016, RF-018 |
 | Reglas de negocio | RN-002, RN-003, RN-005, RN-009, RN-010, RN-011, RN-012, RN-014, RN-016, RN-024, RN-028, RN-046, RN-048, RN-049, RN-055 |
