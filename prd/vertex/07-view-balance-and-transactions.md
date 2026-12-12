@@ -6,8 +6,8 @@
 | Equipo · squad · célula | [Vertex · Axis · Matrix] |
 | Autores | Jean Carlos  - Jhon Romero - Mohammad Omais   |
 | Estado | Borrador |
-| Caso de uso | [CU-000 Nombre del caso de uso] |
-| Requerimientos | [RF-000, RF-000] |
+| Caso de uso | CU-005 · Consultar cuentas, saldos y movimientos |
+| Requerimientos | RF-008, RF-010, RF-011 |
 | Reglas de negocio | [RN-000, RN-000] |
 | Criterios del cliente | [CA-000, CA-000] |
 
@@ -98,10 +98,6 @@ Indica quién lo decide: el banco, el Engineering Lead, otra célula.
 
 ## 8. Historial
 
-<!--
-Agrega una fila por cada cambio importante. La más reciente al final.
--->
-
 | Fecha | Cambio | Autor |
 |---|---|---|
-| [AAAA-MM-DD] | Primera versión, escrita en la sesión F0·2 | [Nombres] |
+| [2026-12-10] | Desarrollo de la Fase 01 | Jhon Romero |
