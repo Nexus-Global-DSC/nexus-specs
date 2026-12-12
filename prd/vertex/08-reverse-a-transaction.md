@@ -1,4 +1,4 @@
-# PRD · **Módulo: 08 · Reverse a transaction - (RF-020 · RF-021)**
+# PRD · Módulo: 08 · Reverse a transaction - (RF-020 · RF-021)
 
 | Campo | Valor |
 |---|---|
