@@ -16,26 +16,33 @@ Los usuarios y comerciales necesitan poder anular o reversar transacciones falli
 garantizando la consistencia del saldo y auditoria en Quantum Orbit.
 
 ## Usuarios
--Cliente final (usuario de cuenta)
--Operador de soporte técnico / Analista de  operaciones
--Sistema automatizado de conciliación
--Usuarios y actores involucrados
--Es importante diferenciar entre los usuarios que interactúan directamente con el sistema y los actores que participan en el proceso bancario.
--Usuario / actor  Responsabilidad
--Cliente (ordenante) Solicita la reversión de una transacción.
--Asesor de servicio al cliente, Recibe la solicitud, valida información y registra el caso.
--Analista de operaciones bancarias,Investiga la transacción y determina si procede la reversión.
--Analista de fraude,Investiga operaciones posiblemente fraudulentas.
--Supervisor o funcionario autorizado,Aprueba las reversiones que requieren autorización.
--Sistema bancario (Core Banking),Consulta las transacciones, valida saldos y registra los movimientos financieros.
--Sistema de pagos / entidad intermediaria,Gestiona las solicitudes que requieren interacción con otros participantes del sistema financiero.
--Auditor interno,Consulta la trazabilidad y verifica el cumplimiento de los controles.
--Clasificación de usuarios
--Usuario primario: cliente que solicita la reversión.
--Usuarios operativos: asesor, analista de operaciones y analista de fraude.
--Usuario autorizador: supervisor o funcionario con permisos especiales.
--Sistemas externos e internos: Core Banking, sistema de pagos y plataformas de gestión de reclamaciones.
--Usuario de control: auditor.
+
+- Cliente final (usuario de cuenta)
+- Operador de soporte técnico / Analista de operaciones
+- Sistema automatizado de conciliación
+
+### Usuarios y actores involucrados
+
+Es importante diferenciar entre los usuarios que interactúan directamente con el sistema y los actores que participan en el proceso bancario.
+
+| Usuario / actor | Responsabilidad |
+| --- | --- |
+| Cliente (ordenante) | Solicita la reversión de una transacción. |
+| Asesor de servicio al cliente | Recibe la solicitud, valida información y registra el caso. |
+| Analista de operaciones bancarias | Investiga la transacción y determina si procede la reversión. |
+| Analista de fraude | Investiga operaciones posiblemente fraudulentas. |
+| Supervisor o funcionario autorizado | Aprueba las reversiones que requieren autorización. |
+| Sistema bancario (Core Banking) | Consulta las transacciones, valida saldos y registra los movimientos financieros. |
+| Sistema de pagos / entidad intermediaria | Gestiona las solicitudes que requieren interacción con otros participantes del sistema financiero. |
+| Auditor interno | Consulta la trazabilidad y verifica el cumplimiento de los controles. |
+
+### Clasificación de usuarios
+
+- **Usuario primario:** cliente que solicita la reversión.
+- **Usuarios operativos:** asesor, analista de operaciones y analista de fraude.
+- **Usuario autorizador:** supervisor o funcionario con permisos especiales.
+- **Sistemas externos e internos:** Core Banking, sistema de pagos y plataformas de gestión de reclamaciones.
+- **Usuario de control:** auditor.
 
 
 ## Historias de usuario
