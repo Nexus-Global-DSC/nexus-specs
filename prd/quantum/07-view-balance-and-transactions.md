@@ -8,7 +8,7 @@
 | Caso de uso | CU-005 · Consultar cuentas, saldos y movimientos |
 | Requerimientos | RF-008, RF-010, RF-011 |
 | Reglas de negocio | RN-001, RN-002, RN-003, RN-004, RN-005, RN-006. |
-| Criterios de aceptación | Pendiente · Turno 2 |
+| Criterios del cliente | CA-001 · Pendiente · Turno 2 |
 
 ---
 
