@@ -1,12 +1,10 @@
 # PRD · Abrir una cuenta
 
-Abrir una cuenta es una de las primeras funcionalidades a entregar, originada como parte de los requerimientos funcionales.
-
 | Campo | Valor |
 |---|---|
 | Equipo · squad · célula | Vertex · Node · Route |
 | Autores | Francisco Pérez, Erika Bernal |
-| Estado | Borrador |
+| Estado | Abierto |
 | Caso de uso | CU-004 Abrir una cuenta |
 | Requerimientos | RF-007, RF-087 |
 | Reglas de negocio | RN-004, RN-005, RN-006, RN-007, RN-008 |
@@ -15,6 +13,8 @@ Abrir una cuenta es una de las primeras funcionalidades a entregar, originada co
 ## 1. Problema
 
 El banco Nexus Global DSC necesita crear cuentas asociadas a sus clientes en la moneda de su país origen para registrar transacciones o movimientos. Actualmente el admnistrador financiero debe consultar varias plataformas para saber qué pagó quién y cuándo. De no contar con esta funcionalidad, esencial para un banco, sencillamente es imposible obtener en tiempo real el saldo actual de una obligación, y resulta muy complejo habilitar funcionalidades como notificaciones y conciliación automatizada.
+
+Abrir una cuenta es una de las primeras funcionalidades a entregar, originada como parte de los requerimientos funcionales.
 
 ## 2. Usuarios
 
