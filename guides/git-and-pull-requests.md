@@ -46,7 +46,7 @@ Los mensajes de commit y los títulos de pull request van **en inglés**, aunque
 ```
 
 - **Tipo:** `docs` para documentos. Más adelante, en el código, también usaremos `feat`, `fix`, `test` y `refactor`.
-- **Área:** `prd` para un PRD, `guides` para las guías.
+- **Área:** `prd` para un PRD, `adr` para un ADR, `guides` para las guías.
 - **Qué hiciste:** en inglés, en imperativo, en minúsculas y sin punto final. Una sola línea.
 
 | Cuándo | Mensaje |
@@ -55,6 +55,9 @@ Los mensajes de commit y los títulos de pull request van **en inglés**, aunque
 | Turno 2 | `docs(prd): add acceptance criteria and failure scenarios` |
 | Turno 3 | `docs(prd): add business rules, scope and open questions` |
 | Ajuste tras la revisión | `docs(prd): fix scenario 2 after review` |
+| ADR, turno 1 | `docs(adr): add context and options` |
+| ADR, turno 2 | `docs(adr): add decision and title` |
+| ADR, turno 3 | `docs(adr): add consequences and open questions` |
 
 **Así no:** `cambios`, `update file`, `Agrega mis secciones.` No dicen qué cambió, o no siguen el formato.
 
