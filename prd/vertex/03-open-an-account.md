@@ -69,31 +69,28 @@ El banco Nexus Global DSC necesita crear cuentas asociadas a sus clientes en la 
 
 ## 6. Fuera de alcance
 
-<!--
-Lo que este PRD no cubre, y por qué o dónde va.
-Decir que no también es diseñar: evita que alguien lo construya por su cuenta.
--->
+Este PRD no cubre las siguientes opciones:
+- Bloquear, reactivar y cerrar una cuenta; cubierto en el PRD 04
+- Registrar un depósito; cubierto en el PRD 05
+- Registrar un retiro; cubierto en el PRD 06
+- Consultar saldo y movimientos; cubierto en el PRD 07
+- Reversar una operación; cubierto en el PRD 08
+
+Por otro lado, en esta etapa no están cubiertas las siguientes funcionalidades:
+- Manejar fondos reales, gestionar tarjetas, créditos ni inversiones; es una característica que requiere licencia bancaria y permisos de operación para cada país integrado. A incluir en futuras versiones al cubrir las dependencias indicadas.
 
 - [Lo que no entra. Dónde va: otro PRD, otra entrega o ninguna.]
 
 ## 7. Preguntas abiertas
 
-<!--
-Lo que nadie ha decidido. Son las dudas del tablero.
-Lo que no se sabe se pregunta; no se inventa.
-Indica quién lo decide: el banco, el Engineering Lead, otra célula.
--->
-
-- [¿Pregunta?] Lo decide [quién].
+- ¿Qué tipos de cuenta serán soportados? Lo decide la dirección de Nexus Global DSC.
+- ¿Monedas adicionales en futuras versiones? Lo decide el administrador financiero.
 
 ## 8. Historial
-
-<!--
-Agrega una fila por cada cambio importante. La más reciente al final.
--->
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-11 | Primera versión, agregando problema, usuarios e historias | Francisco Pérez |
 | 2026-12-11 | Agregando criterios de aceptación, escenarios fallidos | Erika Bernal |
 | 2026-12-11 | Agregando reglas de negocio | Erika Bernal |
+| 2026-12-11 | Agregando alcance y preguntas abiertas | Francisco Pérez |
