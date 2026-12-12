@@ -50,22 +50,20 @@ garantizando la consistencia del saldo y auditoria en Quantum Orbit.
 - Toda reversión genera un asiento compensatorio por el mismo monto y conserva el vínculo con la operación original (`TX-9001`).
 - Una operación ya reversada (`REVERSED`) no admite una segunda reversión.
 - Las reglas de negocio determinan las condiciones que deben cumplirse para que el banco autorice, rechace o gestione una reversión.
-- Código Regla de negocio
 - RN01 Toda solicitud debe estar asociada a una transacción bancaria previamente registrada.
 - RN02 La transacción debe identificarse mediante un código único o número de referencia.
-- RN03 Solo se podrán reversar transacciones cuyo estado permita esta operación, según el tipo de transacción y las reglas del sistema de pagos.
-- RN04  El solicitante debe estar autenticado y autorizado para realizar la solicitud.
+- RN03 Solo se podrán reversar transacciones cuyo estado permita esta operación (`SETTLED` dentro de la ventana operativa permitida), según el tipo de transacción y las reglas del sistema de pagos.
+- RN04 El solicitante debe estar autenticado y autorizado para realizar la solicitud.
 - RN05 El solicitante debe ser titular de la cuenta o estar debidamente autorizado.
 - RN06 La solicitud debe incluir un motivo de reversión.
-- RN07 El sistema debe verificar que la transacción no haya sido reversada anteriormente.
-- RN08 No se permitirá reversar un valor superior al valor original de la transacción, considerando las reversiones parciales ya efectuadas.
-- RN09 La reversión debe mantener la integridad contable: todo débito debe tener su correspondiente crédito.
+- RN07 El sistema debe verificar que la transacción no haya sido reversada anteriormente (`REVERSED`).
+- RN08 No se permitirá reversar un valor distinto al monto total original de la transacción.
+- RN09 La reversión debe mantener la integridad contable: todo débito debe tener su correspondiente crédito (asiento compensatorio vinculado a `TX-9001`).
 - RN10 Toda reversión debe generar un registro de auditoría que identifique quién la solicitó, quién la autorizó, cuándo se realizó y cuál fue su resultado.
 - RN11 Las transacciones que requieran autorización especial deben ser aprobadas por un funcionario con los permisos correspondientes.
 - RN12 El banco debe notificar al cliente el resultado de la solicitud.
 - RN13 Si la transacción no puede reversarse directamente, debe generarse un caso de investigación o reclamación.
 - RN14 Una transacción en proceso, pendiente o liquidada debe tratarse de acuerdo con las reglas particulares del mecanismo de pago utilizado.
-
 
 ## Fuera de alcance
 - Reversiones parciales o cambio de moneda en la operación original.
