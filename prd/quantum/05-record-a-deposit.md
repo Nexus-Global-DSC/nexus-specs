@@ -4,7 +4,7 @@
 |---|---|
 | Equipo · squad · célula | Quantum · Orbital · Photon |
 | Autores | Juan Esteban Romo, Ivan Eliecer Beltran, Cristian Camilo Borja |
-| Estado | Completado |
+| Estado | Borrador |
 | Caso de uso | CU-006 Registrar un depósito |
 | Requerimientos | RF-013, RF-016, RF-018 | RF-019, RF-020, RF-080, RF-085
 | Reglas de negocio |RN-002, RN-005, RN-008, RN-009, RN-010, RN-011, RN-012, RN-013, RN-014, RN-016, RN-028, RN-052 |
