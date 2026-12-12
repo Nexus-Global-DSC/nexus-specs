@@ -45,6 +45,7 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 ### Escenario 1 · Retiro confirmado por el cliente
 
 - **Dado** que el titular de AH-000123 está activo
+- **Y** la cuenta AH-000123 está activa y tiene un saldo de USD 200
 - **Cuando** el cliente retira USD 80 de AH-000123
 - **Entonces** AH-000123 queda con USD 120
 - **Y** el retiro queda confirmado con una referencia única que indica su tipo y su fecha
@@ -165,8 +166,19 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 
 | Regla | Qué exige |
 |---|---|
-| RN-000 | [Lo que la regla exige, en una frase.] |
-| RN-000 | [Lo que la regla exige, en una frase.] |
+| RN-002 | Solo un cliente activo opera. |
+| RN-003 | Un cliente inactivo o bloqueado no puede operar. |
+| RN-005 | Solo una cuenta activa se puede operar. |
+| RN-009 | El importe es estrictamente positivo y está en una moneda habilitada. |
+| RN-010 | Un valor no puede tener más decimales de los que admite su moneda. |
+| RN-011 | Cada tipo de operación tiene un límite por moneda que el negocio puede ajustar. |
+| RN-012 | Toda operación lleva una referencia única que indica su tipo y su fecha. |
+| RN-013 | Si una misma solicitud llega dos veces, se aplica una sola vez y se responde con el resultado original. |
+| RN-014 | Una operación rechazada no altera saldos y queda auditada con su código. |
+| RN-017 | No hay sobregiros: si el saldo no alcanza, la operación se rechaza. |
+| RN-024 | Las monedas iniciales son USD, COP, MXN y PEN, con 2 decimales. |
+| RN-028 | Depósitos y retiros van en la moneda de la cuenta. |
+| RN-047 | Un cliente solo ve sus propios datos, cuentas, operaciones y notificaciones. |
 
 ## 6. Fuera de alcance
 
@@ -196,4 +208,4 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-11 | Primera versión: problema, usuarios e historias de usuario | Brandon Orozco |
-| 2026-12-11 | Primera versión: criterios de aceptación | Laura Cardona |
+| 2026-12-11 | Primera versión: criterios de aceptación y reglas de negocio | Laura Cardona |
