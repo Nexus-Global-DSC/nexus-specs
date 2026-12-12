@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Equipo · squad · célula | Quantum · Orbit |
-| Autores | Edison Alberto Noreña |
+| Autores | Edison Alberto Noreña, Helga Duarte |
 | Estado | Borrador |
 | Caso de uso | CU-08 Reversar una operación |
 | Requerimientos | RF-020, RF-021 |
