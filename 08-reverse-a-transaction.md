@@ -68,8 +68,20 @@ La ausencia de una funcionalidad para revertir transacciones confirmadas impide 
 
 | Regla | Qué exige |
 |---|---|
-| RN-021 | ("Solo se reversa una operación confirmada, una sola vez y por un rol autorizado"): Respalda a los escenarios 1, 2 y 3, donde el cliente siempre solicita la reversión sobre una operación que ya está confirmada. Respalda al escenario 3, donde únicamente un rol autorizado (el Administrador financiero) puede ejecutar la reversión. **¿Que pasa si no se cumple?** - Operación no confirmada: Si la transacción está en estado "Pendiente" o "Rechazada", el sistema oculta o deshabilita el botón de "Solicitar reversión" para el cliente. - Doble reversión: Si una operación ya pasó a estado "Reversada", el sistema bloquea cualquier nuevo intento de solicitud o ejecución e informa que la transacción ya fue revertida anteriormente. - Rol no autorizado: Si un usuario sin el rol de Administrador financiero intenta acceder al panel de gestión o ejecutar una reversión, el sistema deniega el acceso y bloquea la acción.|
-| RN-022 | ("Una operación nace pendiente y termina confirmada o rechazada; una confirmada puede pasar a reversada"): Define el ciclo de vida exacto de los estados que usamos en estos Escenarios 4 y 5 (Pendiente seria Confirmada/Aprobada y Rechazada seria Reversada). **¿Que pasa si no se cumple?** - Salto de estados inválidos: Si se intenta cambiar una operación en estado "Pendiente" o "Rechazada" directamente a "Reversada" (sin haber sido confirmada previamente), el sistema bloquea la transición e informa que la operación aún no ha sido confirmada. - Alteración de estado final: Una vez que una operación confirmada pasa al estado "Reversada", el sistema bloquea cualquier intento de regresarla a estado "Pendiente" o "Confirmada", manteniendo la trazabilidad definitiva de la transacción.|
+| RN-021 | ("Solo se reversa una operación confirmada, una sola vez y por un rol autorizado"):
+Respalda los escenarios 1, 2 y 3 (1, 2A y 2B), donde el cliente solicita la reversión únicamente sobre una operación que ya está confirmada. Además, respalda los escenarios 4 y 5 (3 y 4), donde solo un rol autorizado (Administrador financiero) puede gestionar y ejecutar la reversión.
+
+¿Qué pasa si no se cumple?
+• Operación no confirmada: Si la transacción está en estado "Pendiente" o "Rechazada", el sistema oculta o deshabilita el botón de "Solicitar reversión" para el cliente.
+• Doble reversión: Si una operación ya pasó a estado "Reversada", el sistema bloquea cualquier nuevo intento de solicitud o ejecución e informa que la transacción ya fue revertida anteriormente.
+• Rol no autorizado: Si un usuario sin el rol de Administrador financiero intenta acceder al panel de gestión o ejecutar una reversión, el sistema deniega el acceso y bloquea la acción.|
+
+| RN-022 | ("Una operación nace pendiente y termina confirmada o rechazada; una confirmada puede pasar a reversada"):
+Define el ciclo de vida exacto de los estados de la transacción utilizados en los escenarios 4 y 5 (3 y 4): una operación nace Pendiente, pasa a Confirmada (o Rechazada), y únicamente desde Confirmada puede pasar a Reversada si el administrador aprueba la solicitud.
+
+¿Qué pasa si no se cumple?
+• Salto de estados inválidos: Si se intenta cambiar una operación en estado "Pendiente" o "Rechazada" directamente a "Reversada" (sin haber sido confirmada previamente), el sistema bloquea la transición e informa que la operación aún no ha sido confirmada.
+• Alteración de estado final: Una vez que una operación confirmada pasa al estado "Reversada", el sistema bloquea cualquier intento de regresarla a estado "Pendiente" o "Confirmada", manteniendo la trazabilidad definitiva de la transacción.|
 
 ## 6. Fuera de alcance
 
