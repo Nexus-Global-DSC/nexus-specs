@@ -4,7 +4,7 @@
 |---|---|
 | Equipo · squad · célula | Vertex · Node · Route |
 | Autores | Francisco Pérez, Erika Bernal |
-| Estado | Abierto |
+| Estado | Borrador |
 | Caso de uso | CU-004 Abrir una cuenta |
 | Requerimientos | RF-007, RF-087 |
 | Reglas de negocio | RN-004, RN-005, RN-006, RN-007, RN-008 |
