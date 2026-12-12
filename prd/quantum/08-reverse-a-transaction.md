@@ -9,6 +9,24 @@ garantizando la consistencia del saldo y auditoria en Quantum Orbit.
 -Cliente final (usuario de cuenta)
 -Operador de soporte técnico / Analista de  operaciones
 -Sistema automatizado de conciliación
+-Usuarios y actores involucrados
+-Es importante diferenciar entre los usuarios que interactúan directamente con el sistema y los actores que participan en el proceso bancario.
+-Usuario / actor  Responsabilidad
+-Cliente (ordenante) Solicita la reversión de una transacción.
+-Asesor de servicio al cliente, Recibe la solicitud, valida información y registra el caso.
+-Analista de operaciones bancarias,Investiga la transacción y determina si procede la reversión.
+-Analista de fraude,Investiga operaciones posiblemente fraudulentas.
+-Supervisor o funcionario autorizado,Aprueba las reversiones que requieren autorización.
+-Sistema bancario (Core Banking),Consulta las transacciones, valida saldos y registra los movimientos financieros.
+-Sistema de pagos / entidad intermediaria,Gestiona las solicitudes que requieren interacción con otros participantes del sistema financiero.
+-Auditor interno,Consulta la trazabilidad y verifica el cumplimiento de los controles.
+-Clasificación de usuarios
+-Usuario primario: cliente que solicita la reversión.
+-Usuarios operativos: asesor, analista de operaciones y analista de fraude.
+-Usuario autorizador: supervisor o funcionario con permisos especiales.
+-Sistemas externos e internos: Core Banking, sistema de pagos y plataformas de gestión de reclamaciones.
+-Usuario de control: auditor.
+
 
 ## Historias de usuario
 -HU-01: Solicitar reversión de operación desde canal digital
@@ -31,6 +49,23 @@ garantizando la consistencia del saldo y auditoria en Quantum Orbit.
 - Solo pueden reversarse operaciones en estado `SETTLED` dentro de la ventana operativa permitida.
 - Toda reversión genera un asiento compensatorio por el mismo monto y conserva el vínculo con la operación original (`TX-9001`).
 - Una operación ya reversada (`REVERSED`) no admite una segunda reversión.
+- Las reglas de negocio determinan las condiciones que deben cumplirse para que el banco autorice, rechace o gestione una reversión.
+- Código Regla de negocio
+- RN01 Toda solicitud debe estar asociada a una transacción bancaria previamente registrada.
+- RN02 La transacción debe identificarse mediante un código único o número de referencia.
+- RN03 Solo se podrán reversar transacciones cuyo estado permita esta operación, según el tipo de transacción y las reglas del sistema de pagos.
+- RN04  El solicitante debe estar autenticado y autorizado para realizar la solicitud.
+- RN05 El solicitante debe ser titular de la cuenta o estar debidamente autorizado.
+- RN06 La solicitud debe incluir un motivo de reversión.
+- RN07 El sistema debe verificar que la transacción no haya sido reversada anteriormente.
+- RN08 No se permitirá reversar un valor superior al valor original de la transacción, considerando las reversiones parciales ya efectuadas.
+- RN09 La reversión debe mantener la integridad contable: todo débito debe tener su correspondiente crédito.
+- RN10 Toda reversión debe generar un registro de auditoría que identifique quién la solicitó, quién la autorizó, cuándo se realizó y cuál fue su resultado.
+- RN11 Las transacciones que requieran autorización especial deben ser aprobadas por un funcionario con los permisos correspondientes.
+- RN12 El banco debe notificar al cliente el resultado de la solicitud.
+- RN13 Si la transacción no puede reversarse directamente, debe generarse un caso de investigación o reclamación.
+- RN14 Una transacción en proceso, pendiente o liquidada debe tratarse de acuerdo con las reglas particulares del mecanismo de pago utilizado.
+
 
 ## Fuera de alcance
 - Reversiones parciales o cambio de moneda en la operación original.
