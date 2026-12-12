@@ -96,8 +96,12 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 
 | Regla | Qué exige |
 |---|---|
-| RN-000 | [Lo que la regla exige, en una frase.] |
-| RN-000 | [Lo que la regla exige, en una frase.] |
+| RN-016 | El saldo es la suma de los movimientos confirmados. (Escenarios 1, 2 y 3) |
+| RN-046 | Cada rol accede solo a lo que necesita. (Escenario 7) |
+| RN-048 | El permiso se verifica siempre al ejecutar la acción. (Escenario 7) |
+| RN-049 | Los eventos importantes quedan registrados, también los intentos rechazados. (Escenario 7) |
+| RN-051 | La sesión vence después de un período de inactividad. (Escenario 5) |
+| RN-053 | Los mensajes de error explican qué ocurrió sin revelar información interna. Propuesta. (Escenarios 4 y 6) |
 
 ## 6. Fuera de alcance
 
@@ -105,9 +109,10 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 Lo que este PRD no cubre, y por qué o dónde va.
 Decir que no también es diseñar: evita que alguien lo construya por su cuenta.
 -->
-
-- [Lo que no entra. Dónde va: otro PRD, otra entrega o ninguna.]
-
+- Depósitos y retiros. Van en los PRD 05 y 06.
+- Bloquear, reactivar o cerrar cuentas. Va en el PRD 04.
+- Reversar operaciones. Va en el PRD 08.
+- Comparar movimientos contra reportes de proveedores de pago. Este PRD solo permite consultarlos.
 ## 7. Preguntas abiertas
 
 <!--
@@ -117,6 +122,10 @@ Indica quién lo decide: el banco, el Engineering Lead, otra célula.
 -->
 
 - [¿Pregunta?] Lo decide [quién].
+- ¿Cuántos movimientos se entregan por consulta? Lo decide el Engineering Lead.
+- ¿Las operaciones pendientes o rechazadas aparecen en el historial? Lo decide el banco.
+- ¿El titular puede consultar una cuenta bloqueada o cerrada con las mismas condiciones que una activa? Lo decide el banco.
+- ¿Qué criterios del cliente (CA) aplican a esta consulta? Lo decide el Engineering Lead.
 
 ## 8. Historial
 
@@ -124,3 +133,4 @@ Indica quién lo decide: el banco, el Engineering Lead, otra célula.
 |---|---|---|
 | [2026-12-10] | Desarrollo de la Fase 01 | Jhon Romero |
 | [2026-12-10] | Criterios De Aceptación (Fase 02) | Mohammad Omais|
+| 2026-12-12 | Reglas de negocio, fuera de alcance y preguntas abiertas (Fase 03)| Jean Carlos |
