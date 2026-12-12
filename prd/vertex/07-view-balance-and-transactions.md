@@ -87,6 +87,13 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 - **Entonces** ve el mensaje "El rango de fechas no es válido"
 - **Y** la lista anterior se conserva sin cambios
 
+- ### Escenario 7 · Falla: acceso a una cuenta sin permiso
+
+- **Dado** que un cliente tiene la sesión iniciada y solo es titular de la cuenta A
+- **Cuando** intenta consultar el saldo y los movimientos de la cuenta B, que pertenece a otro cliente
+- **Entonces** el sistema rechaza la consulta y no muestra ningún dato de la cuenta B
+- **Y** el intento rechazado queda registrado con el usuario, la cuenta consultada y la fecha y hora
+
 ## 5. Reglas de negocio
 
 <!--
