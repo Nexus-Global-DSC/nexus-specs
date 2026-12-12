@@ -42,26 +42,119 @@ Por cada regla de negocio, pregúntate: ¿qué pasa si no se cumple? Ahí hay un
 Si dos personas lo leen y esperan lo mismo, está bien escrito.
 -->
 
-### Escenario 1 · [Camino principal]
+### Escenario 1 · Retiro confirmado por el cliente
 
-- **Dado** que [estado inicial con datos concretos]
-- **Y** [otra condición, si hace falta]
-- **Cuando** [actor] [una sola acción]
-- **Entonces** [resultado que se puede comprobar]
-- **Y** [otro resultado, si hace falta]
+- **Dado** que el titular de AH-000123 está activo
+- **Cuando** el cliente retira USD 80 de AH-000123
+- **Entonces** AH-000123 queda con USD 120
+- **Y** el retiro queda confirmado con una referencia única que indica su tipo y su fecha
 
-### Escenario 2 · [Falla: qué regla no se cumple]
+### Escenario 2 · Retiro registrado por el administrador financiero
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [la operación queda rechazada, o lo que corresponda]
-- **Y** [lo que no debe cambiar]
+- **Dado** que el titular de AH-000123 está activo
+- **Y** la cuenta AH-000123 está activa y tiene un saldo de USD 600
+- **Y** el titular solicitó retirar USD 100
+- **Cuando** el administrador financiero registra un retiro de USD 100 en AH-000123
+- **Entonces** AH-000123 queda con USD 500
+- **Y** el retiro queda confirmado con una referencia única que indica su tipo y su fecha
 
-### Escenario 3 · [Falla: qué regla no se cumple]
+### Escenario 3 · Cuenta bloqueada
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [resultado]
+- **Dado** que el titular de AH-000123 está activo
+- **Y** la cuenta AH-000123 está bloqueada y tiene un saldo de USD 150
+- **Cuando** el cliente intenta retirar USD 50 de AH-000123
+- **Entonces** el retiro queda rechazado
+- **Y** AH-000123 sigue con USD 150
+- **Y** el rechazo queda registrado con su motivo
+
+### Escenario 4 · Cuenta cerrada
+
+- **Dado** que el titular de AH-000123 está activo
+- **Y** la cuenta AH-000123 está cerrada y tiene un saldo de USD 0
+- **Cuando** el administrador financiero intenta registrar un retiro de USD 50 en AH-000123
+- **Entonces** el retiro queda rechazado
+- **Y** AH-000123 sigue con USD 0
+- **Y** el rechazo queda registrado con su motivo
+
+### Escenario 5 · Saldo insuficiente
+
+- **Dado** que el titular de AH-000123 está activo
+- **Y** la cuenta AH-000123 está activa y tiene un saldo de USD 50
+- **Cuando** el cliente intenta retirar USD 100 de AH-000123
+- **Entonces** el retiro queda rechazado
+- **Y** AH-000123 sigue con USD 50
+- **Y** el rechazo queda registrado con su motivo
+
+### Escenario 6 · Valor en cero
+
+- **Dado** que el titular de AH-000123 está activo
+- **Y** la cuenta AH-000123 está activa y tiene un saldo de USD 900
+- **Cuando** el administrador financiero intenta registrar un retiro de USD 0 en AH-000123
+- **Entonces** el retiro queda rechazado
+- **Y** AH-000123 sigue con USD 900
+- **Y** el rechazo queda registrado con su motivo
+
+### Escenario 7 · Valor negativo
+
+- **Dado** que el titular de AH-000123 está activo
+- **Y** la cuenta AH-000123 está activa y tiene un saldo de USD 800
+- **Cuando** el cliente intenta retirar USD -50 de AH-000123
+- **Entonces** el retiro queda rechazado
+- **Y** AH-000123 sigue con USD 800
+- **Y** el rechazo queda registrado con su motivo
+
+### Escenario 8 · Decimales no admitidos
+
+- **Dado** que el titular de AH-000123 está activo
+- **Y** la cuenta AH-000123 está activa, en USD, y tiene un saldo de USD 900
+- **Cuando** el administrador financiero intenta registrar un retiro de USD 10,005 (con tres decimales) en AH-000123
+- **Entonces** el retiro queda rechazado
+- **Y** AH-000123 sigue con USD 900
+- **Y** el rechazo queda registrado con su motivo
+
+### Escenario 9 · Solicitud repetida
+
+- **Dado** que el titular de AH-000123 está activo
+- **Y** la cuenta está activa
+- **Y** un retiro de USD 80 de AH-000123 ya fue confirmado
+- **Y** la cuenta quedó con USD 120
+- **Cuando** la misma solicitud llega otra vez, por un reintento
+- **Entonces** AH-000123 sigue con USD 120
+- **Y** el cliente recibe el resultado de la primera solicitud
+
+### Escenario 10 · Cliente inactivo
+
+- **Dado** que el titular de AH-000123 está inactivo y la cuenta está activa con un saldo de USD 800
+- **Cuando** el administrador financiero intenta registrar un retiro de USD 100 en AH-000123
+- **Entonces** el retiro queda rechazado
+- **Y** AH-000123 sigue con USD 800
+- **Y** el rechazo queda registrado con su motivo
+
+### Escenario 11 · Cliente bloqueado
+
+- **Dado** que el titular de AH-000123 está bloqueado y la cuenta está activa con un saldo de USD 800
+- **Cuando** el cliente intenta retirar USD 100 de AH-000123
+- **Entonces** el retiro queda rechazado
+- **Y** AH-000123 sigue con USD 800
+- **Y** el rechazo queda registrado con su motivo
+
+### Escenario 12 · Moneda distinta a la de la cuenta
+
+- **Dado** que el titular de AH-000123 está activo
+- **Y** la cuenta AH-000123 está activa, en USD, y tiene un saldo de USD 550
+- **Cuando** el administrador financiero intenta registrar un retiro de COP 40.000 en AH-000123
+- **Entonces** el retiro queda rechazado
+- **Y** AH-000123 sigue con USD 550
+- **Y** el rechazo queda registrado con su motivo
+
+### Escenario 13 · Cuenta de otro cliente
+
+- **Dado** que el titular de AH-000123 y el cliente que ordena el retiro están activos
+- **Y** la cuenta AH-000123 pertenece a otro cliente, está activa y tiene un saldo de USD 800
+- **Cuando** un cliente que no es su titular intenta retirar USD 100 de AH-000123
+- **Entonces** el retiro queda rechazado
+- **Y** AH-000123 sigue con USD 800
+- **Y** el rechazo queda registrado con su motivo
 
 ## 5. Reglas de negocio
 
@@ -103,3 +196,4 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-11 | Primera versión: problema, usuarios e historias de usuario | Brandon Orozco |
+| 2026-12-11 | Primera versión: criterios de aceptación | Laura Cardona |
