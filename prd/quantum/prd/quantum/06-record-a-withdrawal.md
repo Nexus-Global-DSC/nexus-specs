@@ -83,3 +83,37 @@ E-007. Operación sospechosa: Si el sistema de seguridad identifica una activida
 
 E-008. Código de autorización no generado: Si el retiro no puede generar un código de autorización, el sistema debe informar que la operación no ha sido completada y evitar entregar una confirmación de retiro exitosa.
    
+6. Reglas de negocio
+
+RN-001. Cuentas activas: El cliente debe tener una cuenta activa sin ningún tipo de bloqueo para poder ser manejada.
+
+RN-002. Permisos y verificación: El cliente tiene que tener acceso al portal y ser verificado para poder hacer cualquier tipo de moviemiento.
+
+RN-002. Saldo: El cliente debe tener saldo a favor para poder hacer movimientos de cualquier tipo a excepción de recibir montos, incluye 
+
+RN-003. Conexión: El cliente debe tener acceso a una red segura y asegurar estabilidad en la conexión para nosotros poder asegurar el servicio correspondiente.
+
+RN-004. Autorizaciones: El cliente debe autorizar cualquier tipo de movimiento siguiendo los estándares de seguridad los cuales se acordaron desde el inicio de la toma del servicio.
+
+RN-005. Reportes: El cliente debe reportar cualquier anómalía que haya sucedido para poder iniciar procesos de investigación y seguimiento.
+
+RN-006. Informes: El cliente debe recibir registros de los movimientos de dinero así como nosotros debemos entender el origen y la razón del movimiento con base en criterios legales.
+
+7. Fuera de alcance
+
+-Transferencias en monedas diferentes a las estipuladas en el contrato o acuerdo desde la apertura de la cuenta.
+-Reversar operaciones ya confirmadas.
+-Hacer movimientos que superen las cantidades legales estipulada por las leyes del país origen.
+-Entregar información de otros usuarios, desarrolladores, trabajadores u otros 3eros partícipes de la creación/desarrollo del proyecto.
+-Hacer retiros de montos que superen la cantidad disponible en la cuenta con fin de generar un "crédito".
+-Reclamos por movimientos sin comprobantes, números de radicado o respaldos.
+
+8. Preguntas abiertas
+
+- ¿Cuántas transacciones tiene el cliente al día?
+- ¿Cuáles son los puntos de retiro, tenemos alianzas con otras bancas?
+- ¿Cuánto es le monto máximo de retiro?
+- ¿Cuál es el monto máximo que puede tener una persona en su cuenta, tiene límites?
+- ¿Cuál es el monto máximo que puede transferir un usuario a otro?
+- ¿El cliente tendrá accesso a algún tipo de tecnología como apple pay o google pay para disponer de tajetas?
+- ¿Cuanto es el monto mínimo que puede retirar el cliente?
