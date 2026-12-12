@@ -42,8 +42,33 @@ La consulta debe proporcionar información suficiente para identificar cada oper
 
 ## 4. Criterios de aceptación
 
-Pendiente de desarrollo · Turno 2.
+### CA-01 · Consulta exitosa de saldo y movimientos (H1–H4)
 
+- **Dado** que un cliente consulta una cuenta de su titularidad, o que un administrador financiero tiene permiso para consultar esa cuenta, y que la cuenta tiene movimientos registrados,
+- **Cuando** el usuario abre el detalle de la cuenta y consulta su historial,
+- **Entonces** el sistema muestra el titular, el tipo de cuenta, la moneda, el estado y el saldo.
+- **Y** el saldo coincide con la suma de los importes de los movimientos confirmados de esa cuenta, aplicando el signo de cada operación y excluyendo los movimientos sin confirmar.
+- **Y** el historial muestra los movimientos de esa cuenta con su tipo, fecha, importe, moneda, estado y referencia.
+
+### CA-02 · Falla por falta de permisos
+
+- **Dado** que un cliente intenta acceder a una cuenta de otro titular, o que un administrador financiero carece de permiso para consultar la cuenta,
+- **Cuando** solicita el detalle, el saldo o el historial de esa cuenta, incluso mediante un enlace directo,
+- **Entonces** el sistema rechaza la consulta e informa que el acceso no está permitido, sin mostrar datos de la cuenta, su saldo ni sus movimientos.
+
+### CA-03 · Falla al recuperar el historial
+
+- **Dado** que el usuario tiene permiso para consultar una cuenta y ocurre un error al recuperar sus movimientos,
+- **Cuando** solicita el historial,
+- **Entonces** el sistema informa que no pudo cargar los movimientos y permite reintentar la consulta.
+- **Y** el error se distingue del estado de una cuenta cuyo historial está vacío.
+
+### CA-04 · Consulta de una cuenta sin movimientos
+
+- **Dado** que el usuario tiene permiso para consultar una cuenta que no tiene movimientos registrados,
+- **Cuando** consulta su saldo e historial,
+- **Entonces** el sistema muestra un saldo de cero en la moneda de la cuenta e indica que todavía no hay movimientos registrados.
+  
 ## 5. Reglas de negocio
 
 | Regla | Qué exige |
