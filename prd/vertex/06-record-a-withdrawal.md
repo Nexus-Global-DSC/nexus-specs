@@ -7,7 +7,7 @@
 | Estado | Borrador |
 | Caso de uso | CU-007 Registrar un retiro |
 | Requerimientos | RF-012, RF-014, RF-016, RF-018, RF-019 |
-| Reglas de negocio | RN-002, RN-003, RN-005, RN-009, RN-010, RN-011, RN-012, RN-013, RN-014, RN-017, RN-028, RN-047 |
+| Reglas de negocio | RN-002, RN-003, RN-005, RN-009, RN-010, RN-011, RN-012, RN-013, RN-014, RN-017, RN-024, RN-028, RN-047 |
 | Criterios del cliente | CA-003, CA-004 |
 
 <!--
@@ -30,17 +30,6 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 - **H2.** Como administrador financiero, quiero registrar un retiro en la cuenta de un cliente cuando este lo solicite, para atender su pedido.
 
 ## 4. Criterios de aceptación
-
-<!--
-Dado: el estado inicial, con datos concretos (cuentas, montos, estados).
-Cuando: una sola acción. Es el comando del tablero.
-Entonces: el resultado que cualquiera puede comprobar. Son los eventos del tablero.
-Y: agrega condiciones al Dado o resultados al Entonces. Las políticas del tablero suelen ir aquí.
-
-Escribe el camino principal y al menos dos escenarios de falla.
-Por cada regla de negocio, pregúntate: ¿qué pasa si no se cumple? Ahí hay un escenario.
-Si dos personas lo leen y esperan lo mismo, está bien escrito.
--->
 
 ### Escenario 1 · Retiro confirmado por el cliente
 
@@ -159,11 +148,6 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 
 ## 5. Reglas de negocio
 
-<!--
-Lo que no se puede romper. Usa los códigos RN del documento de requerimientos.
-Cada regla debería tener al menos un escenario de falla en la sección 4.
--->
-
 | Regla | Qué exige |
 |---|---|
 | RN-002 | Solo un cliente activo opera. |
@@ -182,22 +166,19 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 
 ## 6. Fuera de alcance
 
-<!--
-Lo que este PRD no cubre, y por qué o dónde va.
-Decir que no también es diseñar: evita que alguien lo construya por su cuenta.
--->
-
-- [Lo que no entra. Dónde va: otro PRD, otra entrega o ninguna.]
+- Notificaciones al realizar un retiro (RF-091). Va en la entrega E3.
+- La plataforma no entrega dinero: en esta etapa se opera con fondos simulados, sin mover dinero real. No va en ningún PRD.
+- Ingreso seguro. Va en el PRD 01 · Ingresar a la plataforma.
+- Consulta de saldo e historial (RF-011). Va en el PRD 07 · Consultar saldo y movimientos.
 
 ## 7. Preguntas abiertas
 
-<!--
-Lo que nadie ha decidido. Son las dudas del tablero.
-Lo que no se sabe se pregunta; no se inventa.
-Indica quién lo decide: el banco, el Engineering Lead, otra célula.
--->
-
-- [¿Pregunta?] Lo decide [quién].
+- ¿Los retiros tienen comisión? RF-036 dice que cada pago o transferencia tiene comisión, pero no nombra los retiros. Lo decide el banco (DP-007).
+- ¿Cuál es el monto máximo por retiro? RN-011 dice que cada tipo de operación tiene un límite por moneda, pero faltan los montos. Lo decide el banco (DP-003).
+- ¿El código de RN-014 identifica el motivo del rechazo que indica RF-085? ¿Hay un catálogo de códigos? Lo decide el Engineering Lead.
+- ¿Qué formato tiene la referencia de un retiro? RN-012 solo muestra el ejemplo de transferencia (TRF-…). Lo decide el Engineering Lead.
+- ¿Qué hace que dos solicitudes sean la misma? RN-013 habla de ello, pero no especifica qué las diferencia. Lo decide el Engineering Lead.
+- Si un retiro incumple dos reglas a la vez, ¿cuál se informa? Por ejemplo, el retiro de una cuenta cerrada (escenario 4) incumple RN-005, porque la cuenta no está activa, y RN-017, porque su saldo es USD 0. RN-055 propone un orden fijo y espera aprobación. Lo deciden el Engineering Lead y el banco.
 
 ## 8. Historial
 
@@ -208,4 +189,5 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-11 | Primera versión: problema, usuarios e historias de usuario | Brandon Orozco |
-| 2026-12-11 | Primera versión: criterios de aceptación y reglas de negocio | Laura Cardona |
+| 2026-12-11 | Criterios de aceptación y reglas de negocio | Laura Cardona |
+| 2026-12-11 | Fuera de alcance y preguntas abiertas; RN-024 en el encabezado | Brandon Orozco |
