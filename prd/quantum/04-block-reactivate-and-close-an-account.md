@@ -43,9 +43,15 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 
 ### H1 · Bloquear una cuenta
 
-<!-- Por escribir: camino principal (bloquear una cuenta activa) · bloquear una cuenta que ya está bloqueada -->
+### Escenario 1 · Camino principal: bloquear una cuenta activa
 
-#### Escenario 1 · RN-005 · Falla: retiro desde una cuenta bloqueada
+- **Dado** que la cuenta del cliente está ACTIVA y tiene USD 300
+- **Cuando** el administrador financiero la bloquea
+- **Entonces** la cuenta pasa a BLOQUEADA y el saldo sigue en USD 300
+- **Y** el cambio queda registrado con responsable y fecha
+- **Y** el historial de movimientos se conserva completo
+
+#### Escenario 2 · RN-005 · Falla: retiro desde una cuenta bloqueada
 
 - **Dado** que la cuenta del cliente está BLOQUEADA y tiene USD 200
 - **Cuando** el cliente intenta retirar USD 80
@@ -53,7 +59,7 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 - **Y** el saldo sigue en USD 200
 - **Y** el intento queda auditado con su código
 
-#### Escenario 2 · RN-005 · Falla: transferencia hacia una cuenta bloqueada
+#### Escenario 3 · RN-005 · Falla: transferencia hacia una cuenta bloqueada
 
 - **Dado** que la cuenta A está ACTIVA con USD 500 y la cuenta B está BLOQUEADA
 - **Cuando** el titular de A intenta transferir USD 200 a B
@@ -62,9 +68,15 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 
 ### H2 · Reactivar una cuenta
 
-<!-- Por escribir: camino principal (reactivar una cuenta bloqueada) -->
+### Escenario 1 · Camino principal: reactivar una cuenta bloqueada
 
-#### Escenario 1 · RN-005 · Falla: reabrir una cuenta cerrada
+- **Dado** que la cuenta del cliente está BLOQUEADA y tiene USD 300
+- **Cuando** el administrador financiero la reactiva
+- **Entonces** la cuenta pasa a ACTIVA y el saldo sigue en USD 300
+- **Y** el cambio queda registrado con responsable y fecha
+- **Y** el cliente puede volver a operar
+
+#### Escenario 2 · RN-005 · Falla: reabrir una cuenta cerrada
 
 - **Dado** que la cuenta del cliente está CERRADA
 - **Cuando** el administrador financiero intenta reactivarla
@@ -73,7 +85,6 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 
 ### H3 · Cerrar una cuenta
 
-<!-- Por escribir: camino principal (cerrar con saldo cero) · falla por saldo mayor que cero (CA-020, RN-006) · falla por operaciones pendientes (RN-006) · un cambio de estado rechazado queda registrado con su motivo (RN-049) -->
 ### Escenario 1 · Camino principal: cerrar una cuenta con saldo cero
 
 - **Dado** que la cuenta del cliente está ACTIVA, con saldo cero y sin operaciones pendientes
@@ -212,4 +223,4 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | 2026-12-11 | Correción en las reglas RN-005 y RN-049 | Javier Arrieta |
 | 2026-12-11 | Adición RN-006 y RN-45 a reglas de negocio| Javier Arrieta |
 | 2026-12-11 | Fuera de alcance | Javier Arrieta |
-
+| 2026-12-11 | Camino Principal para H1 y H2 | SAntiago Aguilera |
