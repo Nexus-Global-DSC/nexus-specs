@@ -5,7 +5,7 @@ Abrir una cuenta es una de las primeras funcionalidades a entregar, originada co
 | Campo | Valor |
 |---|---|
 | Equipo · squad · célula | Vertex · Node · Route |
-| Autores | Francisco Pérez, ? |
+| Autores | Francisco Pérez, Erika Bernal |
 | Estado | Borrador |
 | Caso de uso | CU-004 Abrir una cuenta |
 | Requerimientos | RF-007, RF-087 |
@@ -14,7 +14,7 @@ Abrir una cuenta es una de las primeras funcionalidades a entregar, originada co
 
 ## 1. Problema
 
-El banco Nexus Global DSC necesita crear cuentas asociadas a sus clientes en la moneda de su país origen para registrar transacciones o movimientos. Actualmente el admnistrador financiero debe consultar varia plataformas para saber qué pagó quién y cuando. De no contar con esta funcionalidad, esencial para un banco, sencillamente es imposible obtener en tiempo real el saldo actual de una obligación, y resulta muy completjo habilitar funcionalidades como notificaciones y conciliación automatizada.
+El banco Nexus Global DSC necesita crear cuentas asociadas a sus clientes en la moneda de su país origen para registrar transacciones o movimientos. Actualmente el admnistrador financiero debe consultar varias plataformas para saber qué pagó quién y cuándo. De no contar con esta funcionalidad, esencial para un banco, sencillamente es imposible obtener en tiempo real el saldo actual de una obligación, y resulta muy complejo habilitar funcionalidades como notificaciones y conciliación automatizada.
 
 ## 2. Usuarios
 
@@ -26,37 +26,36 @@ El banco Nexus Global DSC necesita crear cuentas asociadas a sus clientes en la 
 
 ## 4. Criterios de aceptación
 
-<!--
-Dado: el estado inicial, con datos concretos (cuentas, montos, estados).
-Cuando: una sola acción. Es el comando del tablero.
-Entonces: el resultado que cualquiera puede comprobar. Son los eventos del tablero.
-Y: agrega condiciones al Dado o resultados al Entonces. Las políticas del tablero suelen ir aquí.
+### Escenario 1 · Apertura de cuenta
 
-Escribe el camino principal y al menos dos escenarios de falla.
-Por cada regla de negocio, pregúntate: ¿qué pasa si no se cumple? Ahí hay un escenario.
-Si dos personas lo leen y esperan lo mismo, está bien escrito.
--->
+- **Dado** un cliente activo
+- **Y** una moneda habilitada
+- **Cuando** el administrador financiero abre la cuenta
+- **Entonces** queda creada con su número 
+- **Y** saldo cero.
 
-### Escenario 1 · [Camino principal]
+### Escenario 2 · Cierre con saldo
 
-- **Dado** que [estado inicial con datos concretos]
-- **Y** [otra condición, si hace falta]
-- **Cuando** [actor] [una sola acción]
-- **Entonces** [resultado que se puede comprobar]
-- **Y** [otro resultado, si hace falta]
+- **Dado** una cuenta con USD 10
+- **Cuando** el administrador financiero intenta cerrar
+- **Entonces** se rechaza la operación
+- **Y** muestra un mensaje de aviso.
 
-### Escenario 2 · [Falla: qué regla no se cumple]
+### Escenario 3 · Apertura de cuenta cliente no activo
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [la operación queda rechazada, o lo que corresponda]
-- **Y** [lo que no debe cambiar]
+- **Dado** un cliente no activo
+- **Y** una moneda habilitada
+- **Cuando** el administrador financiero intenta abrir la cuenta
+- **Entonces** la operación se rechaza 
+- **Y** muestra un mensaje de aviso.
 
-### Escenario 3 · [Falla: qué regla no se cumple]
+### Escenario 4 · Apertura de cuenta moneda no habilitada.
 
-- **Dado** que [estado inicial con datos concretos]
-- **Cuando** [actor] intenta [una sola acción]
-- **Entonces** [resultado]
+- **Dado** un cliente activo
+- **Y** una moneda no habilitada
+- **Cuando** el administrador financiero intenta abrir la cuenta
+- **Entonces** la operación se rechaza 
+- **Y** muestra un mensaje de aviso.
 
 ## 5. Reglas de negocio
 
@@ -98,3 +97,4 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-11 | Primera versión, agregando problema, usuarios e historias | Francisco Pérez |
+| 2026-12-11 | Agregando criterios de aceptación, escenarios fallidos | Erika Bernal |
