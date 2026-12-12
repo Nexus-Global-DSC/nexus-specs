@@ -43,7 +43,7 @@ H6. Como cliente bancario, quiero consultar el estado y comprobante de mis retir
 H7. Como administrador del banco, quiero consultar y monitorear los retiros realizados por los clientes, para identificar operaciones inusuales y prevenir
 posibles fraudes.
 
-[2026-12-10]	Primera versión, escrita en la sesión F0·2	[Simon Cardona, Deimer Herrera]
+[2026-12-10]	Primera versión, escrita en la sesión F0·2	[Simon Cardona, Deimer Herrera, Mateo Beltran]
 
 4. Criterios de aceptación
 
