@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Equipo · squad · célula | Quantum · Spin · Qubit |
-| Autores | Andres Felipe Posada Valencia, Edison Norvey Luis Sanchez |
+| Autores | Andres Felipe Posada Valencia, Edison Norvey Luis Sanchez, Juan Carlos Corrales Ramírez, Bryan Andres Granados Percy|
 | Estado | Borrador |
 | Caso de uso | CU-001 Autenticarse |
 | Requerimientos | RF-002, RF-094 |
@@ -94,34 +94,34 @@ El banco necesita verificar la identidad de cada cliente y de cada empleado ante
 
 ## 5. Reglas de negocio
 
-<!--
-Lo que no se puede romper. Usa los códigos RN del documento de requerimientos.
-Cada regla debería tener al menos un escenario de falla en la sección 4.
--->
-
 | Regla | Qué exige |
 |---|---|
-| RN-000 | [Lo que la regla exige, en una frase.] |
-| RN-000 | [Lo que la regla exige, en una frase.] |
+| RN-049 | Lo importante queda registrado: quién, qué, cuándo, desde dónde y con qué resultado, también los intentos rechazados. |
+| RN-050 | El registro de eventos solo crece y nunca guarda contraseñas. |
+| RN-051 | Tras 5 intentos fallidos, el usuario queda bloqueado 15 minutos. La sesión vence sola tras un tiempo sin uso. |
+| RN-053 | Los mensajes de error explican qué pasó sin mostrar información interna. |
 
 ## 6. Fuera de alcance
 
-<!--
-Lo que este PRD no cubre, y por qué o dónde va.
-Decir que no también es diseñar: evita que alguien lo construya por su cuenta.
--->
-
-- [Lo que no entra. Dónde va: otro PRD, otra entrega o ninguna.]
+- **Pantalla de ingreso del portal, panel de inicio y menú según el rol** (RF-066, RF-067, RF-078). Van en la entrega E2, en el PRD del portal web. Este PRD cubre el ingreso de la entrega E1 (RF-002, RF-094).
+- **Crear usuarios, asignarles un rol, y bloquearlos o reactivarlos** (RF-001). Va en el PRD de CU-002 Administrar usuarios y permisos. El escenario 6 parte de un usuario que ya está bloqueado.
+- **Definir los permisos de cada rol y aplicarlos dentro de cada módulo** (RF-003, RN-046 a RN-048, CA-015). Va en el PRD de CU-002 y en el PRD de cada módulo. Este PRD solo exige que, al ingresar, el usuario quede limitado a lo que permite su rol.
+- **Consultar el registro de eventos y garantizar que nadie lo edite ni lo borre** (RF-083, RF-084). Va en el PRD de CU-015 Consultar auditoría. Este PRD solo exige que los ingresos, los rechazos y los bloqueos queden registrados.
+- **Avisar al usuario que quedó bloqueado por intentos fallidos** (RF-092). Va en la entrega E3, en el PRD de CU-018 Recibir notificaciones.
+- **Recuperar o cambiar la contraseña.** Ninguno de los dos documentos lo pide, así que no tiene entrega asignada.
 
 ## 7. Preguntas abiertas
 
-<!--
-Lo que nadie ha decidido. Son las dudas del tablero.
-Lo que no se sabe se pregunta; no se inventa.
-Indica quién lo decide: el banco, el Engineering Lead, otra célula.
--->
 
-- [¿Pregunta?] Lo decide [quién].
+| ID | Pregunta / Definición pendiente | Impacto en `01-sign-in` | Responsable de decidir | Estado |
+|---|---|---|---|---|
+| **PA-01** | ¿Cuál es el tiempo exacto de expiración por inactividad (*idle timeout*) y duración máxima de sesión para los clientes frente a los perfiles internos (*Ejecutivo, Dirección, Operador de conciliación, Analista financiero*)? | Define el manejo de tokens, cierre automático de sesión y criterios de aceptación de seguridad. | **El banco** (Seguridad de la Información / Cumplimiento) | Abierta |
+| **PA-02** | ¿Cuántos intentos fallidos consecutivos disparan el bloqueo temporal de cuenta, cuánto dura el bloqueo y qué mecanismo permite el desbloqueo (autoservicio vs. mesa de ayuda)? | Afecta directamente los flujos alternos de error de credenciales y mensajes al usuario en H1–H5. | **El banco** (Riesgo Operativo / Seguridad) | Abierta |
+| **PA-03** | ¿El segundo factor de autenticación (MFA/OTP) será obligatorio en cada inicio de sesión para todos los roles o aplicará únicamente ante cambios de dispositivo/IP o perfiles administrativos? | Determina si la pantalla de validación MFA es un paso fijo o condicional dentro del flujo de ingreso. | **El banco** / **Engineering Lead** | Abierta |
+| **PA-04** | ¿Qué proveedor de identidad (IdP) y protocolo estándar (OAuth 2.0 / OIDC, Keycloak, Auth0, Azure AD/Entra ID o servicio legado del core) se integrará para emitir los tokens de acceso? | Condiciona la arquitectura de integración del frontend/backend y los códigos de error de autenticación. | **Engineering Lead** | Abierta |
+| **PA-05** | ¿Se permite mantener sesiones simultáneas activas en múltiples dispositivos/navegadores para un mismo usuario o el nuevo ingreso debe invalidar la sesión anterior? | Define la política de control de concurrencia y trazabilidad de auditoría por sesión. | **El banco** / **Engineering Lead** | Abierta |
+| **PA-06** | ¿Qué eventos específicos de auditoría (IP, dispositivo, timestamp, rol, motivo de fallo) exige almacenar la célula de seguridad/auditoría y bajo qué formato o contrato de eventos? | Impacta la trazabilidad obligatoria al registrar intentos exitosos y fallidos de ingreso. | **El Banco** (Arquitectura / Seguridad & Auditoría) | Abierta |
+| **PA-07** | ¿Cuáles son las condiciones y restricciones de negocio que debe cumplir el cliente (estado de cuenta activo, validación KYC, ausencia de bloqueos legales/operativos) para habilitar su ingreso y permitir la operación bancaria? | Define las validaciones posteriores a la verificación de credenciales antes de otorgar acceso al dashboard operativo (H1). | **El banco** (Negocio / Cumplimiento) | Abierta |
 
 ## 8. Historial
 
@@ -133,3 +133,8 @@ Agrega una fila por cada cambio importante. La más reciente al final.
 |---|---|---|
 | 2026-12-10 | Primera versión, escrita en la sesión F0·2 | Andres Felipe Posada Valencia |
 | 2026-12-10 | Criterios de aceptación y escenarios de falla | Edison Norvey Luis Sanchez |
+|2026-12-11| Reglas de negocio y Fuera de alcance|Bryan Andres Granados Percy|
+| 2026-12-11 | Identificacion y documentacion de Preguntas abiertas y responsable de su resolución| Juan Carlos Corrales Ramírez|
+
+
+> **Nota sobre la participación del equipo:** Los integrantes del grupo Bryan Andres Granados Percy, Juan Carlos Corrales Ramírez.  No pudieron registrar sus commits o actividad directamente en este repositorio de GitHub debido a inconvenientes técnicos con los permisos de acceso en la plataforma. Esta incidencia ya fue reportada y se encuentra actualmente en proceso de resolución por parte del departamento de ingeniería.
