@@ -55,6 +55,13 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 - **Entonces** la transferencia queda rechazada completa
 - **Y** ninguna de las dos cuentas cambia de saldo
 
+#### Escenario 4 · RN-005 · Falla: bloquear una cuenta cerrada
+
+- **Dado** que la cuenta AH-000105 está CERRADA y tiene USD 0
+- **Cuando** el administrador financiero intenta bloquearla
+- **Entonces** el bloqueo queda rechazado y la cuenta sigue CERRADA
+- **Y** el intento queda registrado con su motivo
+
 ### H2 · Reactivar una cuenta
 
 #### Escenario 1 · RN-005 · Camino principal: reactivar una cuenta bloqueada
@@ -179,6 +186,7 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 - ¿Bloquear o cerrar una cuenta exige registrar un motivo? Lo decide el banco.
 - ¿Se puede bloquear una cuenta que tiene operaciones pendientes, y qué pasa con ellas? RN-006 las menciona solo para cerrar. Lo decide el banco.
 - ¿Una cuenta BLOQUEADA se puede cerrar directamente, o primero hay que reactivarla? Lo decide el banco.
+- ¿Qué pasa si se bloquea una cuenta que ya está BLOQUEADA, se reactiva una que ya está ACTIVA o se cierra una que ya está CERRADA: se rechaza o no cambia nada? Lo decide el banco.
 - ¿Cuándo confirma el banco la regla RN-006, que hoy es una propuesta? El saldo cero para cerrar ya lo exige RF-009; lo que depende de esa aprobación es no cerrar una cuenta con operaciones pendientes. Lo decide el banco.
 
 ## 8. Historial
@@ -193,7 +201,7 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 | 2026-12-10 | Encabezado, administrador de plataforma en usuarios e historia H5 | Santiago Orozco |
 | 2026-12-10 | Criterios de aceptación agrupados por historia y ajuste del para de H5 | Santiago Orozco |
 | 2026-12-11 | Reglas de negocio | Javier Arrieta |
-| 2026-12-11 | Cambio de RN-014 por RN-049 | Javier Arrieta |
+| 2026-12-11 | RN-005 y RN-049 en la tabla de reglas de negocio | Javier Arrieta |
 | 2026-12-11 | Preguntas abiertas | Santiago Orozco |
 | 2026-12-11 | Escenarios de las historias H4 y H5 | Santiago Orozco |
 | 2026-12-11 | Escenarios de la historia H3 | Santiago Aguilera |
@@ -210,3 +218,5 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 | 2026-12-11 | Fuera de alcance: restricción por estado en retiros y transferencias; resultados comprobables en H2, H3 y H4 | Santiago Orozco |
 | 2026-12-11 | Preguntas del caso de uso y de RN-006, y terminología de operaciones pendientes | Santiago Orozco |
 | 2026-12-11 | Fuera de alcance: PRD exacto de cada ítem y bloqueo del usuario por intentos fallidos | Santiago Orozco |
+| 2026-12-11 | Escenario de falla de H1: bloquear una cuenta cerrada; corrección de una fila del historial | Santiago Orozco |
+| 2026-12-11 | Pregunta abierta sobre acciones que no cambian el estado | Santiago Orozco |
