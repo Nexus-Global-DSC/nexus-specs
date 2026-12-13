@@ -18,7 +18,7 @@ En Nexus, un PRD:
 
 ## Las ocho funcionalidades de la entrega E1
 
-Cada funcionalidad la escriben dos células, una de cada equipo. Son **células espejo**: el 12 de diciembre cada una revisa el PRD de la otra.
+Cada funcionalidad la escriben dos células, una de cada equipo. Son **células espejo**: cada una revisa el PRD de la otra, en la semana del 14 de diciembre.
 
 | # | Funcionalidad | Requerimientos | Quantum | Vertex |
 |---|---|---|---|---|
@@ -66,5 +66,9 @@ El paso a paso en GitHub está en [`../guides/git-and-pull-requests.md`](../guid
 
 | Fecha | Qué pasa |
 |---|---|
-| Antes del sábado 12 de diciembre | Cada célula termina su PRD: los tres turnos completos y la lista de revisión pasada. El pull request queda abierto. |
-| Sábado 12 de diciembre · F0·3 | Cada célula revisa por pull request el PRD de su célula espejo. |
+| Lunes 14 de diciembre | Cada PRD está completo en su pull request: los tres turnos y la lista de revisión pasada. Si tu célula no ha abierto su pull request, ábrelo hoy. |
+| Martes 15 de diciembre | Cada célula envió la revisión del PRD de su célula espejo. Se hace en el espacio de cada célula, fuera de clase. |
+| Miércoles 16 de diciembre | Los autores respondieron cada comentario y corrigieron el PRD con commits en la misma rama. |
+| Viernes 18 de diciembre | El Engineering Lead aprueba los PRD. |
+
+Cómo revisar: [`../guides/prd-review.md`](../guides/prd-review.md).

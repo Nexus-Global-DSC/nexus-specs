@@ -21,10 +21,17 @@ nexus-specs/
 │   ├── example-transfer-between-accounts.md  Un PRD completo de referencia
 │   ├── quantum/                              Los 8 PRD de Quantum
 │   └── vertex/                               Los 8 PRD de Vertex
+├── adr/                                      Las decisiones de arquitectura
+│   ├── README.md                             Las decisiones compartidas y el ADR de cada célula
+│   ├── _template.md                          La plantilla de todo ADR
+│   ├── 0001-…  0005-…                        Las decisiones compartidas
+│   ├── quantum/                              Los 8 ADR de Quantum
+│   └── vertex/                               Los 8 ADR de Vertex
 └── guides/                                   Cómo se trabaja en este repositorio
     ├── how-to-write-a-prd.md
     ├── git-and-pull-requests.md
-    └── prd-review.md
+    ├── prd-review.md
+    └── how-to-write-an-adr.md
 ```
 
 ## Empieza aquí
@@ -36,6 +43,9 @@ nexus-specs/
 | Escribir un PRD | [`guides/how-to-write-a-prd.md`](guides/how-to-write-a-prd.md) y la [plantilla](prd/_template.md) |
 | Ver un PRD terminado | [`prd/example-transfer-between-accounts.md`](prd/example-transfer-between-accounts.md) |
 | Revisar el PRD de otra célula | [`guides/prd-review.md`](guides/prd-review.md) |
+| Escribir un ADR | [`guides/how-to-write-an-adr.md`](guides/how-to-write-an-adr.md) y la [plantilla](adr/_template.md) |
+| Ver un ADR terminado | [`adr/0002-idempotency-key.md`](adr/0002-idempotency-key.md) |
+| Saber qué ADR escribe tu célula | [`adr/README.md`](adr/README.md) |
 
 ## Fase 0 · Antes de escribir código
 
@@ -52,7 +62,7 @@ El sprint 1 empieza el 9 de enero de 2027.
 
 - **Nadie escribe directamente en `main`.** Trabaja en una rama y abre un pull request.
 - **Un pull request por PRD.** Cada célula trabaja su PRD en una sola rama y un solo pull request.
-- **Nombre de rama:** `prd/<team>-<cell>`, por ejemplo `prd/quantum-wave`.
+- **Nombre de rama:** `prd/<team>-<cell>` para el PRD y `adr/<team>-<cell>` para el ADR. Por ejemplo: `prd/quantum-wave` y `adr/quantum-wave`.
 - **Carpetas, archivos, ramas, mensajes de commit y títulos de pull request van en inglés.** El contenido de los documentos va en español. El formato de los commits está en [`guides/git-and-pull-requests.md`](guides/git-and-pull-requests.md#mensajes-de-commit).
 - **Integrar exige** una aprobación y todas las conversaciones resueltas.
 - **Este repositorio es público.** No escribas correos, teléfonos, documentos de identidad, direcciones ni contraseñas.
