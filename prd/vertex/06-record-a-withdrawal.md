@@ -4,7 +4,7 @@
 |---|---|
 | Equipo · squad · célula | Vertex · Axis · Plane |
 | Autores | Brandon Orozco, Laura Cardona |
-| Estado | Borrador |
+| Estado | Listo para revisión |
 | Caso de uso | CU-007 Registrar un retiro |
 | Requerimientos | RF-012, RF-014, RF-016, RF-018, RF-019 |
 | Reglas de negocio | RN-002, RN-003, RN-005, RN-009, RN-010, RN-011, RN-012, RN-013, RN-014, RN-017, RN-024, RN-028, RN-047 |
