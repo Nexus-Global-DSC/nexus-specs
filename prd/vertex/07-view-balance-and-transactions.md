@@ -1,15 +1,14 @@
-# PRD - Consultar Saldos y Movimientos 
-> Fase Inicial del PRD desarrollado por la celula Matrix.
+# PRD - Consultar Saldos y Movimientos
 
 | Campo | Valor |
 |---|---|
-| Equipo · squad · célula | [Vertex · Axis · Matrix] |
+| Equipo · squad · célula | Vertex · Axis · Matrix |
 | Autores | Jean Carlos  - Jhon Romero - Mohammad Omais   |
 | Estado | Borrador |
 | Caso de uso | CU-005 · Consultar cuentas, saldos y movimientos |
 | Requerimientos | RF-008, RF-010, RF-011 |
-| Reglas de negocio | [RN-000, RN-000] |
-| Criterios del cliente | [CA-000, CA-000] |
+| Reglas de negocio | RN-000, RN-016, RN-046, RN-048, RN-049, RN-051, RN-053 |
+| Criterios del cliente | Pendiente |
 
 
 ## 1. Problema
@@ -26,23 +25,12 @@ Para Nexus, la falta de información financiera confiable dificultaría la traza
 - **Operador de conciliación** - Consulta que los registros y movimientos sean correctos detectando diferencias y errores entre los registros financieros.
 
 ## 3. Historias de usuario
-- **H1** - Como cliente del banco, quiero consultar mis cuentas y saldos, para conocer mis recursos disponibles y planificar futuras finanzas.
-- **H2** - Como cliente del banco, quiero consultar mis movimientos, para hacer control de ingresos y gastos en mi cuenta.
-- **H3.** Como administrador financiero, quiero consultar los saldos y movimientos de las cuentas, para verificar la integridad de la información y supervisar las operaciones financieras.
-- **H4.** Como operador de conciliación, quiero consultar los movimientos registrados, para identificar diferencias entre los registros del banco y los reportes de los proveedores de pago.
+- **HU1** - Como cliente del banco, quiero consultar mis cuentas y saldos, para conocer mis recursos disponibles y planificar futuras finanzas.
+- **HU2** - Como cliente del banco, quiero consultar mis movimientos, para hacer control de ingresos y gastos en mi cuenta.
+- **HU3.** Como administrador financiero, quiero consultar los saldos y movimientos de las cuentas, para verificar la integridad de la información y supervisar las operaciones financieras.
+- **HU4.** Como operador de conciliación, quiero consultar los movimientos registrados, para identificar diferencias entre los registros del banco y los reportes de los proveedores de pago.
 
 ## 4. Criterios de aceptación
-
-<!--
-Dado: el estado inicial, con datos concretos (cuentas, montos, estados).
-Cuando: una sola acción. Es el comando del tablero.
-Entonces: el resultado que cualquiera puede comprobar. Son los eventos del tablero.
-Y: agrega condiciones al Dado o resultados al Entonces. Las políticas del tablero suelen ir aquí.
-
-Escribe el camino principal y al menos dos escenarios de falla.
-Por cada regla de negocio, pregúntate: ¿qué pasa si no se cumple? Ahí hay un escenario.
-Si dos personas lo leen y esperan lo mismo, está bien escrito.
--->
 
 ### Escenario 1 · Camino principal: consultar saldo y movimientos
 
@@ -87,7 +75,7 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 - **Entonces** ve el mensaje "El rango de fechas no es válido"
 - **Y** la lista anterior se conserva sin cambios
 
-- ### Escenario 7 · Falla: acceso a una cuenta sin permiso
+### Escenario 7 · Falla: acceso a una cuenta sin permiso
 
 - **Dado** que un cliente tiene la sesión iniciada y solo es titular de la cuenta A
 - **Cuando** intenta consultar el saldo y los movimientos de la cuenta B, que pertenece a otro cliente
@@ -95,11 +83,6 @@ Si dos personas lo leen y esperan lo mismo, está bien escrito.
 - **Y** el intento rechazado queda registrado con el usuario, la cuenta consultada y la fecha y hora
 
 ## 5. Reglas de negocio
-
-<!--
-Lo que no se puede romper. Usa los códigos RN del documento de requerimientos.
-Cada regla debería tener al menos un escenario de falla en la sección 4.
--->
 
 | Regla | Qué exige |
 |---|---|
@@ -112,23 +95,13 @@ Cada regla debería tener al menos un escenario de falla en la sección 4.
 
 ## 6. Fuera de alcance
 
-<!--
-Lo que este PRD no cubre, y por qué o dónde va.
-Decir que no también es diseñar: evita que alguien lo construya por su cuenta.
--->
 - Depósitos y retiros. Van en los PRD 05 y 06.
 - Bloquear, reactivar o cerrar cuentas. Va en el PRD 04.
 - Reversar operaciones. Va en el PRD 08.
 - Comparar movimientos contra reportes de proveedores de pago. Este PRD solo permite consultarlos.
+
 ## 7. Preguntas abiertas
 
-<!--
-Lo que nadie ha decidido. Son las dudas del tablero.
-Lo que no se sabe se pregunta; no se inventa.
-Indica quién lo decide: el banco, el Engineering Lead, otra célula.
--->
-
-- [¿Pregunta?] Lo decide [quién].
 - ¿Cuántos movimientos se entregan por consulta? Lo decide el Engineering Lead.
 - ¿Las operaciones pendientes o rechazadas aparecen en el historial? Lo decide el banco.
 - ¿El titular puede consultar una cuenta bloqueada o cerrada con las mismas condiciones que una activa? Lo decide el banco.
@@ -138,6 +111,6 @@ Indica quién lo decide: el banco, el Engineering Lead, otra célula.
 
 | Fecha | Cambio | Autor |
 |---|---|---|
-| [2026-12-10] | Desarrollo de la Fase 01 | Jhon Romero |
-| [2026-12-10] | Criterios De Aceptación (Fase 02) | Mohammad Omais|
+| 2026-12-10 | Desarrollo de la Fase 01 | Jhon Romero |
+| 2026-12-10 | Criterios De Aceptación (Fase 02) | Mohammad Omais|
 | 2026-12-12 | Reglas de negocio, fuera de alcance y preguntas abiertas (Fase 03)| Jean Carlos |
