@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Equipo · squad · célula | Vertex · Node · Route |
-| Autores | Francisco Pérez, Erika Bernal |
+| Autores | Francisco Pérez, Erika Bernal, Andrés Felipe Vargas Jaramillo |
 | Estado | Borrador |
 | Caso de uso | CU-004 Abrir una cuenta |
 | Requerimientos | RF-007, RF-087 |
@@ -83,7 +83,9 @@ Por otro lado, en esta etapa no están cubiertas las siguientes funcionalidades:
 
 - ¿Qué tipos de cuenta serán soportados? Lo decide la dirección de Nexus Global DSC.
 - ¿Monedas adicionales en futuras versiones? Lo decide el administrador financiero.
-
+- ¿Se permitirá que un cliente activo solicite la apertura de una nueva cuenta directamente desde el sistema? Lo decide la dirección de Nexus Global DSC.
+- ¿Se permitirá que un prospecto que aún no es cliente solicite la apertura de una cuenta y qué requisitos deberá cumplir para convertirse en cliente? Lo decide la dirección de Nexus Global DSC.
+  
 ## 8. Historial
 
 | Fecha | Cambio | Autor |
@@ -92,3 +94,4 @@ Por otro lado, en esta etapa no están cubiertas las siguientes funcionalidades:
 | 2026-12-11 | Agregando criterios de aceptación, escenarios fallidos | Erika Bernal |
 | 2026-12-11 | Agregando reglas de negocio | Erika Bernal |
 | 2026-12-11 | Agregando alcance y preguntas abiertas | Francisco Pérez |
+| 2026-12-14 | Agregando preguntas abiertas sobre la solicitud de apertura de cuentas para clientes activos y prospectos, propuestas por Francisco Pérez | Andrés Felipe Vargas Jaramillo |
