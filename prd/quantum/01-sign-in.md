@@ -125,16 +125,10 @@ El banco necesita verificar la identidad de cada cliente y de cada empleado ante
 
 ## 8. Historial
 
-<!--
-Agrega una fila por cada cambio importante. La más reciente al final.
--->
-
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Primera versión, escrita en la sesión F0·2 | Andres Felipe Posada Valencia |
 | 2026-12-10 | Criterios de aceptación y escenarios de falla | Edison Norvey Luis Sanchez |
 |2026-12-11| Reglas de negocio y Fuera de alcance|Bryan Andres Granados Percy|
 | 2026-12-11 | Identificacion y documentacion de Preguntas abiertas y responsable de su resolución| Juan Carlos Corrales Ramírez|
-
-
-> **Nota sobre la participación del equipo:** Los integrantes del grupo Bryan Andres Granados Percy, Juan Carlos Corrales Ramírez.  No pudieron registrar sus commits o actividad directamente en este repositorio de GitHub debido a inconvenientes técnicos con los permisos de acceso en la plataforma. Esta incidencia ya fue reportada y se encuentra actualmente en proceso de resolución por parte del departamento de ingeniería.
+|2026-12-14| Ajuste de Forma solicitado|Andres Felipe Posada Valencia|
