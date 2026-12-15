@@ -85,37 +85,47 @@ posibles fraudes.
 
 **E-008. Código de autorización no generado:** Cuando no sea posible generar el código de autorización, el retiro no debe quedar confirmado como exitoso ni debe entregarse un comprobante de operación aprobada.
    
-6. Reglas de negocio
+## 6. Reglas de negocio
 
-RN-001. Cuentas activas: El cliente debe tener una cuenta activa sin ningún tipo de bloqueo para poder ser manejada.
+|---|---|
 
-RN-002. Permisos y verificación: El cliente tiene que tener acceso al portal y ser verificado para poder hacer cualquier tipo de moviemiento.
+| RN-001 | Saldo | [El cliente debe tener saldo a favor para poder hacer movimientos de cualquier tipo a excepción de recibir montos, incluye.] |
 
-RN-002. Saldo: El cliente debe tener saldo a favor para poder hacer movimientos de cualquier tipo a excepción de recibir montos, incluye 
+| RN-002 | Reportes | [El cliente debe reportar cualquier anomalía que haya sucedido para poder iniciar procesos de investigación y seguimiento.] |
 
-RN-003. Conexión: El cliente debe tener acceso a una red segura y asegurar estabilidad en la conexión para nosotros poder asegurar el servicio correspondiente.
+| RN-005 | Solo opera una cuenta activa | [El cliente debe tener una cuenta activa sin ningún tipo de bloqueo para poder ser manejada.] |
 
-RN-004. Autorizaciones: El cliente debe autorizar cualquier tipo de movimiento siguiendo los estándares de seguridad los cuales se acordaron desde el inicio de la toma del servicio.
+| RN-007 | Informes | [El cliente debe recibir registros de los movimientos de dinero así como nosotros debemos entender el origen y la razón del movimiento con base en criterios legales.] |
 
-RN-005. Reportes: El cliente debe reportar cualquier anómalía que haya sucedido para poder iniciar procesos de investigación y seguimiento.
+| RN-009 | Monto mayor a cero | [El cliente solo puede hacer movimientos si su balance es superior a 0.] |
 
-RN-006. Informes: El cliente debe recibir registros de los movimientos de dinero así como nosotros debemos entender el origen y la razón del movimiento con base en criterios legales.
+| RN-012 | Referencia única | [Cada movimiento, retiro o registro genera un número de referencia único.] |
 
-7. Fuera de alcance
+| RN-013 | Se aplica una sola vez | [Todo movimiento genera un registro único y no genera duplicados.] |
 
--Transferencias en monedas diferentes a las estipuladas en el contrato o acuerdo desde la apertura de la cuenta.
--Reversar operaciones ya confirmadas.
--Hacer movimientos que superen las cantidades legales estipulada por las leyes del país origen.
--Entregar información de otros usuarios, desarrolladores, trabajadores u otros 3eros partícipes de la creación/desarrollo del proyecto.
--Hacer retiros de montos que superen la cantidad disponible en la cuenta con fin de generar un "crédito".
--Reclamos por movimientos sin comprobantes, números de radicado o respaldos.
+| RN-014 | Un rechazo no cambia el saldo y queda registrado | [Todo movimiento fallido no altera el balance e igualmente genera un número de referencia para seguimiento.] |
 
-8. Preguntas abiertas
+| RN-017 | Sin sobregiros | [Los movimientos no deben ser superiores al saldo disponible.] |
+
+| RN-018 | Todo o nada | [Todo movimiento se debe completar de inicio a fin, desde la salida de la cuenta origen hasta el recipiente, no debe quedar nada en el "aire".] |
+
+
+## 7. Fuera de alcance
+
+- Transferencias en monedas diferentes a las estipuladas en el contrato o acuerdo desde la apertura de la cuenta.
+- Reversar operaciones ya confirmadas.
+- Hacer movimientos que superen las cantidades legales estipulada por las leyes del país origen.
+- Entregar información de otros usuarios, desarrolladores, trabajadores u otros 3eros partícipes de la creación/desarrollo del proyecto.
+- Hacer retiros de montos que superen la cantidad disponible en la cuenta con fin de generar un "crédito".
+- Reclamos por movimientos sin comprobantes, números de radicado o respaldos.
+- El cliente tiene que tener acceso al portal y ser verificado para poder hacer cualquier tipo de movimiento.
+
+## 8. Preguntas abiertas
 
 - ¿Cuántas transacciones tiene el cliente al día?
 - ¿Cuáles son los puntos de retiro, tenemos alianzas con otras bancas?
-- ¿Cuánto es le monto máximo de retiro?
+- ¿Cuánto es el monto máximo de retiro?
 - ¿Cuál es el monto máximo que puede tener una persona en su cuenta, tiene límites?
 - ¿Cuál es el monto máximo que puede transferir un usuario a otro?
-- ¿El cliente tendrá accesso a algún tipo de tecnología como apple pay o google pay para disponer de tajetas?
+- ¿El cliente tendrá acceso a algún tipo de tecnología como apple pay o google pay para disponer de tarjetas?
 - ¿Cuanto es el monto mínimo que puede retirar el cliente?
