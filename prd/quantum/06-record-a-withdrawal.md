@@ -1,18 +1,15 @@
-<img width="1361" height="517" alt="image" src="https://github.com/user-attachments/assets/08969e09-a100-4995-81d9-1ec778234c88" />PRD ·  Registrar un retiro 
-Campo	Valor
-Equipo · squad · célula
-Quantum · Orbital · Plasma
-Autores
-Deimer Herrera
-Mateo Beltran
-Simon Cardona
-Estado	Borrador
-Caso de uso	[CU-000 Nombre del caso de uso]
-Requerimientos	[RF-014, RF-016, RF-018]
-Reglas de negocio	[RN-000, RN-000]
-Criterios del cliente	[CA-000, CA-000]
+##PRD ·  Registrar un retiro 
+| Campo | Valor |
+|---|---|
+| Equipo · squad · célula | Quantum · Orbital · Plasma |
+| Autores | Deimer Herrera, Mateo Beltran, Simon Cardona |
+| Estado | Borrador |
+| Caso de uso | [CU-000 Nombre del caso de uso] |
+| Requerimientos | [RF-014, RF-016, RF-018] |
+| Reglas de negocio | [RN-000, RN-000] |
+| Criterios del cliente | [CA-000, CA-000] |
 
-1. Problema
+## 1. Problema
 El banco necesita tener la funcionalidad directa de poder supervisar los retiros que realizan los clientes bien sea, en efectivo o desde sus cuentas
 bancarias para así mismo poder actualizar saldos y supervisar posibles fraudes, así de esa manera controlar sus finanzas.
 Si actualmente esta funcionalidad no existiera habrían problemas graves desde la no supervisión de los saldos en las cuentas de los clientes, retiros
@@ -21,26 +18,26 @@ ante la superintendencia financiera.
 Por esta razón el banco debe permitir supervisar cada retiro, validar que saldo disponible tiene el cliente, y actualizar automáticamente el saldo de la cuenta
 cada que el cliente realice un movimiento.
 
-2. Usuarios
-Cliente del banco: Debe poder solicitar un retiro desde la plataforma bancaria, indicando exactamente el valor para que el sistema pueda calcular automáticamente
+## 2. Usuarios
+- Cliente del banco: Debe poder solicitar un retiro desde la plataforma bancaria, indicando exactamente el valor para que el sistema pueda calcular automáticamente
 el saldo de su cuenta
-Sistema bancario: Debe haber una plataforma donde el cliente pueda revisar su saldo actual y el saldo que le quedara disponible una vez realice un retiro para
+- Sistema bancario: Debe haber una plataforma donde el cliente pueda revisar su saldo actual y el saldo que le quedara disponible una vez realice un retiro para
 así mismo poder controlar su flujo de caja
-Seguridad bancaria: La plataforma debe tener un sistema adicional que verifique cuando un cliente realiza un retiro, constatando que el lo esta realizando para
+- Seguridad bancaria: La plataforma debe tener un sistema adicional que verifique cuando un cliente realiza un retiro, constatando que el lo esta realizando para
 así prevenir fraudes, adicional evitar que el cliente realice un retiro superior al saldo actual de su cuenta 
 
-3. Historias de usuario
-H1: Como cliente del banco, quiero tener una plataforma donde pueda tener el control de mi dinero poder realizar retiros y movimientos sin necesidad de ir a una sucursal
+## 3. Historias de usuario
+- H1: Como cliente del banco, quiero tener una plataforma donde pueda tener el control de mi dinero poder realizar retiros y movimientos sin necesidad de ir a una sucursal
 fisica, y realizar largas filas en un cajero automatico
-H2: Como cliente del banco, quiero solicitar montos exactos para retirar mi dinero y que se actualicé mi saldo automáticamente una vez realice esta transacción para
+- H2: Como cliente del banco, quiero solicitar montos exactos para retirar mi dinero y que se actualicé mi saldo automáticamente una vez realice esta transacción para
 así tener supervisión de mi cuenta bancaria
-H3. Como sistema bancario, quiero validar la identidad del cliente mediante mecanismos de autenticación, para garantizar que únicamente el titular autorizado
+- H3. Como sistema bancario, quiero validar la identidad del cliente mediante mecanismos de autenticación, para garantizar que únicamente el titular autorizado
 pueda realizar retiros.
-H4. Como sistema bancario, quiero verificar que el saldo disponible sea suficiente antes de aprobar un retiro, para evitar que se realicen operaciones sin fondos.
-H5. Como sistema bancario, quiero generar un código de autorización para el retiro aprobado, para permitir que el cliente pueda reclamar el dinero en un punto
+- H4. Como sistema bancario, quiero verificar que el saldo disponible sea suficiente antes de aprobar un retiro, para evitar que se realicen operaciones sin fondos.
+- H5. Como sistema bancario, quiero generar un código de autorización para el retiro aprobado, para permitir que el cliente pueda reclamar el dinero en un punto
 autorizado.
-H6. Como cliente bancario, quiero consultar el estado y comprobante de mis retiros, para tener un registro de mis movimientos financieros.
-H7. Como administrador del banco, quiero consultar y monitorear los retiros realizados por los clientes, para identificar operaciones inusuales y prevenir
+- H6. Como cliente bancario, quiero consultar el estado y comprobante de mis retiros, para tener un registro de mis movimientos financieros.
+- H7. Como administrador del banco, quiero consultar y monitorear los retiros realizados por los clientes, para identificar operaciones inusuales y prevenir
 posibles fraudes.
 
 [2026-12-10]	Primera versión, escrita en la sesión F0·2	[Simon Cardona, Deimer Herrera, Mateo Beltran]
@@ -119,3 +116,15 @@ posibles fraudes.
 - ¿Cuál es el monto máximo que puede transferir un usuario a otro?
 - ¿El cliente tendrá acceso a algún tipo de tecnología como apple pay o google pay para disponer de tarjetas?
 - ¿Cuanto es el monto mínimo que puede retirar el cliente?
+
+## 8. Historial
+
+| Fecha | Cambio | Autor |
+|---|---|---|
+| 2026-12-10 | Primera versión, escrita en la sesión F0·2: problema, usuarios e historias de usuario | Simon Cardona |
+| 2026-12-11 | Criterios de aceptación | Deimer Herrera |
+| 2026-12-11 | Reglas de negocio, fuera de alcance y preguntas abiertas | Mateo Beltrán |
+| 2026-12-12 | Archivo movido a prd/quantum/06-record-a-withdrawal.md | Engineering Lead |
+| 2026-12-14 | Ajustes de la revisión: formato de la plantilla, metadatos, criterios como escenarios y reglas con códigos del banco | Deimer Herrera, Mateo Beltrán |
+
+
