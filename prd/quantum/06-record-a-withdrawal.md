@@ -45,43 +45,45 @@ posibles fraudes.
 
 [2026-12-10]	Primera versión, escrita en la sesión F0·2	[Simon Cardona, Deimer Herrera, Mateo Beltran]
 
-4. Criterios de aceptación
+## 4. Criterios de aceptación
 
-CA-001. Autenticación del cliente: El sistema debe solicitar las credenciales del cliente antes de permitir el acceso a la opción de retiros. Si los datos son incorrectos, debe impedir el acceso a la operación.
+### 4.1. Escenarios de aceptación
 
-CA-002. Consulta de saldo: El sistema debe mostrar el saldo disponible de la cuenta antes de que el cliente realice una solicitud de retiro.
+**CA-001. Autenticación del cliente:** El retiro solo puede ser solicitado por un cliente que haya sido autenticado correctamente.
 
-CA-003. Validación del monto: El sistema debe permitir ingresar el valor que el cliente desea retirar y verificar que sea un monto válido y mayor que cero.
+**CA-002. Consulta de saldo:** Antes de procesar un retiro, el sistema debe permitir consultar el saldo disponible de la cuenta del cliente.
 
-CA-004. Validación de fondos: El sistema debe comprobar que el saldo disponible sea igual o superior al monto solicitado. Si no hay fondos suficientes, debe rechazar la operación.
+**CA-003. Validación del monto:** El sistema debe aceptar únicamente solicitudes de retiro cuyo monto sea un valor numérico mayor que cero.
 
-CA-005. Confirmación del retiro: Antes de procesar la operación, el sistema debe mostrar el valor solicitado y permitir que el cliente confirme o cancele el retiro.
+**CA-004. Validación de fondos:** El retiro solo puede ser aprobado cuando el saldo disponible de la cuenta sea igual o superior al monto solicitado.
 
-CA-006. Actualización del saldo: Cuando el retiro sea aprobado y procesado correctamente, el sistema debe descontar el valor correspondiente y actualizar el saldo disponible de la cuenta.
+**CA-005. Confirmación del retiro:** El cliente debe poder confirmar o cancelar la solicitud antes de que se procese el retiro.
 
-CA-007. Código de autorización: Cuando el retiro sea aprobado, el sistema debe generar un código único de autorización para identificar la operación.
+**CA-006. Actualización del saldo:** Una vez procesado correctamente el retiro, el saldo disponible de la cuenta debe reflejar el descuento del monto retirado.
 
-CA-008. Comprobante de la operación: El sistema debe generar un comprobante con información del retiro, incluyendo fecha, monto, estado y código de autorización.
+**CA-007. Código de autorización:** Cada retiro aprobado debe contar con un código único que permita identificar la operación.
 
-CA-009. Registro y monitoreo: El sistema debe guardar cada operación realizada para que el administrador autorizado pueda consultar los movimientos e identificar posibles actividades inusuales.
+**CA-008. Comprobante de la operación:** Cada retiro procesado correctamente debe generar un comprobante que incluya la fecha, el monto, el estado de la operación y el código de autorización.
 
-5. Error
+**CA-009. Registro y monitoreo:** Cada retiro debe quedar registrado para que el personal autorizado pueda consultar las operaciones realizadas y revisar posibles actividades inusuales.
 
-E-001. Credenciales incorrectas: Si el cliente ingresa datos de autenticación incorrectos, el sistema debe impedir el acceso a la operación y mostrar un mensaje indicando que debe verificar sus credenciales.
+### 4.2. Escenarios de error
 
-E-002. Saldo insuficiente: Si el cliente solicita un retiro superior al saldo disponible, el sistema debe rechazar la operación e informar que no cuenta con fondos suficientes.
+**E-001. Credenciales incorrectas:** Cuando el cliente proporcione credenciales incorrectas, el sistema debe impedir la autenticación y no permitir que se inicie la solicitud de retiro.
 
-E-003. Monto inválido: Si el cliente ingresa un valor igual a cero, negativo o con un formato incorrecto, el sistema debe impedir que continúe con la solicitud.
+**E-002. Saldo insuficiente:** Cuando el monto solicitado sea superior al saldo disponible, el sistema debe rechazar el retiro y conservar el saldo original de la cuenta.
 
-E-004. Cuenta inactiva o bloqueada: Si la cuenta del cliente se encuentra bloqueada o inactiva, el sistema debe impedir la operación e informar que no es posible realizar el retiro.
+**E-003. Monto inválido:** Cuando el cliente ingrese un monto igual a cero, negativo o que no corresponda a un valor numérico válido, el sistema debe rechazar la solicitud sin modificar el saldo.
 
-E-005. Error de conexión: Si ocurre una interrupción en la comunicación con el sistema bancario, el retiro no debe procesarse hasta verificar el resultado de la operación.
+**E-004. Cuenta inactiva o bloqueada:** Cuando la cuenta se encuentre inactiva o bloqueada, el sistema debe impedir que se procese el retiro.
 
-E-006. Error al actualizar el saldo: Si ocurre un problema durante la actualización del saldo, el sistema debe evitar que la operación quede registrada de manera inconsistente y permitir verificar su estado.
+**E-005. Error de conexión:** Cuando se interrumpa la comunicación durante el procesamiento del retiro, el sistema debe evitar confirmar la operación hasta verificar su resultado y el estado del saldo.
 
-E-007. Operación sospechosa: Si el sistema de seguridad identifica una actividad inusual, debe detener temporalmente la operación y solicitar las validaciones correspondientes antes de autorizar el retiro.
+**E-006. Error al actualizar el saldo:** Cuando ocurra un fallo durante la actualización del saldo, el sistema debe evitar que el retiro quede registrado como exitoso si el descuento no se ha realizado correctamente.
 
-E-008. Código de autorización no generado: Si el retiro no puede generar un código de autorización, el sistema debe informar que la operación no ha sido completada y evitar entregar una confirmación de retiro exitosa.
+**E-007. Operación sospechosa:** Cuando una operación sea identificada como sospechosa por los mecanismos de seguridad establecidos, el retiro debe permanecer sin aprobar hasta completar las verificaciones correspondientes.
+
+**E-008. Código de autorización no generado:** Cuando no sea posible generar el código de autorización, el retiro no debe quedar confirmado como exitoso ni debe entregarse un comprobante de operación aprobada.
    
 6. Reglas de negocio
 
