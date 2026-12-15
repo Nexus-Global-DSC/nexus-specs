@@ -87,27 +87,27 @@ posibles fraudes.
    
 ## 6. Reglas de negocio
 
-|---|---|
+| Regla | Qué exige |
 
-| RN-001 | Saldo | [El cliente debe tener saldo a favor para poder hacer movimientos de cualquier tipo a excepción de recibir montos, incluye.] |
+| RN-001 | [Saldo: El cliente debe tener saldo a favor para poder hacer movimientos de cualquier tipo a excepción de recibir montos, incluye.] |
 
-| RN-002 | Reportes | [El cliente debe reportar cualquier anomalía que haya sucedido para poder iniciar procesos de investigación y seguimiento.] |
+| RN-002 | [Reportes: El cliente debe reportar cualquier anomalía que haya sucedido para poder iniciar procesos de investigación y seguimiento.] |
 
-| RN-005 | Solo opera una cuenta activa | [El cliente debe tener una cuenta activa sin ningún tipo de bloqueo para poder ser manejada.] |
+| RN-005 | [Solo opera una cuenta activa: El cliente debe tener una cuenta activa sin ningún tipo de bloqueo para poder ser manejada.] |
 
-| RN-007 | Informes | [El cliente debe recibir registros de los movimientos de dinero así como nosotros debemos entender el origen y la razón del movimiento con base en criterios legales.] |
+| RN-007 | [Informes: El cliente debe recibir registros de los movimientos de dinero así como nosotros debemos entender el origen y la razón del movimiento con base en criterios legales.] |
 
-| RN-009 | Monto mayor a cero | [El cliente solo puede hacer movimientos si su balance es superior a 0.] |
+| RN-009 | [Monto mayor a cero: El cliente solo puede hacer movimientos si su balance es superior a 0.] |
 
-| RN-012 | Referencia única | [Cada movimiento, retiro o registro genera un número de referencia único.] |
+| RN-012 | [Referencia única: Cada movimiento, retiro o registro genera un número de referencia único.] |
 
-| RN-013 | Se aplica una sola vez | [Todo movimiento genera un registro único y no genera duplicados.] |
+| RN-013 | [Se aplica una sola vez: Todo movimiento genera un registro único y no genera duplicados.] |
 
-| RN-014 | Un rechazo no cambia el saldo y queda registrado | [Todo movimiento fallido no altera el balance e igualmente genera un número de referencia para seguimiento.] |
+| RN-014 | [Un rechazo no cambia el saldo y queda registrado: Todo movimiento fallido no altera el balance e igualmente genera un número de referencia para seguimiento.] |
 
-| RN-017 | Sin sobregiros | [Los movimientos no deben ser superiores al saldo disponible.] |
+| RN-017 | [Sin sobregiros: Los movimientos no deben ser superiores al saldo disponible.] |
 
-| RN-018 | Todo o nada | [Todo movimiento se debe completar de inicio a fin, desde la salida de la cuenta origen hasta el recipiente, no debe quedar nada en el "aire".] |
+| RN-018 | [Todo o nada: Todo movimiento se debe completar de inicio a fin, desde la salida de la cuenta origen hasta el recipiente, no debe quedar nada en el "aire".] |
 
 
 ## 7. Fuera de alcance
