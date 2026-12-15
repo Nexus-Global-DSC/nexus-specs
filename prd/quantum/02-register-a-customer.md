@@ -5,10 +5,10 @@
 | Equipo · squad · célula | Quantum · Spin · Phase |
 | Autores | Jhon Freder Estupiñán Rodríguez, Abrahan Jussep Badel Palmett, Kevin Javier Leon Alvarado |
 | Estado | Borrador |
-| Caso de uso | [CU-000 Registrar un cliente · confirmar código] |
+| Caso de uso | CU-003 Registrar un cliente |
 | Requerimientos | RF-004 |
-| Reglas de negocio | Códigos RN pendientes de confirmar en el documento de requerimientos |
-| Criterios del cliente | [CA-000 · confirmar códigos] |
+| Reglas de negocio | RN-001, RN-004, RN-013 |
+| Criterios del cliente | CA-001 |
 
 ## 1. Problema
 
@@ -59,12 +59,11 @@ El banco necesita registrar la información básica de una persona antes de que 
 
 ## 5. Reglas de negocio
 
-| Código | Regla |
+| Regla | Qué exige |
 |---|---|
-| Pendiente de confirmar | **Identidad única.** La combinación de tipo y número de documento identifica como máximo a un cliente. Si ya está registrada, se rechaza la nueva solicitud y se conserva intacto el cliente existente (escenario 2). |
-| Pendiente de confirmar | **Datos completos y válidos.** El registro se confirma solo si contiene todos los datos obligatorios y válidos definidos por el banco. Si falta alguno, se rechaza la solicitud y se indica qué dato falta (escenario 3). |
-| Pendiente de confirmar | **Sin registros parciales.** Una solicitud rechazada no crea un cliente ni modifica los datos de un cliente existente. |
-| Pendiente de confirmar | **Reintento seguro.** Recibir de nuevo una solicitud ya confirmada no crea otro cliente y devuelve el resultado original, incluido el identificador asignado (escenario 4). |
+| RN-001 | La combinación de tipo y número de documento identifica como máximo a un cliente. Si ya está registrada, se rechaza la nueva solicitud y se conserva intacto el cliente existente (escenario 2). |
+| RN-004 | El registro se confirma solo si contiene todos los datos obligatorios y válidos definidos por el banco. Si falta alguno, se rechaza la solicitud y se indica qué dato falta; una solicitud rechazada no crea un cliente ni modifica los datos de uno existente (escenario 3). |
+| RN-013 | Recibir de nuevo una solicitud ya confirmada no crea otro cliente y devuelve el resultado original, incluido el identificador asignado (escenario 4). |
 
 ## 6. Fuera de alcance
 
@@ -89,3 +88,4 @@ El banco necesita registrar la información básica de una persona antes de que 
 | 2026-12-09 | Primera versión (borrador base), escrita en la sesión F0·2 | Jhon Freder Estupiñán Rodríguez, Abrahan Jussep Badel Palmett, Kevin Javier Leon Alvarado |
 | 2026-12-10 | Implementación de los 4 escenarios de los criterios de aceptación: registro exitoso, documento ya registrado, datos obligatorios incompletos y solicitud repetida | Kevin Javier Leon Alvarado |
 | 2026-12-10 | Se agregaron las reglas de negocio, el fuera de alcance y las preguntas abiertas | Abraham Badel Palmett |
+| 2026-12-15 | Se hicieron las correcciones hechas por el profesor en el comentario del PullRequest | Abraham Badel Palmett |
