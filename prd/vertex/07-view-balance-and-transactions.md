@@ -4,11 +4,11 @@
 |---|---|
 | Equipo · squad · célula | Vertex · Axis · Matrix |
 | Autores | Jean Carlos  - Jhon Romero - Mohammad Omais   |
-| Estado | Borrador |
+| Estado | Listo |
 | Caso de uso | CU-005 · Consultar cuentas, saldos y movimientos |
 | Requerimientos | RF-008, RF-010, RF-011 |
 | Reglas de negocio | RN-000, RN-016, RN-046, RN-048, RN-049, RN-051, RN-053 |
-| Criterios del cliente | Pendiente |
+| Criterios del cliente | Sin CA específico en requerimientos v0.2 |
 
 
 ## 1. Problema
@@ -114,3 +114,4 @@ Para Nexus, la falta de información financiera confiable dificultaría la traza
 | 2026-12-10 | Desarrollo de la Fase 01 | Jhon Romero |
 | 2026-12-10 | Criterios De Aceptación (Fase 02) | Mohammad Omais|
 | 2026-12-12 | Reglas de negocio, fuera de alcance y preguntas abiertas (Fase 03)| Jean Carlos |
+| 2026-14-10 | Modificaciones del Documento | Jhon Romero |
