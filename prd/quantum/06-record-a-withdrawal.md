@@ -3,7 +3,7 @@
 |---|---|
 | Equipo · squad · célula | Quantum · Orbital · Plasma |
 | Autores | Deimer Herrera, Mateo Beltran, Simon Cardona |
-| Estado | Borrador |
+| Estado | Versión 1.0 |
 | Caso de uso | [CU-000 Nombre del caso de uso] |
 | Requerimientos | [RF-014, RF-016, RF-018] |
 | Reglas de negocio | [RN-000, RN-000] |
