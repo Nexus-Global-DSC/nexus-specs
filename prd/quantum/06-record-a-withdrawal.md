@@ -117,5 +117,6 @@ así tener supervisión de mi cuenta bancaria
 | 2026-12-11 | Reglas de negocio, fuera de alcance y preguntas abiertas | Mateo Beltrán |
 | 2026-12-12 | Archivo movido a prd/quantum/06-record-a-withdrawal.md | Engineering Lead |
 | 2026-12-14 | Ajustes de la revisión: formato de la plantilla, metadatos, criterios como escenarios y reglas con códigos del banco | Deimer Herrera, Mateo Beltrán |
+| 2026-12-15 | Ajustes y corrección de errores en historia de usuario y problema junto con redacción de plantilla. | Simón Cardona
 
 
