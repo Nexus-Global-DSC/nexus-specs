@@ -5,7 +5,7 @@
 | Equipo · squad · célula | Quantum · Spin · Pulse |
 | Autores | Santiago Orozco, Javier Stiven Arrieta Alvear, Santiago Aguilera Ardila |
 | Estado | En revisión |
-| Caso de uso | Pendiente: crear los CU de bloquear, reactivar y cerrar una cuenta |
+| Caso de uso | No aplica |
 | Requerimientos | RF-009, RF-012, RF-083, RF-084, RF-085, RF-086 · fuera de alcance: RF-092 (entrega E3) |
 | Reglas de negocio | RN-005, RN-006 (propuesta, pendiente de aprobación del banco), RN-045, RN-049 |
 | Criterios del cliente | CA-020 |
@@ -64,7 +64,7 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 
 ### H2 · Reactivar una cuenta
 
-#### Escenario 1 · RN-005 · Camino principal: reactivar una cuenta bloqueada
+#### Escenario 5 · RN-005 · Camino principal: reactivar una cuenta bloqueada
 
 - **Dado** que la cuenta AH-000201 está BLOQUEADA y tiene USD 300
 - **Cuando** el administrador financiero la reactiva
@@ -72,7 +72,7 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 - **Y** el cambio queda registrado con responsable y fecha
 - **Y** la cuenta vuelve a aceptar operaciones
 
-#### Escenario 2 · RN-005 · Falla: reabrir una cuenta cerrada
+#### Escenario 6 · RN-005 · Falla: reabrir una cuenta cerrada
 
 - **Dado** que la cuenta AH-000202 está CERRADA y tiene USD 0
 - **Cuando** el administrador financiero intenta reactivarla
@@ -81,7 +81,7 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 
 ### H3 · Cerrar una cuenta
 
-#### Escenario 1 · RN-006 · Camino principal: cerrar una cuenta con saldo cero
+#### Escenario 7 · RN-006 · Camino principal: cerrar una cuenta con saldo cero
 
 - **Dado** que la cuenta AH-000301 está ACTIVA, tiene USD 0 y no tiene operaciones pendientes
 - **Cuando** el administrador financiero la cierra
@@ -89,21 +89,21 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 - **Y** el cambio queda registrado con responsable y fecha
 - **Y** el historial de movimientos se conserva completo
 
-#### Escenario 2 · RN-006, CA-020 · Falla: cerrar con saldo mayor que cero
+#### Escenario 8 · RN-006, CA-020 · Falla: cerrar con saldo mayor que cero
 
 - **Dado** que la cuenta AH-000302 está ACTIVA y tiene USD 10
 - **Cuando** el administrador financiero intenta cerrarla
 - **Entonces** el cierre queda rechazado y la cuenta sigue ACTIVA
 - **Y** el saldo sigue en USD 10
 
-#### Escenario 3 · RN-006 · Falla: cerrar con operaciones pendientes
+#### Escenario 9 · RN-006 · Falla: cerrar con operaciones pendientes
 
 - **Dado** que la cuenta AH-000303 está ACTIVA, tiene USD 0 y un depósito de USD 50 pendiente
 - **Cuando** el administrador financiero intenta cerrarla
 - **Entonces** el cierre queda rechazado y la cuenta sigue ACTIVA
 - **Y** el motivo indica que hay una operación pendiente
 
-#### Escenario 4 · RN-049 · Falla: un cambio de estado rechazado queda registrado
+#### Escenario 10 · RN-049 · Falla: un cambio de estado rechazado queda registrado
 
 - **Dado** que la cuenta AH-000304 está ACTIVA y tiene USD 10
 - **Cuando** el administrador financiero intenta cerrarla
@@ -113,14 +113,14 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 
 ### H4 · Consultar una cuenta bloqueada
 
-#### Escenario 1 · RN-005 · Camino principal: consultar una cuenta bloqueada
+#### Escenario 11 · RN-005 · Camino principal: consultar una cuenta bloqueada
 
 - **Dado** que la cuenta AH-000401 está BLOQUEADA, tiene USD 200 y tres movimientos
 - **Cuando** su titular la consulta
 - **Entonces** ve el estado BLOQUEADA, el saldo de USD 200 y los tres movimientos
 - **Y** ve que la cuenta no admite operaciones
 
-#### Escenario 2 · RN-005 · Camino alterno: consultar una cuenta cerrada
+#### Escenario 12 · RN-005 · Camino alterno: consultar una cuenta cerrada
 
 - **Dado** que la cuenta AH-000402 está CERRADA, tiene USD 0 y tres movimientos
 - **Cuando** su titular la consulta
@@ -129,7 +129,7 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 
 ### H5 · Consultar el historial de cambios de estado
 
-#### Escenario 1 · RN-045 · Camino principal: consultar quién reactivó una cuenta
+#### Escenario 13 · RN-045 · Camino principal: consultar quién reactivó una cuenta
 
 - **Dado** que Juan, administrador financiero, reactivó la cuenta AH-000501 del cliente Pedro, que estaba BLOQUEADA, el 10 de diciembre de 2026
 - **Cuando** un administrador de plataforma consulta el historial de la cuenta AH-000501
@@ -137,7 +137,7 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 - **Y** ve que el cambio lo hizo Juan
 - **Y** ve que ocurrió el 10 de diciembre de 2026
 
-#### Escenario 2 · RN-045 · Falla: editar la fecha de una entrada del historial
+#### Escenario 14 · RN-045 · Falla: editar la fecha de una entrada del historial
 
 - **Dado** que la cuenta AH-000501, que estaba BLOQUEADA, fue reactivada por Juan, administrador financiero, el 10 de diciembre de 2026
 - **Cuando** Laura, administradora de plataforma, intenta editar la fecha del cambio de estado
@@ -194,30 +194,7 @@ El banco necesita decidir cuándo una cuenta puede operar. Una cuenta está ACTI
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-07 | Encabezado del PRD | Santiago Orozco |
-| 2026-12-10 | Problema, usuarios e historias de usuario | Santiago Orozco |
-| 2026-12-10 | Criterios de aceptación | Santiago Aguilera |
-| 2026-12-10 | Orden y formato de los criterios de aceptación | Santiago Orozco |
-| 2026-12-10 | Se quita RN-014 por no aplicar a este PRD | Santiago Orozco |
-| 2026-12-10 | Encabezado, administrador de plataforma en usuarios e historia H5 | Santiago Orozco |
-| 2026-12-10 | Criterios de aceptación agrupados por historia y ajuste del para de H5 | Santiago Orozco |
-| 2026-12-11 | Reglas de negocio | Javier Arrieta |
-| 2026-12-11 | RN-005 y RN-049 en la tabla de reglas de negocio | Javier Arrieta |
-| 2026-12-11 | Preguntas abiertas | Santiago Orozco |
-| 2026-12-11 | Escenarios de las historias H4 y H5 | Santiago Orozco |
-| 2026-12-11 | Escenarios de la historia H3 | Santiago Aguilera |
-| 2026-12-11 | Eliminación de escenario (No se relaciona con ninguna historia) | Santiago Aguilera |
-| 2026-12-11 | Corrección en las reglas RN-005 y RN-049 | Javier Arrieta |
-| 2026-12-11 | Adición RN-006 y RN-045 a reglas de negocio | Javier Arrieta |
-| 2026-12-11 | Fuera de alcance | Javier Arrieta |
-| 2026-12-11 | Formato de H3, secciones 5 y 6, y se quitan los comentarios de la plantilla | Santiago Orozco |
-| 2026-12-11 | Encabezado: RF-083 y RF-084, RF-092 como fuera de alcance y estado En revisión | Santiago Orozco |
-| 2026-12-11 | Fuera de alcance: consulta general de saldo y búsqueda general en la auditoría | Santiago Orozco |
-| 2026-12-11 | Caminos principales de las historias H1 y H2 | Santiago Aguilera |
-| 2026-12-11 | Se restauran filas del historial y formato de títulos de H1, H2 y H3 | Santiago Orozco |
-| 2026-12-11 | Datos concretos en los escenarios, un solo Cuando en H3 y registro con motivo en H1 y H2 | Santiago Orozco |
-| 2026-12-11 | Fuera de alcance: restricción por estado en retiros y transferencias; resultados comprobables en H2, H3 y H4 | Santiago Orozco |
-| 2026-12-11 | Preguntas del caso de uso y de RN-006, y terminología de operaciones pendientes | Santiago Orozco |
-| 2026-12-11 | Fuera de alcance: PRD exacto de cada ítem y bloqueo del usuario por intentos fallidos | Santiago Orozco |
-| 2026-12-11 | Escenario de falla de H1: bloquear una cuenta cerrada; corrección de una fila del historial | Santiago Orozco |
-| 2026-12-11 | Pregunta abierta sobre acciones que no cambian el estado | Santiago Orozco |
-| 2026-12-11 | Nombre neutro para el administrador de plataforma en H5 | Santiago Orozco |
+| 2026-12-10 | Problema, usuarios e historias de usuario H1 a H5 | Santiago Orozco |
+| 2026-12-11 | Criterios de aceptación: camino principal y escenarios de falla de cada historia, con datos concretos | Santiago Aguilera, Santiago Orozco |
+| 2026-12-11 | Reglas de negocio, fuera de alcance y preguntas abiertas; estado En revisión | Javier Arrieta, Santiago Orozco |
+| 2026-12-16 | Ajustes de forma tras la revisión: caso de uso en «No aplica», escenarios numerados de corrido e historial condensado | Santiago Orozco |
