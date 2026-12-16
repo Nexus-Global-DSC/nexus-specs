@@ -1,4 +1,4 @@
-# ADR-001: [La decisión en una frase. Se escribe en el turno 2]
+# ADR-Q01: [La decisión en una frase. Se escribe en el turno 2]
 
 | Campo | Valor |
 |---|---|
