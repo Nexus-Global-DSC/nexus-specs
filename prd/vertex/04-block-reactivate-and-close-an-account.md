@@ -99,15 +99,15 @@ Hay momentos en que el banco necesita que una cuenta deje de moverse, a veces po
 
 ## 5. Reglas de negocio
 
-| Regla  | Qué exige                                                                                                                   |
-| ------ | --------------------------------------------------------------------------------------------------------------------------- |
-| RN-005 | Solo una cuenta activa opera. Una bloqueada se puede consultar; una cerrada no vuelve a abrirse.                            |
-| RN-006 | Una cuenta se cierra solo con saldo cero y sin operaciones pendientes. Es una propuesta que espera la aprobación del banco. |
-| RN-007 | El número de cuenta es único y nunca se reutiliza.                                                                          |
-| RN-014 | Una operación rechazada no altera saldos y queda auditada.                                                                  |
-| RN-045 | Cada cambio de estado guarda responsable y fecha, y el historial no se borra.                                               |
-| RN-047 | Un cliente solo ve sus propias cuentas.                                                                                     |
-| RN-049 | Queda registrado quién hizo qué, cuándo y con qué resultado, también los intentos rechazados.                               |
+| Regla      | Qué exige                                                                                                                   |
+| :--------- | :-------------------------------------------------------------------------------------------------------------------------- |
+| **RN-005** | Solo una cuenta activa opera. Una bloqueada se puede consultar; una cerrada no vuelve a abrirse.                            |
+| **RN-006** | Una cuenta se cierra solo con saldo cero y sin operaciones pendientes. Es una propuesta que espera la aprobación del banco. |
+| **RN-007** | El número de cuenta es único y nunca se reutiliza.                                                                          |
+| **RN-014** | Una operación rechazada no altera saldos y queda auditada.                                                                  |
+| **RN-045** | Cada cambio de estado guarda responsable y fecha, y el historial no se borra.                                               |
+| **RN-047** | Un cliente solo ve sus propias cuentas.                                                                                     |
+| **RN-049** | Queda registrado quién hizo qué, cuándo y con qué resultado, también los intentos rechazados.                               |
 
 ## 6. Fuera de alcance
 
@@ -130,6 +130,7 @@ Hay momentos en que el banco necesita que una cuenta deje de moverse, a veces po
 
 ## 8. Historial
 
-| Fecha      | Cambio          | Autor            |
-| ---------- | --------------- | ---------------- |
-| 2026-12-16 | Primera versión | [Cristian Vivas] |
+| Fecha      | Cambio          | Autor               |
+| ---------- | --------------- | ------------------- |
+| 2026-12-16 | Primera versión | [Cristian Vivas]    |
+| 2026-12-16 | Segunda versión | [Sebastian Vallejo] |
