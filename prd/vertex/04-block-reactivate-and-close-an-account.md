@@ -130,7 +130,7 @@ Hay momentos en que el banco necesita que una cuenta deje de moverse, a veces po
 
 ## 8. Historial
 
-| Fecha      | Cambio          | Autor               |
-| ---------- | --------------- | ------------------- |
-| 2026-12-16 | Primera versión | [Cristian Vivas]    |
-| 2026-12-16 | Segunda versión | [Sebastian Vallejo] |
+| Fecha      | Cambio          | Autor             |
+| ---------- | --------------- | ----------------- |
+| 2026-12-16 | Primera versión | Cristian Vivas    |
+| 2026-12-16 | Segunda versión | Sebastian Vallejo |
