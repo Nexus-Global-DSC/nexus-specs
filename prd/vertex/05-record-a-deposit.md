@@ -14,7 +14,8 @@
 
 ## 1. Problema
 
-La plataforma necesita registrar depósitos en cuentas habilitadas de forma confiable y trazable para reflejar los ingresos de fondos (importe y moneda) sin inconsistencias. Si se actualiza el saldo de una cuenta sin dejar asentado el movimiento o viceversa, el saldo queda descuadrado; y si el depósito no genera una referencia única, es imposible rastrear la operación ante un reclamo, auditoría o evitar que se aplique dos veces ante una solicitud repetida. 
+Los clientes necesitan depositar dinero en sus cuentas para incrementar su saldo disponible, y el administrador financiero necesita registrar un depósito para dejar asentado ese ingreso de fondos de forma confiable.
+Si se actualiza el saldo de una cuenta sin registrar el movimiento correspondiente o viceversa, el saldo queda descuadrado frente a los movimientos confirmados y se pierde la confianza en la información. Si llega la misma solicitud dos veces, por ejemplo por un reintento o un doble clic, el depósito podría aplicarse dos veces y alterar el saldo indebidamente. La plataforma necesita que registrar un depósito sea seguro y trazable, que el saldo coincida siempre con los movimientos confirmados y que cada operación quede registrada con su monto, moneda, fecha y una referencia única para poder rastrearla ante un reclamo o una auditoría.
 
 
 ## 2. Usuarios
@@ -25,8 +26,8 @@ La plataforma necesita registrar depósitos en cuentas habilitadas de forma conf
 ## 3. Historias de usuario
 
 
-- **H1.** Como cliente, quiero depositar fondos en una cuenta habilitada, para aumentar el saldo disponible de forma clara y trazable.
-- **H2.** Como Administrador financiero, quiero registrar un depósito en una cuenta válida, para dejar asentado el ingreso con su referencia correspondiente.
+- **HU1.** Como cliente, quiero depositar fondos en una cuenta habilitada, para aumentar el saldo disponible de forma clara y trazable.
+- **HU2.** Como Administrador financiero, quiero registrar un depósito en una cuenta válida, para dejar asentado el ingreso con su referencia correspondiente.
 
 ## 4. Criterios de aceptación
 
