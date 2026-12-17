@@ -4,16 +4,13 @@
 |---|---|
 | Equipo · squad · célula | Vertex · Axis · Plane |
 | Autores | Brandon Orozco, Laura Cardona |
-| Estado | Listo para revisión |
+| Estado | En revisión |
 | Caso de uso | CU-007 Registrar un retiro |
-| Requerimientos | RF-012, RF-014, RF-016, RF-018, RF-019 |
+| Requerimientos | RF-014, RF-016, RF-018 (asignados en `prd/README.md`); RF-012 y RF-019 (escenarios 3, 4 y 9) |
 | Reglas de negocio | RN-002, RN-003, RN-005, RN-009, RN-010, RN-011, RN-012, RN-013, RN-014, RN-017, RN-024, RN-028, RN-047 |
 | Criterios del cliente | CA-003, CA-004 |
 
-<!--
-Estado: Borrador → En revisión (cuando la célula espejo empieza a revisar) → Aprobado (cuando lo aprueba el Engineering Lead).
-Si un campo no aplica, escribe «No aplica». No lo borres.
--->
+RF-012 y RF-019 no están asignados a esta funcionalidad, pero un retiro los tiene que cumplir. RF-012 impide operar sobre una cuenta bloqueada o cerrada (escenarios 3 y 4). RF-019 exige que una solicitud repetida se aplique una sola vez (escenario 9). Este PRD no los define: solo prueba que el retiro los respeta.
 
 ## 1. Problema
 
@@ -105,7 +102,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 ### Escenario 9 · Solicitud repetida
 
 - **Dado** que el titular de AH-000123 está activo
-- **Y** la cuenta está activa
+- **Y** la cuenta AH-000123 está activa
 - **Y** un retiro de USD 80 de AH-000123 ya fue confirmado
 - **Y** la cuenta quedó con USD 120
 - **Cuando** la misma solicitud llega otra vez, por un reintento
@@ -182,12 +179,9 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 
 ## 8. Historial
 
-<!--
-Agrega una fila por cada cambio importante. La más reciente al final.
--->
-
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-11 | Primera versión: problema, usuarios e historias de usuario | Brandon Orozco |
 | 2026-12-11 | Criterios de aceptación y reglas de negocio | Laura Cardona |
 | 2026-12-11 | Fuera de alcance y preguntas abiertas; RN-024 en el encabezado | Brandon Orozco |
+| 2026-12-17 | Correcciones de la revisión: se quitan los comentarios de la plantilla, se explica por qué entran RF-012 y RF-019, el escenario 9 nombra la cuenta y el estado pasa a «En revisión» | Brandon Orozco |
