@@ -1,4 +1,4 @@
-# ADR-V05 · El dinero se guarda como decimal exacto, con los decimales de su moneda
+# ADR-V05 · El dinero se guarda como decimal exacto, con los decimales de su moneda 
 
 | Campo | Valor |
 |---|---|
@@ -55,7 +55,9 @@ Se guarda en centavos: USD 12.50 se guarda como 1250.
 
 ## 3. Decisión
 
-<!-- Turno 2. Qué eligen y por qué. Digan también por qué no eligieron las otras. Al terminar, escriban el título. -->
+Elegimos B. Todo valor de dinero (saldos, depósitos, retiros, transferencias, comisiones y tasas) se guarda y se calcula como decimal exacto, con los decimales que admite su moneda. Nunca pasa por un número de punto flotante, ni siquiera al viajar entre el portal y el banco: allí se envía como texto, por ejemplo "12.50". Si llega un valor con más decimales de los que admite la moneda, se rechaza.
+
+B es la única opción que suma sin perder centavos y además se lee como dinero. Con A el saldo deja de cuadrar y no se puede validar bien RF-016. C es exacta y rápida, pero 1250 no dice si son USD 12.50 o USD 1250, y un error de factor en una sola moneda cambia el valor 100 veces. A se descarta por exactitud y C, por el riesgo de error humano; el costo de B es que todo el equipo use el mismo tipo en todas las capas.
 
 ## 4. Consecuencias
 
@@ -76,3 +78,4 @@ Se guarda en centavos: USD 12.50 se guarda como 1250.
 |---|---|---|
 | 2026-12-12 | Primera versión, sesión F0·3 | Mariana Ospinal Burbano · Natalia Rodríguez Villamil |
 | 2026-12-17 | Contexto, opciones y comparación | Natalia Rodríguez Villamil |
+| 2026-12-17 | Desición y Título definitivo | Natalia Rodríguez Villamil |
