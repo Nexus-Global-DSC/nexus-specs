@@ -144,3 +144,4 @@ Si se actualiza el saldo de una cuenta sin registrar el movimiento correspondien
 | 2026-12-07 | Primera versión: problema, usuarios e historias | Mariana Ospinal Burbano |
 | 2026-12-11 | Criterios de aceptación, reglas de negocio, fuera de alcance y preguntas abiertas | Natalia Rodríguez Villamil|
 | 2026-12-12 | Ajustes de forma tras la revisión: metadatos, título y comentarios de la plantilla | Natalia Rodríguez Villamil |
+| 2026-12-16 | Refinamiento del planteamiento del problema y ajuste de etiquetas de historias de usuario (H1/H2 a HU1/HU2) | Mariana Ospinal Burbano |
