@@ -128,5 +128,5 @@ Por esta razón, se prefiere la opción C, que conserva las ventajas de almacena
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
 | 2026-12-16 | Primera versión: Elaboración del contexto, identificación del problema y documentación de las opciones consideradas | Jose Ignacio Ocampo Medina |
 | 2026-12-16 | Definición de la decisión propuesta, justificación de la alternativa seleccionada, descarte de las demás opciones y actualización del título | Wilmer Hinestroza Palacios |
-| 2026-17-16 | Se documentaron las consecuencias de la opción C y las preguntas abiertas | David Alejandro Diaz Cruz |
+| 2026-12-17 | Se documentaron las consecuencias de la opción C y las preguntas abiertas | David Alejandro Diaz Cruz |
 ```
