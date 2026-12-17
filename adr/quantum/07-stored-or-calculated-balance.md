@@ -111,12 +111,16 @@ Por esta razón, se prefiere la opción C, que conserva las ventajas de almacena
 
 ## 4. Consecuencias
 
-- **+**
-- **−**
+- **+** Las consultas de saldo leen el valor almacenado sin recorrer todos los movimientos de la cuenta. Esto reduce el trabajo de cada consulta, especialmente en cuentas con historiales extensos.
+- **+** La verificación periódica permite detectar y registrar diferencias entre el saldo almacenado y la suma de los movimientos confirmados, con evidencia para su revisión.
+- **−** Confirmar un movimiento exige registrar el movimiento y actualizar el saldo como una sola operación. En una transferencia interna, los cambios de ambas cuentas deben confirmarse juntos para evitar aplicaciones parciales.
+- **−** La conciliación periódica consume recursos y requiere seguimiento. Una diferencia podría afectar el saldo mostrado hasta que se detecte y se resuelva.
 
 ## 5. Preguntas abiertas
 
--
+- ¿Con qué frecuencia se verificará el saldo y cuánto tiempo puede pasar entre la aparición de una diferencia y su detección? El banco define el tiempo máximo aceptable y el Engineering Lead define la frecuencia de verificación.
+- ¿Qué saldo se mostrará al cliente si se detecta una diferencia pendiente de conciliación? Lo define el banco con apoyo del Engineering Lead.
+- ¿Quién revisará las diferencias, quién podrá autorizar su corrección y qué evidencia deberá quedar registrada? Lo define el banco.
 
 ## 6. Historial
 
@@ -124,4 +128,5 @@ Por esta razón, se prefiere la opción C, que conserva las ventajas de almacena
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
 | 2026-12-16 | Primera versión: Elaboración del contexto, identificación del problema y documentación de las opciones consideradas | Jose Ignacio Ocampo Medina |
 | 2026-12-16 | Definición de la decisión propuesta, justificación de la alternativa seleccionada, descarte de las demás opciones y actualización del título | Wilmer Hinestroza Palacios |
+| 2026-17-16 | Se documentaron las consecuencias de la opción C y las preguntas abiertas | David Alejandro Diaz Cruz |
 ```
