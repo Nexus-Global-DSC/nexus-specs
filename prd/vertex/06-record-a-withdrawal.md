@@ -7,7 +7,7 @@
 | Estado | En revisión |
 | Caso de uso | CU-007 Registrar un retiro |
 | Requerimientos | RF-014, RF-016, RF-018 (asignados en `prd/README.md`); RF-012 y RF-019 (escenarios 3, 4 y 9) |
-| Reglas de negocio | RN-002, RN-003, RN-005, RN-009, RN-010, RN-011, RN-012, RN-013, RN-014, RN-017, RN-024, RN-028, RN-047 |
+| Reglas de negocio | RN-002, RN-003, RN-005, RN-009, RN-010, RN-011, RN-012, RN-013, RN-014, RN-017, RN-024, RN-028 |
 | Criterios del cliente | CA-003, CA-004 |
 
 RF-012 y RF-019 no están asignados a esta funcionalidad, pero un retiro los tiene que cumplir. RF-012 impide operar sobre una cuenta bloqueada o cerrada (escenarios 3 y 4). RF-019 exige que una solicitud repetida se aplique una sola vez (escenario 9). Este PRD no los define: solo prueba que el retiro los respeta.
@@ -159,8 +159,6 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 | RN-017 | No hay sobregiros: si el saldo no alcanza, la operación se rechaza. |
 | RN-024 | Las monedas iniciales son USD, COP, MXN y PEN, con 2 decimales. |
 | RN-028 | Depósitos y retiros van en la moneda de la cuenta. |
-| RN-047 | Un cliente solo ve sus propios datos, cuentas, operaciones y notificaciones. |
-
 ## 6. Fuera de alcance
 
 - Notificaciones al realizar un retiro (RF-091). Va en la entrega E3.
@@ -176,6 +174,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 - ¿Qué formato tiene la referencia de un retiro? RN-012 solo muestra el ejemplo de transferencia (TRF-…). Lo decide el Engineering Lead.
 - ¿Qué hace que dos solicitudes sean la misma? RN-013 habla de ello, pero no especifica qué las diferencia. Lo decide el Engineering Lead.
 - Si un retiro incumple dos reglas a la vez, ¿cuál se informa? Por ejemplo, el retiro de una cuenta cerrada (escenario 4) incumple RN-005, porque la cuenta no está activa, y RN-017, porque su saldo es USD 0. RN-055 propone un orden fijo y espera aprobación. Lo deciden el Engineering Lead y el banco.
+- ¿Qué regla impide que un cliente retire de una cuenta que no es suya (escenario 13)? RN-047 solo dice qué puede ver, y RF-003 (roles y permisos) no está asignado a ningún PRD de E1. Lo decide el Engineering Lead.
 
 ## 8. Historial
 
@@ -185,3 +184,4 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 | 2026-12-11 | Criterios de aceptación y reglas de negocio | Laura Cardona |
 | 2026-12-11 | Fuera de alcance y preguntas abiertas; RN-024 en el encabezado | Brandon Orozco |
 | 2026-12-17 | Correcciones de la revisión: se quitan los comentarios de la plantilla, se explica por qué entran RF-012 y RF-019, el escenario 9 nombra la cuenta y el estado pasa a «En revisión» | Brandon Orozco |
+| 2026-12-17 | Se quita RN-047, que trata de lo que el cliente ve y no de lo que opera; la regla que respalda el escenario 13 queda como pregunta abierta | Brandon Orozco |
