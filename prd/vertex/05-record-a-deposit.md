@@ -5,7 +5,7 @@
 |---|---|
 | Equipo · squad · célula | Vertex · Axis · Vector |
 | Autores | Mariana Ospinal Burbano · Natalia Rodríguez Villamil |
-| Estado | En revisión |
+| Estado | Propuesto |
 | Caso de uso | CU-006 Registrar un depósito |
 | Requerimientos | RF-013, RF-016, RF-018 |
 | Reglas de negocio | RN-002, RN-003, RN-005, RN-009, RN-010, RN-011, RN-012, RN-014, RN-016, RN-024, RN-028, RN-046, RN-048, RN-049, RN-055 |
@@ -145,3 +145,4 @@ Si se actualiza el saldo de una cuenta sin registrar el movimiento correspondien
 | 2026-12-11 | Criterios de aceptación, reglas de negocio, fuera de alcance y preguntas abiertas | Natalia Rodríguez Villamil|
 | 2026-12-12 | Ajustes de forma tras la revisión: metadatos, título y comentarios de la plantilla | Natalia Rodríguez Villamil |
 | 2026-12-16 | Refinamiento del planteamiento del problema y ajuste de etiquetas de historias de usuario (H1/H2 a HU1/HU2) | Mariana Ospinal Burbano |
+| 2026-12-18 | Cambio de estado de "en revisión" a "propuesto" | Mariana Ospinal Burbano |
