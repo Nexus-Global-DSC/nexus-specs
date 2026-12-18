@@ -32,7 +32,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 
 - **Dado** que el titular de AH-000123 está activo
 - **Y** la cuenta AH-000123 está activa y tiene un saldo de USD 200
-- **Cuando** el cliente retira USD 80 de AH-000123
+- **Cuando** el cliente retira USD 80
 - **Entonces** AH-000123 queda con USD 120
 - **Y** el retiro queda confirmado con una referencia única que indica su tipo y su fecha
 
@@ -41,7 +41,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 - **Dado** que el titular de AH-000123 está activo
 - **Y** la cuenta AH-000123 está activa y tiene un saldo de USD 600
 - **Y** el titular solicitó retirar USD 100
-- **Cuando** el administrador financiero registra un retiro de USD 100 en AH-000123
+- **Cuando** el administrador financiero registra un retiro de USD 100
 - **Entonces** AH-000123 queda con USD 500
 - **Y** el retiro queda confirmado con una referencia única que indica su tipo y su fecha
 
@@ -49,7 +49,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 
 - **Dado** que el titular de AH-000123 está activo
 - **Y** la cuenta AH-000123 está bloqueada y tiene un saldo de USD 150
-- **Cuando** el cliente intenta retirar USD 50 de AH-000123
+- **Cuando** el cliente intenta retirar USD 50
 - **Entonces** el retiro queda rechazado
 - **Y** AH-000123 sigue con USD 150
 - **Y** el rechazo queda registrado con su motivo
@@ -58,7 +58,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 
 - **Dado** que el titular de AH-000123 está activo
 - **Y** la cuenta AH-000123 está cerrada y tiene un saldo de USD 0
-- **Cuando** el administrador financiero intenta registrar un retiro de USD 50 en AH-000123
+- **Cuando** el administrador financiero intenta registrar un retiro de USD 50
 - **Entonces** el retiro queda rechazado
 - **Y** AH-000123 sigue con USD 0
 - **Y** el rechazo queda registrado con su motivo
@@ -67,7 +67,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 
 - **Dado** que el titular de AH-000123 está activo
 - **Y** la cuenta AH-000123 está activa y tiene un saldo de USD 50
-- **Cuando** el cliente intenta retirar USD 100 de AH-000123
+- **Cuando** el cliente intenta retirar USD 100
 - **Entonces** el retiro queda rechazado
 - **Y** AH-000123 sigue con USD 50
 - **Y** el rechazo queda registrado con su motivo
@@ -76,7 +76,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 
 - **Dado** que el titular de AH-000123 está activo
 - **Y** la cuenta AH-000123 está activa y tiene un saldo de USD 900
-- **Cuando** el administrador financiero intenta registrar un retiro de USD 0 en AH-000123
+- **Cuando** el administrador financiero intenta registrar un retiro de USD 0
 - **Entonces** el retiro queda rechazado
 - **Y** AH-000123 sigue con USD 900
 - **Y** el rechazo queda registrado con su motivo
@@ -85,7 +85,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 
 - **Dado** que el titular de AH-000123 está activo
 - **Y** la cuenta AH-000123 está activa y tiene un saldo de USD 800
-- **Cuando** el cliente intenta retirar USD -50 de AH-000123
+- **Cuando** el cliente intenta retirar USD -50
 - **Entonces** el retiro queda rechazado
 - **Y** AH-000123 sigue con USD 800
 - **Y** el rechazo queda registrado con su motivo
@@ -94,7 +94,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 
 - **Dado** que el titular de AH-000123 está activo
 - **Y** la cuenta AH-000123 está activa, en USD, y tiene un saldo de USD 900
-- **Cuando** el administrador financiero intenta registrar un retiro de USD 10,005 (con tres decimales) en AH-000123
+- **Cuando** el administrador financiero intenta registrar un retiro de USD 10,005 (con tres decimales)
 - **Entonces** el retiro queda rechazado
 - **Y** AH-000123 sigue con USD 900
 - **Y** el rechazo queda registrado con su motivo
@@ -112,7 +112,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 ### Escenario 10 · Cliente inactivo
 
 - **Dado** que el titular de AH-000123 está inactivo y la cuenta está activa con un saldo de USD 800
-- **Cuando** el administrador financiero intenta registrar un retiro de USD 100 en AH-000123
+- **Cuando** el administrador financiero intenta registrar un retiro de USD 100
 - **Entonces** el retiro queda rechazado
 - **Y** AH-000123 sigue con USD 800
 - **Y** el rechazo queda registrado con su motivo
@@ -120,7 +120,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 ### Escenario 11 · Cliente bloqueado
 
 - **Dado** que el titular de AH-000123 está bloqueado y la cuenta está activa con un saldo de USD 800
-- **Cuando** el cliente intenta retirar USD 100 de AH-000123
+- **Cuando** el cliente intenta retirar USD 100
 - **Entonces** el retiro queda rechazado
 - **Y** AH-000123 sigue con USD 800
 - **Y** el rechazo queda registrado con su motivo
@@ -129,7 +129,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 
 - **Dado** que el titular de AH-000123 está activo
 - **Y** la cuenta AH-000123 está activa, en USD, y tiene un saldo de USD 550
-- **Cuando** el administrador financiero intenta registrar un retiro de COP 40.000 en AH-000123
+- **Cuando** el administrador financiero intenta registrar un retiro de COP 40.000
 - **Entonces** el retiro queda rechazado
 - **Y** AH-000123 sigue con USD 550
 - **Y** el rechazo queda registrado con su motivo
@@ -138,7 +138,7 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 
 - **Dado** que el titular de AH-000123 y el cliente que ordena el retiro están activos
 - **Y** la cuenta AH-000123 pertenece a otro cliente, está activa y tiene un saldo de USD 800
-- **Cuando** un cliente que no es su titular intenta retirar USD 100 de AH-000123
+- **Cuando** un cliente que no es el titular intenta retirar USD 100
 - **Entonces** el retiro queda rechazado
 - **Y** AH-000123 sigue con USD 800
 - **Y** el rechazo queda registrado con su motivo
@@ -185,3 +185,4 @@ Los clientes necesitan retirar dinero de sus cuentas, y el administrador financi
 | 2026-12-11 | Fuera de alcance y preguntas abiertas; RN-024 en el encabezado | Brandon Orozco |
 | 2026-12-17 | Correcciones de la revisión: se quitan los comentarios de la plantilla, se explica por qué entran RF-012 y RF-019, el escenario 9 nombra la cuenta y el estado pasa a «En revisión» | Brandon Orozco |
 | 2026-12-17 | Se quita RN-047, que trata de lo que el cliente ve y no de lo que opera; la regla que respalda el escenario 13 queda como pregunta abierta | Brandon Orozco |
+| 2026-12-18 | El «Cuando» de cada escenario ya no repite la cuenta, porque el «Dado» la nombra | Brandon Orozco |
