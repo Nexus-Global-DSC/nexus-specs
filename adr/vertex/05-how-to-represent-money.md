@@ -61,16 +61,20 @@ B es la única opción que suma sin perder centavos y además se lee como dinero
 
 ## 4. Consecuencias
 
-<!-- Turno 3. Lo que ganan y lo que aceptan pagar. Al menos una de cada una. -->
-
-- **+**
-- **−**
+- **+** El saldo de una cuenta coincide siempre con la suma de sus movimientos confirmados, sin perder centavos.
+- **+** Validar y rechazar depósitos con más decimales de los que admite la moneda (`RF-016`) es directo y confiable.
+- **+** Los montos se leen igual en la base de datos, en los mensajes y en el código (por ejemplo, `"12.50"`), lo que reduce errores humanos y ambigüedades entre monedas.
+- **+** La misma representación sirve para todo el dinero de la plataforma (depósitos, retiros, transferencias, comisiones y conversiones con un solo redondeo según `RN-027`).
+- **−** Todo el equipo debe usar de forma estricta tipos decimales exactos en todas las capas (`BigDecimal` en Java, `NUMERIC` en PostgreSQL y texto en JSON/HTTP); un solo paso por punto flotante rompe la garantía.
+- **−** Es ligeramente más lento y ocupa algo más de espacio que un entero, aunque aceptable para la escala del banco.
+- **−** Al agregar nuevas monedas en el futuro, es obligatorio configurar su cantidad de decimales permitidos antes de habilitar operaciones.
 
 ## 5. Preguntas abiertas
 
-<!-- Turno 3. Lo que todavía falta decidir. Cada pregunta dice a quién le toca. -->
+- ¿Qué precisión máxima total (cantidad de dígitos antes del punto decimal) se definirá en `NUMERIC` en PostgreSQL para evitar desbordamientos en montos altos o monedas con valores nominales grandes (como COP)? **Lo decide el Engineering Lead.**
+- ¿Qué regla de redondeo exacta (por ejemplo, `HALF_EVEN` o `HALF_UP`) se aplicará en el único redondeo permitido al convertir monedas (`RN-027`)? **Propuesta: confirmar con el banco y documentarlo con el Engineering Lead.**
+- ¿Cuántos decimales se conservarán para las tasas de cambio antes de calcular la conversión? **Lo decide el Engineering Lead.**
 
--
 
 ## 6. Historial
 
@@ -79,3 +83,4 @@ B es la única opción que suma sin perder centavos y además se lee como dinero
 | 2026-12-12 | Primera versión, sesión F0·3 | Mariana Ospinal Burbano · Natalia Rodríguez Villamil |
 | 2026-12-17 | Contexto, opciones y comparación | Natalia Rodríguez Villamil |
 | 2026-12-17 | Desición y Título definitivo | Natalia Rodríguez Villamil |
+| 2026-12-18 | Consecuencias, preguntas abiertas, historial | Mariana Ospinal Burbano |
