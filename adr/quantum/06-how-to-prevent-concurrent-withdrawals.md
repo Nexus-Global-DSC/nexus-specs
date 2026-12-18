@@ -63,23 +63,26 @@ C es la opcion mas viable porque protege la transaccion del cliente  y asegura e
 
 ## 4. Consecuencias
 
-<!-- Turno 3. Lo que ganan y lo que aceptan pagar. Al menos una de cada una. -->
-
-- **+**
-- **−**
+- + La cuenta nunca queda en negativo: si otro retiro cambió la cuenta, se vuelve a leer el saldo actualizado.
+- + La cuenta registra el motivo exacto del rechazo.
+- − Un retiro podría rechazarse aunque había saldo, solo por perder todos sus intentos; ese rechazo necesita su propio motivo (RN-014).
 
 ## 5. Preguntas abiertas
 
-<!-- Turno 3. Lo que todavía falta decidir. Cada pregunta dice a quién le toca. -->
-
--
+- ¿Cuánto tiempo máximo puede esperar un retiro antes de rechazarse?
+- ¿El sistema como detecta un sobregiro?
+- ¿Cuánto tiempo tarda el sistema en identificar un sobregiro?
+- ¿Qué respuesta debe generar el sistema en caso de doble intento?
+- ¿Que tan probable es que un error genere un cambio en la cuenta?
 
 ## 6. Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-12 | Primera versión, sesión F0·3 | |
+| 2026-17-12 | Turno 1, Simon Cardona | |
 | 2026-17-12 | Turno 2, Deimer Herrera | |
+| 2026-17-12 | Turno 3, Mateo Beltrán | |
 
 
 
