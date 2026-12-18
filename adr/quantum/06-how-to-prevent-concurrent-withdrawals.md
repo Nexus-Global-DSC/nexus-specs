@@ -63,9 +63,9 @@ C es la opcion mas viable porque protege la transaccion del cliente  y asegura e
 
 ## 4. Consecuencias
 
-- + La cuenta nunca queda en negativo: si otro retiro cambió la cuenta, se vuelve a leer el saldo actualizado.
-- + La cuenta registra el motivo exacto del rechazo.
-- − Un retiro podría rechazarse aunque había saldo, solo por perder todos sus intentos; ese rechazo necesita su propio motivo (RN-014).
+- La cuenta nunca queda en negativo: si otro retiro cambió la cuenta, se vuelve a leer el saldo actualizado.
+- La cuenta registra el motivo exacto del rechazo.
+- Un retiro podría rechazarse aunque había saldo, solo por perder todos sus intentos; ese rechazo necesita su propio motivo (RN-014).
 
 ## 5. Preguntas abiertas
 
