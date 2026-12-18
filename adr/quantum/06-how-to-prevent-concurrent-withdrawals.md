@@ -3,9 +3,9 @@
 | Campo | Valor |
 |---|---|
 | Estado | Propuesto |
-| Fecha | 2026-12-12 |
+| Fecha | 2026-17-12 |
 | Equipo · célula | Quantum · Plasma |
-| Autores | <!-- @usuario de GitHub de cada integrante --> |
+| Autores | Deimer Herrera - Mateo Beltrán - Simon Cardona |
 | Relacionado | [PRD Registrar un retiro](../../prd/quantum/06-record-a-withdrawal.md) · RF-014 |
 
 ## La pregunta
@@ -14,43 +14,46 @@
 
 ## 1. Contexto
 
-<!-- Turno 1. Escriban el contexto con sus palabras. Partan de este texto y complétenlo con un caso con datos concretos, como los escenarios de su PRD. -->
+La cuenta AH-000001 está activa y tiene un saldo de USD 100. Al mismo tiempo llegan dos retiros distintos de USD 80, por ejemplo uno desde el celular del titular y otro desde otro dispositivo con acceso a la cuenta. Cada retiro consulta el saldo, verifica que alcanza y lo descuenta. Si los dos consultan antes de que el otro descuente, ambos ven USD 100, ambos se aprueban y la cuenta queda en USD -60.
+Esto rompe dos reglas del PRD 06: RN-017 (no hay sobregiros) y RN-018 (el descuento y el registro se confirman juntos o no se confirma ninguno).
+La limitación es que los dos retiros son legítimos: no son la misma solicitud repetida, así que la clave de idempotencia (ADR-0002) no los distingue. Tampoco se puede rechazar un retiro solo por llegar junto a otro, porque si hubiera saldo para ambos, los dos deberían aplicarse.
 
 RF-014: un retiro solo se registra si el saldo alcanza; no hay sobregiros. La cuenta tiene USD 100 y llegan dos retiros de USD 80 en el mismo instante. Si los dos leen el saldo antes de que el otro lo descuente, los dos ven USD 100.
 
 ## 2. Opciones consideradas
 
-<!-- Turno 1. Para cada opción: lo que tiene a favor y en contra. Pueden agregar otra opción. -->
-<!-- Pista: Hagan la cuenta con USD 100 y dos retiros de USD 80 en cada opción. ¿Cuál deja el saldo en menos cero? -->
-
 ### Opción A · No controlarlo
 
 Cada retiro lee el saldo y lo descuenta. Se confía en que es raro.
 
-- **A favor:**
-- **En contra:**
+- **A favor:** La transacción fue exitosa. 
+- **En contra:** Según la RN-017, habría sobregiro.
 
 ### Opción B · Bloquear la cuenta mientras se procesa
 
 El primer retiro aparta la cuenta; el segundo espera a que termine y entonces lee el saldo nuevo.
 
-- **A favor:**
-- **En contra:**
+- **A favor:** Por seguridad del cliente, el sistema rechaza la transacción.
+- **En contra:** El cliente no puede acceder a sus fondos. 
 
 ### Opción C · Verificar que nadie cambió la cuenta
 
 Cada retiro guarda solo si la cuenta sigue como la leyó; si cambió, vuelve a leer y lo intenta de nuevo.
 
-- **A favor:**
-- **En contra:**
+- **A favor:** Hay una doble verificación y un único retiro.
+- **En contra:** Puede generar errores en los montos a consultar.
 
 ### Comparación
 
-<!-- Turno 1. Escriban al menos tres criterios que salgan del contexto y comparen todas las opciones con ellos. -->
 
-| Criterio | A | B | C |
+| Criterio | A · No controlado | B · Bloquear la cuenta mientras se procesa | C · Verificar que nadie cambió la cuenta|
 |---|---|---|---|
-| |  |  |  |
+| Evita el sobregiro (RN-017) | Sí | Sí | Sí |
+| Cumple el todo o nada (RN-018) | Sí | Sí | Sí |
+| Registra el motivo exacto del rechazo (RN-014) | Sí | No: solo sabe que no descontó | Sí |
+| Aplica los dos retiros si hay saldo para ambos | Sí | Sí | Sí, aunque puede agotar reintentos |
+| Hace esperar al cliente | Un instante, solo si hay choque | No | No, pero reintenta si hay choque |
+| Costo de construirlo | Bajo: la base de datos lo trae | Bajo: una sola orden | Medio: versión de la cuenta y reintentos |
 
 ## 3. Decisión
 
