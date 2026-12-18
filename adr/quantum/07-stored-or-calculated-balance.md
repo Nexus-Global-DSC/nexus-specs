@@ -5,7 +5,7 @@
 | Estado          | Propuesto                                                                                                                                                                           |
 | Fecha           | 2026-12-12                                                                                                                                                                          |
 | Equipo · célula | Quantum · Core                                                                                                                                                                      |
-| Autores         | @ingenierojoseocampo-glitch                                                                                                                                                         |
+| Autores         | @ingenierojoseocampo-glitch - @Wilmerpalacios - @DavidDiazCruz                                                                                                                      |
 | Relacionado     | [PRD Consultar saldo y movimientos](https://github.com/Nexus-Global-DSC/nexus-specs/blob/adr/quantum-core/prd/quantum/07-view-balance-and-transactions.md) · RF-008, RF-010, RF-011 |
 
 ## La pregunta
