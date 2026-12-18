@@ -1,12 +1,12 @@
-﻿# ADR-V04 · [La decisión en una frase. Se escribe en el turno 2]
+﻿# ADR-V04 · Una cuenta tiene un solo estado, cambia solo por transiciones permitidas y cada cambio o intento queda registrado
 
 | Campo | Valor |
 |---|---|
 | Estado | Propuesto |
 | Fecha | 2026-12-12 |
 | Equipo · célula | Vertex · Mesh |
-| Autores | <!-- @usuario de GitHub de cada integrante --> |
-| Relacionado | [PRD Bloquear, reactivar y cerrar una cuenta](../../prd/vertex/04-block-reactivate-and-close-an-account.md) · RF-009, RF-012 |
+| Autores | Cristian Vivas · Sebastian Vallejo (@Lichundead) · Juliana Benavides · Ehinar Culchac |
+| Relacionado | [PRD Bloquear, reactivar y cerrar una cuenta](../../prd/vertex/04-block-reactivate-and-close-an-account.md) · RF-009, RF-012 · RN-005, RN-006, RN-014, RN-045, RN-049 |
 
 ## La pregunta
 
@@ -17,6 +17,8 @@
 RF-009: una cuenta puede estar activa, bloqueada o cerrada. Bloquear se puede revertir; cerrar no, y solo se cierra con saldo cero. RF-012: sobre una cuenta bloqueada o cerrada no se opera, pero sí se consulta.
 
 Por ejemplo, si la cuenta **AH-000123** está `activa` con un saldo de **USD 500** y el administrador financiero la bloquea, la cuenta debe seguir teniendo USD 500, no debe permitir retiros ni depósitos, pero el cliente debe poder consultar su saldo y movimientos. Si luego se intenta cerrar una cuenta con saldo de **USD 10** o con una operación pendiente, el cambio debe rechazarse y quedar registrado. Además, las reglas del PRD exigen que el historial de cambios no se borre y que quede trazabilidad de quién hizo qué, cuándo y con qué resultado (incluidos los intentos rechazados).
+
+Esta funcionalidad entra en la primera entrega, así que cuenta cuánto trabajo pide construirla. Además, el banco podría agregar más adelante un estado como "en revisión" o "congelada". Y la condición de cerrar solo sin operaciones pendientes (RN-006) puede cambiar, porque el banco todavía no la aprueba.
 
 ## 2. Opciones consideradas
 
@@ -68,7 +70,19 @@ Lo mismo que la anterior, y además cada cambio queda registrado con fecha, moti
 
 ## 3. Decisión
 
-<!-- Turno 2. Qué eligen y por qué. Digan también por qué no eligieron las otras. Al terminar, escriban el título. -->
+Elegimos la opción C. Cada cuenta tiene un solo estado (`activa`, `bloqueada` o `cerrada`) y solo cambia por estas transiciones:
+
+| Desde | Hacia | Condición |
+|---|---|---|
+| `activa` | `bloqueada` | Ninguna |
+| `bloqueada` | `activa` | Ninguna |
+| `activa` | `cerrada` | Saldo cero y ninguna operación pendiente |
+
+Cualquier otro cambio se rechaza. Como ninguna transición sale de `cerrada`, una cuenta cerrada no se reactiva. Cada cambio aplicado queda en el historial de la cuenta con el estado anterior, el nuevo, la fecha, quién lo hizo y el motivo, y ese historial no se borra. Los intentos rechazados también quedan registrados con su resultado: si alguien intenta cerrar una cuenta con USD 10 de saldo, la cuenta sigue `activa` y queda constancia de quién lo intentó, cuándo y por qué se rechazó.
+
+Descartamos A porque deja que una cuenta esté bloqueada y cerrada a la vez, no guarda quién cambió el estado y cada estado nuevo obliga a agregar otra columna. B evita los estados contradictorios y controla las transiciones, pero al sobrescribir el estado pierde quién lo cambió, cuándo y por qué, y eso lo exigen RN-045 y RN-049.
+
+De las tres, C es la que más trabajo cuesta: el estado y su registro se tienen que guardar juntos, y el historial crece sin borrarse nunca. Aceptamos ese costo porque es la única opción que da la trazabilidad que pide el PRD.
 
 ## 4. Consecuencias
 
@@ -88,3 +102,4 @@ Lo mismo que la anterior, y además cada cambio queda registrado con fecha, moti
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-12 | Primera versión, sesión F0·3 | |
+| 2026-12-18 | Decisión, título y formateo | @Lichundead |
