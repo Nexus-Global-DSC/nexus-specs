@@ -1,4 +1,4 @@
-# ADR-Q06 · [La decisión en una frase. Se escribe en el turno 2]
+# ADR-Q06 ·  Verificar que nadie cambió la cuenta
 
 | Campo | Valor |
 |---|---|
@@ -57,7 +57,9 @@ Cada retiro guarda solo si la cuenta sigue como la leyó; si cambió, vuelve a l
 
 ## 3. Decisión
 
-<!-- Turno 2. Qué eligen y por qué. Digan también por qué no eligieron las otras. Al terminar, escriban el título. -->
+Elegimos la opcion C porque permite que el sistema verifique si el saldo de la cuenta ha cambiado antes de confirmar un retiro, evitando asi un sobregiro.
+
+C es la opcion mas viable porque protege la transaccion del cliente  y asegura el saldo de su cuenta y previene el bloqueo de la cuenta como lo dice la opcion B y evita sobregiros como la opcion A.
 
 ## 4. Consecuencias
 
@@ -77,3 +79,12 @@ Cada retiro guarda solo si la cuenta sigue como la leyó; si cambió, vuelve a l
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-12 | Primera versión, sesión F0·3 | |
+| 2026-17-12 | Turno 2, Deimer Herrera | |
+
+
+
+
+
+
+
+
