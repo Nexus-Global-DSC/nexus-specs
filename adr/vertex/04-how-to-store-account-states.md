@@ -86,23 +86,30 @@ De las tres, C es la que más trabajo cuesta: el estado y su registro se tienen 
 
 ## 4. Consecuencias
 
-Se propone adoptar la **Opción C: un solo estado con transiciones permitidas y un historial de cambios**.
+- Se garantiza que cada cuenta tenga un único estado actual, evitando combinaciones contradictorias.
 
-Cada cuenta tendrá un único estado actual: ACTIVA, BLOQUEADA o CERRADA. Los cambios entre estados estarán controlados para evitar transiciones no permitidas:
+- Los cambios de estado quedan registrados con información suficiente para auditoría: estado anterior, nuevo estado, fecha, responsable, motivo y resultado.
 
-- ACTIVA → BLOQUEADA.
-- BLOQUEADA → ACTIVA.
-- ACTIVA → CERRADA, siempre que cumpla la condición de saldo cero.
+- Los intentos rechazados también quedan registrados, permitiendo identificar acciones no permitidas y consultar su trazabilidad.
+
+- Se facilita la incorporación de nuevos estados en el futuro sin tener que agregar columnas adicionales a la cuenta.
+
+− Se requiere implementar una estructura adicional para almacenar el historial de cambios y los intentos rechazados.
+
+− Se necesita garantizar que la actualización del estado y el registro del historial se realicen de forma consistente, evitando que uno se guarde sin el otro.
 
 ## 5. Preguntas abiertas
 
-<!-- Turno 3. Lo que todavía falta decidir. Cada pregunta dice a quién le toca. -->
+¿La condición de no tener operaciones pendientes para cerrar una cuenta (RN-006) será aprobada definitivamente por el negocio? Responsable: equipo de negocio / tutor.
 
--
+¿Durante cuánto tiempo deben conservarse los registros de auditoría y quién tendrá permisos para consultarlos? Responsable: equipo de arquitectura / seguridad.
+
+¿Qué información mínima debe registrarse cuando un intento de cambio de estado sea rechazado? Responsable: equipo de desarrollo / arquitectura.
 
 ## 6. Historial
 
-| Fecha      | Cambio                       | Autor       |
-| ---------- | ---------------------------- | ----------- |
-| 2026-12-12 | Primera versión, sesión F0·3 |             |
-| 2026-12-18 | Decisión, título y formateo  | @Lichundead |
+| Fecha      | Cambio                             | Autor          |
+| ---------- | ---------------------------------- | -------------- |
+| 2026-12-12 | Primera versión, sesión F0·3       |                |
+| 2026-12-18 | Decisión, título y formateo        | @Lichundead    |
+| 2026-12-18 | Consecuencias y preguntas abiertas | Cristian Vivas |
