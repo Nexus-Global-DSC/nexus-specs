@@ -1,12 +1,12 @@
 ﻿# ADR-V04 · Una cuenta tiene un solo estado, cambia solo por transiciones permitidas y cada cambio o intento queda registrado
 
-| Campo | Valor |
-|---|---|
-| Estado | Propuesto |
-| Fecha | 2026-12-12 |
-| Equipo · célula | Vertex · Mesh |
-| Autores | Cristian Vivas · Sebastian Vallejo (@Lichundead) · Juliana Benavides · Ehinar Culchac |
-| Relacionado | [PRD Bloquear, reactivar y cerrar una cuenta](../../prd/vertex/04-block-reactivate-and-close-an-account.md) · RF-009, RF-012 · RN-005, RN-006, RN-014, RN-045, RN-049 |
+| Campo           | Valor                                                                                                                                                                 |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Estado          | Propuesto                                                                                                                                                             |
+| Fecha           | 2026-12-12                                                                                                                                                            |
+| Equipo · célula | Vertex · Mesh                                                                                                                                                         |
+| Autores         | Cristian Vivas · Sebastian Vallejo (@Lichundead) · Juliana Benavides · Ehinar Culchac                                                                                 |
+| Relacionado     | [PRD Bloquear, reactivar y cerrar una cuenta](../../prd/vertex/04-block-reactivate-and-close-an-account.md) · RF-009, RF-012 · RN-005, RN-006, RN-014, RN-045, RN-049 |
 
 ## La pregunta
 
@@ -60,23 +60,23 @@ Lo mismo que la anterior, y además cada cambio queda registrado con fecha, moti
 
 ### Comparación
 
-| Criterio | A (Indicadores) | B (Un estado) | C (Estado + historial) |
-|---|---|---|---|
-| Evita estados inválidos (ej. bloqueada y cerrada a la vez) | No | Sí | Sí |
-| Controla transiciones permitidas (ej. cerrada no se reactiva) | Difícil de asegurar | Sí | Sí |
-| Trazabilidad y auditoría (quién, cuándo y por qué cambió) | No | No | Sí |
-| Facilidad de implementación inicial | Alta | Media | Baja |
-| Facilidad para agregar nuevos estados a futuro | Baja | Alta | Alta |
+| Criterio                                                      | A (Indicadores)     | B (Un estado) | C (Estado + historial) |
+| ------------------------------------------------------------- | ------------------- | ------------- | ---------------------- |
+| Evita estados inválidos (ej. bloqueada y cerrada a la vez)    | No                  | Sí            | Sí                     |
+| Controla transiciones permitidas (ej. cerrada no se reactiva) | Difícil de asegurar | Sí            | Sí                     |
+| Trazabilidad y auditoría (quién, cuándo y por qué cambió)     | No                  | No            | Sí                     |
+| Facilidad de implementación inicial                           | Alta                | Media         | Baja                   |
+| Facilidad para agregar nuevos estados a futuro                | Baja                | Alta          | Alta                   |
 
 ## 3. Decisión
 
 Elegimos la opción C. Cada cuenta tiene un solo estado (`activa`, `bloqueada` o `cerrada`) y solo cambia por estas transiciones:
 
-| Desde | Hacia | Condición |
-|---|---|---|
-| `activa` | `bloqueada` | Ninguna |
-| `bloqueada` | `activa` | Ninguna |
-| `activa` | `cerrada` | Saldo cero y ninguna operación pendiente |
+| Desde       | Hacia       | Condición                                |
+| ----------- | ----------- | ---------------------------------------- |
+| `activa`    | `bloqueada` | Ninguna                                  |
+| `bloqueada` | `activa`    | Ninguna                                  |
+| `activa`    | `cerrada`   | Saldo cero y ninguna operación pendiente |
 
 Cualquier otro cambio se rechaza. Como ninguna transición sale de `cerrada`, una cuenta cerrada no se reactiva. Cada cambio aplicado queda en el historial de la cuenta con el estado anterior, el nuevo, la fecha, quién lo hizo y el motivo, y ese historial no se borra. Los intentos rechazados también quedan registrados con su resultado: si alguien intenta cerrar una cuenta con USD 10 de saldo, la cuenta sigue `activa` y queda constancia de quién lo intentó, cuándo y por qué se rechazó.
 
@@ -86,10 +86,13 @@ De las tres, C es la que más trabajo cuesta: el estado y su registro se tienen 
 
 ## 4. Consecuencias
 
-<!-- Turno 3. Lo que ganan y lo que aceptan pagar. Al menos una de cada una. -->
+Se propone adoptar la **Opción C: un solo estado con transiciones permitidas y un historial de cambios**.
 
-- **+**
-- **−**
+Cada cuenta tendrá un único estado actual: ACTIVA, BLOQUEADA o CERRADA. Los cambios entre estados estarán controlados para evitar transiciones no permitidas:
+
+- ACTIVA → BLOQUEADA.
+- BLOQUEADA → ACTIVA.
+- ACTIVA → CERRADA, siempre que cumpla la condición de saldo cero.
 
 ## 5. Preguntas abiertas
 
@@ -99,7 +102,7 @@ De las tres, C es la que más trabajo cuesta: el estado y su registro se tienen 
 
 ## 6. Historial
 
-| Fecha | Cambio | Autor |
-|---|---|---|
-| 2026-12-12 | Primera versión, sesión F0·3 | |
-| 2026-12-18 | Decisión, título y formateo | @Lichundead |
+| Fecha      | Cambio                       | Autor       |
+| ---------- | ---------------------------- | ----------- |
+| 2026-12-12 | Primera versión, sesión F0·3 |             |
+| 2026-12-18 | Decisión, título y formateo  | @Lichundead |
