@@ -3,15 +3,14 @@
 | Campo | Valor |
 |---|---|
 | Estado | Propuesto |
-| Fecha | 2026-12-15 |
+| Fecha | 2026-12-20 |
 | Equipo · célula | Quantum · Qubit |
-| Autores | @Afposada, <!-- @usuario de GitHub de cada integrante --> |
+| Autores | @Afposada |
 | Relacionado | [PRD Ingresar a la plataforma](../../prd/quantum/01-sign-in.md) · RF-002, RF-094 |
 
 ## La pregunta
 
 **¿Cómo recuerda el banco que una persona ya inició sesión?**
-
 
 ## 1. Contexto
 
@@ -47,23 +46,31 @@ El banco entrega un token firmado de corta duración para las llamadas habituale
 
 ## 3. Decisión
 
-<!-- Turno 2. Qué eligen y por qué. Digan también por qué no eligieron las otras. Al terminar, escriban el título. -->
+**Opción A · Sesión guardada en el servidor.**
+
+**Por qué no las otras:**
+* **No Opción B (JWT con vencimiento):** Un token con vencimiento fijo no resuelve por sí solo el cierre de sesión inmediato ni la caducidad por inactividad real; para lograrlo habría que añadir listas de revocación, perdiendo la simplicidad sin estado que motiva elegirlo.
+* **No Opción C (Token corto + renovación):** Aunque ofrece ventanas cortas de exposición, añade mayor complejidad de coordinación entre frontend y backend frente a una sesión gestionada por el servidor que cumple de forma directa el cierre inmediato y el control de sesión.
+
+## Titulo: **Gestión de sesiones mediante almacenamiento en servidor.**
+
 
 ## 4. Consecuencias
-
-<!-- Turno 3. Lo que ganan y lo que aceptan pagar. Al menos una de cada una. -->
-
-- **+**
-- **−**
+* **+** Cierre de sesión efectivo al instante y control directo de la expiración por inactividad conforme a **RF-094** y **RN-051**.
+* **+** Mayor control centralizado en el **Backend Core Java** y registro claro de eventos de acceso/cierre para auditoría (**RN-049** y **RN-050**).
+* **−** Cada solicitud autenticada debe verificar el estado de la sesión en el servidor/almacén correspondiente, lo cual exige cuidar latencia y disponibilidad del almacén de sesiones.
+* **−** Si el almacén o servicio de sesiones no está disponible, no podrán validarse sesiones activas hasta restablecerlo.
 
 ## 5. Preguntas abiertas
 
-<!-- Turno 3. Lo que todavía falta decidir. Cada pregunta dice a quién le toca. -->
+1. ¿Dónde se almacenarán las sesiones activas en producción (por ejemplo, caché compartida en memoria o tablas/almacén en PostgreSQL) y cómo se comportará el acceso entre el **Backend Core java** y los servicios de **Node.js** / **Python y FastAPI**? — **Lo decide el Engineering Lead.**
 
--
+2. ¿Cuál es el tiempo exacto de inactividad y la duración máxima de sesión para los distintos roles de **NEXUS GLOBAL DSC**? — **Lo decide el banco.**
+3. ¿Se permitirá una sesión activa por usuario o sesiones concurrentes en múltiples dispositivos/navegadores? — **Lo decide el banco.**
 
 ## 6. Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-15 | Primera versión, sesión F0·3 | Andres Felipe Posada Valencia|
+| 2026-12-20 | Segunda versión con los turnos 2 - 3 | Andres Felipe Posada Valencia|
