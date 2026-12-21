@@ -3,9 +3,9 @@
 | Campo | Valor |
 |---|---|
 | Estado | Propuesto |
-| Fecha | 2026-12-12 |
+| Fecha | 2026-12-21 |
 | Equipo · célula | Quantum · Photon |
-| Autores | <!-- @usuario de GitHub de cada integrante --> |
+| Autores | Cristian Camilo Borja - Ivan Beltran Gonzalez - Juan Esteban Romo Caicedo |
 | Relacionado | [PRD Registrar un depósito](../../prd/quantum/05-record-a-deposit.md) · RF-013, RF-016 |
 
 ## La pregunta
@@ -14,43 +14,85 @@
 
 ## 1. Contexto
 
-<!-- Turno 1. Escriban el contexto con sus palabras. Partan de este texto y complétenlo con un caso con datos concretos, como los escenarios de su PRD. -->
+El caso de uso **CU-006 Registrar un depósito** requiere manejar valores monetarios de manera precisa, garantizando que cada depósito se refleje correctamente en el saldo de la cuenta.
 
-RF-016 pide rechazar valores con más decimales de los que admite la moneda. Cada depósito suma al saldo, y el saldo tiene que cuadrar al centavo con la suma de los movimientos. Prueben en cualquier lenguaje: 0.1 + 0.2.
+El requerimiento **RF-016** establece que deben rechazarse valores con más decimales de los permitidos por la moneda. Además, cada depósito debe incrementar el saldo de forma exacta, de manera que el saldo resultante coincida con la suma de los movimientos registrados.
+
+Por ejemplo, una cuenta tiene un saldo inicial de **USD 100.00** y recibe dos depósitos:
+
+- Primer depósito: USD 0.10.
+- Segundo depósito: USD 0.20.
+- Saldo esperado: **USD 100.30**.
+
+Al utilizar tipos numéricos de punto flotante, operaciones como `0.1 + 0.2` pueden producir resultados como `0.30000000000000004`, debido a la representación binaria de estos valores.
+
+Aunque la diferencia sea pequeña, no es aceptable que los cálculos monetarios acumulen errores de precisión.
+
+También deben considerarse monedas con diferentes cantidades de decimales. Por ejemplo:
+
+- USD permite dos decimales.
+- JPY no utiliza decimales en su unidad monetaria habitual.
+
+Por lo tanto, se necesita una representación que permita realizar operaciones exactas y validar la cantidad de decimales admitidos por cada moneda.
 
 ## 2. Opciones consideradas
 
-<!-- Turno 1. Para cada opción: lo que tiene a favor y en contra. Pueden agregar otra opción. -->
-<!-- Pista: ¿Qué opción da 0.30 exacto al sumar 0.10 y 0.20? ¿Qué pasa con una moneda que no tiene centavos? -->
-
 ### Opción A · Número decimal de punto flotante
 
-El tipo numérico común con decimales (double, float, number).
+Utilizar tipos numéricos como `float`, `double` o `number` para representar los valores monetarios.
 
-- **A favor:**
-- **En contra:**
+**A favor:**
+- Son tipos numéricos ampliamente utilizados y disponibles en la mayoría de los lenguajes.
+- Permiten realizar operaciones aritméticas de manera sencilla.
+- No requieren conversiones adicionales para realizar cálculos básicos.
+
+**En contra:**
+- No representan exactamente todos los valores decimales.
+- Pueden producir pequeñas diferencias de precisión al realizar operaciones.
+- Requieren mecanismos adicionales de redondeo y validación para trabajar con dinero.
 
 ### Opción B · Decimal exacto
 
-Un tipo decimal de precisión fija, con la escala de la moneda (BigDecimal en Java, NUMERIC en PostgreSQL).
+Utilizar tipos numéricos decimales exactos, como `BigDecimal` en Java o `NUMERIC` en PostgreSQL, aplicando la escala correspondiente a cada moneda.
 
-- **A favor:**
-- **En contra:**
+**A favor:**
+- Permite representar valores monetarios sin errores de precisión binaria.
+- Garantiza resultados exactos en operaciones como `0.10 + 0.20 = 0.30`.
+- Facilita la validación de la cantidad de decimales permitidos por cada moneda.
+- Permite realizar operaciones monetarias directamente en unidades principales.
+
+**En contra:**
+- Requiere configurar y validar correctamente la escala decimal.
+- Puede tener mayor costo computacional que los tipos de punto flotante.
+- Es necesario definir reglas explícitas para operaciones que requieran redondeo.
 
 ### Opción C · Entero en la unidad más pequeña
 
-Se guarda en centavos: USD 12.50 se guarda como 1250.
+Representar los valores monetarios mediante números enteros utilizando la unidad mínima de cada moneda.
 
-- **A favor:**
-- **En contra:**
+Por ejemplo, USD 12.50 se almacena como `1250` centavos.
+
+**A favor:**
+- Evita los errores de precisión asociados al punto flotante.
+- Permite realizar sumas y restas exactas mediante operaciones con enteros.
+- Simplifica el almacenamiento y la comparación de valores monetarios.
+
+**En contra:**
+- Requiere convertir los valores entre unidades principales y unidades mínimas.
+- Es necesario conocer la cantidad de decimales de cada moneda.
+- Puede generar errores si se aplica incorrectamente el factor de conversión.
+- Se deben controlar los límites del tipo entero para evitar desbordamientos.
 
 ### Comparación
 
-<!-- Turno 1. Escriban al menos tres criterios que salgan del contexto y comparen todas las opciones con ellos. -->
-
-| Criterio | A | B | C |
+| Criterio | A · Punto flotante | B · Decimal exacto | C · Entero |
 |---|---|---|---|
-| |  |  |  |
+| Exactitud en operaciones monetarias | No garantiza exactitud decimal | Garantiza exactitud decimal | Garantiza exactitud en unidades mínimas |
+| Validación de decimales por moneda | Requiere validaciones adicionales | Permite validar directamente la escala | Requiere validar antes de convertir |
+| Facilidad para representar USD 0.10 | Directa, pero aproximada | Directa y exacta | Requiere convertir a 10 centavos |
+| Manejo de monedas sin decimales | Requiere validación | Permite utilizar escala 0 | Permite almacenar unidades enteras |
+| Complejidad de implementación | Baja inicialmente | Media | Media |
+| Riesgo de errores de precisión | Alto | Bajo | Bajo |
 
 ## 3. Decisión
 
@@ -73,4 +115,4 @@ Se guarda en centavos: USD 12.50 se guarda como 1250.
 
 | Fecha | Cambio | Autor |
 |---|---|---|
-| 2026-12-12 | Primera versión, sesión F0·3 | |
+| 2026-12-21 | Contexto, opciones y comparaciones con criterios | Juan Esteban Romo |
