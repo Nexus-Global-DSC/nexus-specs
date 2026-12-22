@@ -1,4 +1,4 @@
-# ADR-Q05 · [La decisión en una frase. Se escribe en el turno 2]
+# ADR-Q05 · [El dinero se representa con un decimal exacto y la escala de su moneda]
 
 | Campo | Valor |
 |---|---|
@@ -96,7 +96,15 @@ Por ejemplo, USD 12.50 se almacena como `1250` centavos.
 
 ## 3. Decisión
 
-<!-- Turno 2. Qué eligen y por qué. Digan también por qué no eligieron las otras. Al terminar, escriban el título. -->
+Elegimos la **opción B · Decimal exacto**: `BigDecimal` en Java y `NUMERIC` en PostgreSQL, con la escala de cada moneda (dos decimales para USD, cero para JPY).
+
+La elegimos porque es exacta **y** conserva el monto tal como lo escribió el cliente. USD 100.00 + 0.10 + 0.20 da USD 100.30, y un depósito de USD 10.505 se reconoce por sus tres decimales y se rechaza, como pide RF-016.
+
+La validación ocurre antes de guardar. Un monto con decimales de más se rechaza; no se redondea.
+
+**Por qué no la A · Punto flotante:** no representa exactamente valores como 0.10. El saldo podría no coincidir con la suma de los movimientos, y evitarlo dependería de redondear bien en cada operación.
+
+**Por qué no la C · Entero en la unidad más pequeña:** también es exacta y habría funcionado. No la elegimos porque obliga a convertir al entrar y al salir, con un factor distinto por moneda. Si a un depósito de JPY 500 se le aplica el factor de USD, queda guardado como 50000.
 
 ## 4. Consecuencias
 
