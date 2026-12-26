@@ -108,14 +108,22 @@ La validación ocurre antes de guardar. Un monto con decimales de más se rechaz
 
 ## 4. Consecuencias
 
-<!-- Turno 3. Lo que ganan y lo que aceptan pagar. Al menos una de cada una. -->
+- **+** El saldo siempre coincide con la suma de los movimientos: USD 100.00 + 0.10 + 0.20 da exactamente USD 100.30, y en el escenario del PRD USD 100.25 + 49.75 da exactamente USD 150.00.
+- **+** Un monto con más decimales de los que admite la moneda se detecta y se rechaza antes de guardar, como pide RF-016. Un depósito de USD 10.505 nunca llega al saldo.
+- **+** El monto se guarda tal como lo escribió el cliente, sin factor de conversión. Un depósito de JPY 500 queda guardado como 500.
+- **−** El monto tiene que viajar como decimal exacto en todas las capas, no solo en Java y PostgreSQL. Si la pantalla o el JSON de la API lo manejan como `number`, el error de precisión aparece antes de que el monto llegue al servidor; por eso debe enviarse como texto, por ejemplo `"amount": "49.75"`.
+- **−** Hay que mantener una tabla con la escala de cada moneda (USD 2, JPY 0, etc.) y validar contra ella en cada operación. Si una moneda queda mal configurada, se rechazan montos válidos o se aceptan inválidos.
+- **−** Las operaciones que dividen o multiplican, como una comisión porcentual (DP-007) o una conversión de moneda (CU-008), sí producen decimales de más y necesitan una regla de redondeo explícita, que esta decisión no define.
+- **−** `NUMERIC` ocupa más espacio y es más lento que un entero. Para el volumen de esta etapa, con depósitos simulados, el costo es aceptable.
 
-- **+**
-- **−**
 
 ## 5. Preguntas abiertas
 
-<!-- Turno 3. Lo que todavía falta decidir. Cada pregunta dice a quién le toca. -->
+- ¿Cuántos decimales se admiten en cada moneda del banco (USD, COP, MXN, PEN)? En particular, ¿COP se maneja con dos decimales o con cero? Le toca a **NEXUS GLOBAL DSC (Operaciones y finanzas)**.
+- ¿Qué precisión y escala tiene la columna `NUMERIC` en PostgreSQL para que admita el monto máximo que se defina en DP-003? Le toca a la **célula Photon**.
+- Si se aprueba una comisión porcentual para los depósitos (DP-007), ¿qué regla de redondeo se aplica a su resultado? Le toca a **NEXUS GLOBAL DSC (Operaciones y finanzas)**.
+- ¿La tabla de escalas por moneda se comparte con los demás casos de uso que mueven dinero? Le toca a la **célula Photon**, en acuerdo con el **Engineering Lead (Victor Olave)**.
+
 
 -
 
@@ -124,3 +132,5 @@ La validación ocurre antes de guardar. Un monto con decimales de más se rechaz
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-21 | Contexto, opciones y comparaciones con criterios | Juan Esteban Romo |
+| 2026-12-22 | Decisión, | Cristian Camilo Borja |
+| 2026-12-26 | consecuencias y preguntas abiertas | Cristian Camilo Borja |
