@@ -3,9 +3,9 @@
 | Campo | Valor |
 |---|---|
 | Estado | Propuesto |
-| Fecha | 2026-12-30 |
+| Fecha | 2026-12-12 |
 | Equipo · célula | Vertex · Route |
-| Autores | @fpereza <!-- @usuario de GitHub de cada integrante --> |
+| Autores | @fpereza |
 | Relacionado | [PRD Abrir una cuenta](../../prd/vertex/03-open-an-account.md) · RF-007, RF-087 |
 
 ## La pregunta
@@ -14,8 +14,6 @@
 
 ## 1. Contexto
 
-<!-- Turno 1. Escriban el contexto con sus palabras. Partan de este texto y complétenlo con un caso con datos concretos, como los escenarios de su PRD. -->
-
 Los números de cuenta son identificadores únicos que se utilizan para la administración de cuentas y/u oblicagiones entre clientes y el banco durante su relación comercial, lo que permite a los clientes y al personal del banco acceder a la información de la cuenta, los saldos y el historial de transacciones. Por tanto, los números de cuenta se utilizan para facilitar distintas operaciones sobre la cuenta como son consultas, depósitos, retiros, transferencias y facturación automática.
 
 Cada banco o entidad financiera establece los términos y condiciones que regirán las operaciones sobre los distintos tipos de cuentas que ofrece. El uso de prefijos o sufijos es opcional, su estructura (formato y longitud) varía entre diferentes entidades para uso interno o a nivel nacional, en algunos casos puede contener datos de verificación. Aunque también existen algunos formatos internacionales estandarizados para facilitar su gestión e intercambio a nivel transaccional fuera de la propia entidad financiera o entre distintos países. Uno de los formatos más conocidos es el IBAN o International Bank Account Number.
@@ -23,9 +21,6 @@ Cada banco o entidad financiera establece los términos y condiciones que regir�
 RF-007 pide que cada cuenta tenga un número propio, con el ejemplo AH-000123. RF-087 dice que habrá varios tipos de cuenta y que se pueden agregar tipos sin cambiar las reglas. El número lo van a leer y dictar personas.
 
 ## 2. Opciones consideradas
-
-<!-- Turno 1. Para cada opción: lo que tiene a favor y en contra. Pueden agregar otra opción. -->
-<!-- Pista: ¿Qué pasa si dos administradores abren una cuenta en el mismo segundo? ¿Y si alguien dicta mal un número? -->
 
 ### Opción A · Prefijo por tipo y consecutivo por tipo
 
@@ -49,8 +44,6 @@ Consecutivo más un dígito final calculado, para detectar errores al dictarlo o
 - **En contra:** Mayor dificultad para determinar el tipo de cuenta mediante su número. Una longitud menor en el número reduce la cantidad de cuentas totales que pueden ser abiertas. Los ceros a la izquierda del consecutivo pueden perderse al tratarse como tipo numérica en lugar de alfanumérica.
 
 ### Comparación
-
-<!-- Turno 1. Escriban al menos tres criterios que salgan del contexto y comparen todas las opciones con ellos. -->
 
 | Criterio | A · Alfanumérico por tipo | B · Alfanumérico global | C · Numérico verificado |
 |---|---|---|---|
